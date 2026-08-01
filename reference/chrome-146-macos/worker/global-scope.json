@@ -1,0 +1,57 @@
+{
+  "label": "worker/global-scope.json",
+  "value": {
+    "SharedWorkerPresentOnMain": true,
+    "workerBlobURLOk": true,
+    "workerGlobalScope": {
+      "selfHasAtob": true,
+      "selfHasCrypto": true,
+      "selfHasFetch": true,
+      "selfHasImportScripts": true,
+      "selfHasPerformance": true,
+      "selfHasPostMessage": true,
+      "typeofSelf": "object"
+    },
+    "workerNavigator": {
+      "has": {
+        "bluetooth": false,
+        "clipboard": false,
+        "cookieEnabled": false,
+        "credentials": false,
+        "deviceMemory": false,
+        "doNotTrack": false,
+        "geolocation": false,
+        "hardwareConcurrency": true,
+        "hid": false,
+        "language": true,
+        "languages": true,
+        "locks": false,
+        "maxTouchPoints": false,
+        "mediaCapabilities": true,
+        "mediaDevices": false,
+        "mimeTypes": false,
+        "onLine": true,
+        "pdfViewerEnabled": false,
+        "permissions": true,
+        "platform": true,
+        "plugins": false,
+        "presentation": false,
+        "serial": false,
+        "serviceWorker": false,
+        "storage": false,
+        "usb": false,
+        "userAgent": true,
+        "userAgentData": false,
+        "webdriver": false
+      },
+      "typeofNavigator": "object"
+    },
+    "workerOffscreenCanvasPresent": true,
+    "workerSharedWorkerPresent": false
+  },
+  "meta": {
+    "capturedAt": "2026-04-16T20:40:40.516Z",
+    "platform": "darwin",
+    "notes": "Chrome 146 DedicatedWorkerGlobalScope + WorkerNavigator surface."
+  }
+}

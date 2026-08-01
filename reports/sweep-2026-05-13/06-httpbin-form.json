@@ -1,0 +1,300 @@
+{
+  "task": {
+    "id": "06-httpbin-form",
+    "title": "httpbin: fill form fields and submit, confirm POST echo",
+    "description": "End-to-end form interaction including text input, radio, checkbox, textarea, and submit."
+  },
+  "startedAt": "2026-05-14T05:37:12.606Z",
+  "durationMs": 3389,
+  "status": "pass",
+  "finalUrl": "https://httpbin.org/post",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://httpbin.org/forms/post",
+      "status": "pass",
+      "durationMs": 655,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "title": "",
+        "textLength": 181,
+        "interactables": 25,
+        "links": 0,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Form fields present",
+      "status": "pass",
+      "durationMs": 19,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "act",
+      "description": "Fill customer name",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Fill telephone",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Fill email",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 6,
+      "op": "act",
+      "description": "Pick the medium radio",
+      "status": "pass",
+      "durationMs": 11,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "click"
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Check the bacon topping",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "click"
+      }
+    },
+    {
+      "index": 8,
+      "op": "act",
+      "description": "Fill delivery time",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 9,
+      "op": "act",
+      "description": "Fill comments textarea",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "finalUrl": "https://httpbin.org/forms/post",
+        "interactables": 25,
+        "textLength": 181,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 10,
+      "op": "evaluate",
+      "description": "Pre-submit: read back form values",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": {
+          "custname": "Steer Agent",
+          "custtel": "555-0100",
+          "custemail": "steer@example.test",
+          "size": [
+            "medium"
+          ],
+          "topping": [
+            "bacon"
+          ],
+          "delivery": "18:30",
+          "comments": "Extra crispy, please. Sent via SteerBrowser."
+        }
+      }
+    },
+    {
+      "index": 11,
+      "op": "act",
+      "description": "Submit the order form",
+      "status": "pass",
+      "durationMs": 2631,
+      "details": {
+        "finalUrl": "https://httpbin.org/post",
+        "interactables": 0,
+        "textLength": 1250,
+        "action": "submit"
+      }
+    },
+    {
+      "index": 12,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 13,
+      "op": "evaluate",
+      "description": "URL landed on /post echo endpoint",
+      "status": "pass",
+      "durationMs": 36,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 14,
+      "op": "evaluate",
+      "description": "Body JSON contains our submitted fields",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "custname": "Steer Agent",
+          "custemail": "steer@example.test",
+          "size": "medium",
+          "topping": "bacon",
+          "comments": "Extra crispy, please. Sent via SteerBrowser."
+        }
+      }
+    }
+  ],
+  "captures": {
+    "pre_submit_state": {
+      "custname": "Steer Agent",
+      "custtel": "555-0100",
+      "custemail": "steer@example.test",
+      "size": [
+        "medium"
+      ],
+      "topping": [
+        "bacon"
+      ],
+      "delivery": "18:30",
+      "comments": "Extra crispy, please. Sent via SteerBrowser."
+    },
+    "post_echo": {
+      "custname": "Steer Agent",
+      "custemail": "steer@example.test",
+      "size": "medium",
+      "topping": "bacon",
+      "comments": "Extra crispy, please. Sent via SteerBrowser."
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

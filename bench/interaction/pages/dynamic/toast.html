@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toast notifications</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  #toasts { position: fixed; bottom: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: #111; color: #fff; padding: 10px 16px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Document editor</h1>
+<button id="save" type="button">Save</button>
+<button id="delete" type="button">Delete</button>
+<div id="toasts" aria-live="polite"></div>
+<script>
+  function toast(message) {
+    const div = document.createElement("div");
+    div.className = "toast";
+    div.textContent = message;
+    document.getElementById("toasts").appendChild(div);
+    // Auto-dismiss.
+    setTimeout(() => div.remove(), 2000);
+  }
+  document.getElementById("save").addEventListener("click", () => toast("Saved"));
+  document.getElementById("delete").addEventListener("click", () => toast("Deleted"));
+</script>
+</body>
+</html>

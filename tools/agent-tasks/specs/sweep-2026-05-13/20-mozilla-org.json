@@ -1,0 +1,35 @@
+{
+  "id": "20-mozilla-org",
+  "title": "mozilla.org: navigate, follow a link to Firefox download page",
+  "description": "Tests static SSR marketing pages with mid-page anchor navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.mozilla.org/en-US/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Body mentions Mozilla and Firefox",
+      "expression": "const t = document.body && document.body.textContent || ''; return /mozilla/i.test(t) && /firefox/i.test(t);",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find a Firefox-related link (firefox.com or /firefox path)",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /firefox\\.com/.test(h || '') || /\\/firefox\\b/.test(h || '')); return Array.from(new Set(a)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "firefox_links"
+    },
+    {
+      "op": "act",
+      "description": "Click first Firefox link (cross-origin to firefox.com or mozilla /firefox path)",
+      "action": { "type": "click", "selector": "a[href*='firefox.com'], a[href*='/firefox/'], a[href*='/firefox?'], a[href$='/firefox']" },
+      "postWaitMs": 4500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Landed on a firefox-related URL",
+      "expression": "return /firefox/i.test(window.location.hostname || window.location.pathname || '') || /firefox/i.test(window.location.href || '');",
+      "expect": "truthy"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+node_modules/
+dist/
+.wrangler/
+.wrangler-out/
+.dev.vars
+*.log
+*.cpuprofile
+native/target/
+
+# PGO artifacts (regenerate via native/scripts/pgo-release.sh)
+*.profraw
+*.profdata
+
+# Compiled binaries
+tls-proxy/tls-proxy
+
+# Local browser profiles, oracle binaries, cookies, caches, and fidelity workspaces.
+# This directory can contain credentials and machine-specific browsing data.
+.opensteer/
+
+# Platform-specific tooling runtimes. Recreate them on each development machine.
+.codex-tools/
+
+# Test artifacts
+*.tmp
+corpus/reports/*
+!corpus/reports/.gitkeep
+corpus/screenshots/*
+!corpus/screenshots/.gitkeep
+
+# Exact, reproducible upstream conformance slices and generated result files.
+# Fetch with `npm run conformance:fetch`; no moving external corpus is vendored.
+.cache/conformance/
+conformance/results/
+
+# Probe runner generates timestamped JSON snapshots and stdout dumps on each
+# run; the canonical scoreboard lives in tools/probe-native-vs-chrome/RESULTS.md.
+tools/probe-native-vs-chrome/results/*
+!tools/probe-native-vs-chrome/results/.gitkeep

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character Counter</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  textarea { width: 100%; min-height: 5rem; font: inherit; }
+  #counter { margin-top: 0.35rem; }
+  #counter.over { color: #b00020; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Character counter</h1>
+<label for="tweet">Message</label>
+<textarea id="tweet" maxlength="50" placeholder="What's happening?"></textarea>
+<div id="counter">0 / 50</div>
+<div id="remaining">50 remaining</div>
+
+<script>
+  const LIMIT = 50;
+  const tweet = document.getElementById("tweet");
+  function update() {
+    const n = tweet.value.length;
+    const counter = document.getElementById("counter");
+    counter.textContent = `${n} / ${LIMIT}`;
+    counter.classList.toggle("over", n >= LIMIT);
+    document.getElementById("remaining").textContent = `${LIMIT - n} remaining`;
+  }
+  tweet.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

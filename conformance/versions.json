@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-07-31",
+  "suites": {
+    "wpt": {
+      "repository": "https://github.com/web-platform-tests/wpt.git",
+      "rawBase": "https://raw.githubusercontent.com/web-platform-tests/wpt",
+      "revision": "bad12620fb9173a9378f99c4e5a6b2d43d599df1",
+      "environmentRoot": "WPT_ROOT",
+      "cacheRoot": ".cache/conformance/wpt"
+    },
+    "test262": {
+      "repository": "https://github.com/tc39/test262.git",
+      "rawBase": "https://raw.githubusercontent.com/tc39/test262",
+      "revision": "b363f29d3c43c626dc852744ad64a0b48a003693",
+      "environmentRoot": "TEST262_ROOT",
+      "cacheRoot": ".cache/conformance/test262"
+    }
+  }
+}

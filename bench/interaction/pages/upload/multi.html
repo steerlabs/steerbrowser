@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multiple file upload</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Multiple file input</h1>
+
+<input id="files" type="file" multiple>
+<p>Names: <span id="names">none</span></p>
+<p>Count: <span id="count">0</span></p>
+<p>Total bytes: <span id="total">0</span></p>
+
+<script>
+  const input = document.getElementById("files");
+  input.addEventListener("change", () => {
+    const fs = [...input.files];
+    document.getElementById("names").textContent = fs.length ? fs.map((f) => f.name).join(",") : "none";
+    document.getElementById("count").textContent = String(fs.length);
+    document.getElementById("total").textContent = String(fs.reduce((a, f) => a + f.size, 0));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "steer-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark: steer vs headless Chromium vs plain GET on real websites (latency, memory, CPU, and content accuracy vs a real browser).",
+  "scripts": {
+    "bench": "node run.mjs",
+    "bench:http-cache": "node http-cache-ab.mjs",
+    "bench:lifecycle": "node lifecycle.mjs",
+    "bench:startup": "node startup-throughput.mjs",
+    "report": "node report.mjs",
+    "verify:packaging": "node verify-native-packaging.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "playwright-core": "^1.61.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "24-medium-article",
+  "title": "Medium: open a featured tag page, enumerate article headlines",
+  "description": "Heavy SPA. Medium uses React + lazy-loaded sections.",
+  "steps": [
+    { "op": "navigate", "url": "https://medium.com/tag/programming", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Document Cloudflare challenge state vs hydrated content",
+      "expression": "const body = (document.body && document.body.textContent || ''); return { cfChallenge: /performing security verification|verification successful/i.test(body), bodyLen: body.length, title: document.title };",
+      "capture": "cf_state"
+    },
+    {
+      "op": "evaluate",
+      "description": "If hydrated, enumerate article anchors with /@user/path-name format",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || x.href || '').filter(h => /^https?:\\/\\/medium\\.com\\/@/.test(h) || /^\\/@/.test(h)); return Array.from(new Set(a)).slice(0, 10);",
+      "capture": "article_links"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-04-14T02:28:02.252Z",
+  "source": "Chrome via Puppeteer",
+  "cases": [
+    {
+      "name": "sans-regular-revenue",
+      "families": "Liberation Sans, Arial, sans-serif",
+      "font": "16px \"Steer Sans\"",
+      "sizePx": 16,
+      "weight": 400,
+      "style": "normal",
+      "letterSpacing": 0,
+      "wordSpacing": 0,
+      "text": "Revenue Q4",
+      "metrics": {
+        "width": 89.84,
+        "actualBoundingBoxLeft": -1.31,
+        "actualBoundingBoxRight": 89.37,
+        "actualBoundingBoxAscent": 11.17,
+        "actualBoundingBoxDescent": 3.02,
+        "fontBoundingBoxAscent": 14,
+        "fontBoundingBoxDescent": 3
+      }
+    },
+    {
+      "name": "sans-bold-italic-ligatures",
+      "families": "Liberation Sans, Arial, sans-serif",
+      "font": "italic 700 18px \"Steer Sans\"",
+      "sizePx": 18,
+      "weight": 700,
+      "style": "italic",
+      "letterSpacing": 0,
+      "wordSpacing": 0,
+      "text": "office ffi",
+      "metrics": {
+        "width": 69.35,
+        "actualBoundingBoxLeft": -0.55,
+        "actualBoundingBoxRight": 69.65,
+        "actualBoundingBoxAscent": 13.04,
+        "actualBoundingBoxDescent": 0.18,
+        "fontBoundingBoxAscent": 16,
+        "fontBoundingBoxDescent": 4
+      }
+    },
+    {
+      "name": "serif-regular-descenders",
+      "families": "Liberation Serif, Georgia, serif",
+      "font": "20px \"Steer Serif\"",
+      "sizePx": 20,
+      "weight": 400,
+      "style": "normal",
+      "letterSpacing": 0,
+      "wordSpacing": 0,
+      "text": "Ágjpqy",
+      "metrics": {
+        "width": 60,
+        "actualBoundingBoxLeft": -0.2,
+        "actualBoundingBoxRight": 59.92,
+        "actualBoundingBoxAscent": 17.17,
+        "actualBoundingBoxDescent": 4.32,
+        "fontBoundingBoxAscent": 18,
+        "fontBoundingBoxDescent": 4
+      }
+    },
+    {
+      "name": "mono-regular-caps",
+      "families": "Liberation Mono, Courier New, monospace",
+      "font": "16px \"Steer Mono\"",
+      "sizePx": 16,
+      "weight": 400,
+      "style": "normal",
+      "letterSpacing": 0,
+      "wordSpacing": 0,
+      "text": "AVATAR 0123",
+      "metrics": {
+        "width": 105.62,
+        "actualBoundingBoxLeft": 0,
+        "actualBoundingBoxRight": 104.6,
+        "actualBoundingBoxAscent": 10.7,
+        "actualBoundingBoxDescent": 0.16,
+        "fontBoundingBoxAscent": 13,
+        "fontBoundingBoxDescent": 5
+      }
+    },
+    {
+      "name": "sans-spacing",
+      "families": "Liberation Sans, Arial, sans-serif",
+      "font": "16px \"Steer Sans\"",
+      "sizePx": 16,
+      "weight": 400,
+      "style": "normal",
+      "letterSpacing": 0.5,
+      "wordSpacing": 2,
+      "text": "space test",
+      "metrics": {
+        "width": 79.93,
+        "actualBoundingBoxLeft": -0.45,
+        "actualBoundingBoxRight": 79.31,
+        "actualBoundingBoxAscent": 10.34,
+        "actualBoundingBoxDescent": 3.32,
+        "fontBoundingBoxAscent": 14,
+        "fontBoundingBoxDescent": 3
+      }
+    }
+  ]
+}

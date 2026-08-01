@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dropdown Menu</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; }
+  .menu-wrap { position: relative; display: inline-block; }
+  #menu-btn { padding: 8px 14px; cursor: pointer; }
+  [role="menu"] {
+    display: none; position: absolute; top: 100%; left: 0;
+    min-width: 180px; background: #fff; border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; padding: 4px 0; list-style: none; z-index: 10;
+  }
+  [role="menu"].open { display: block; }
+  [role="menuitem"] {
+    display: block; width: 100%; text-align: left; padding: 8px 14px;
+    border: none; background: transparent; cursor: pointer; font-size: 14px;
+  }
+  [role="menuitem"]:hover, [role="menuitem"].focus { background: #eef3ff; }
+  .submenu-wrap { position: relative; }
+  .submenu {
+    display: none; position: absolute; left: 100%; top: 0;
+    min-width: 160px; background: #fff; border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; padding: 4px 0; list-style: none;
+  }
+  .submenu.open { display: block; }
+  #result { margin-top: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Actions Menu</h1>
+<div class="menu-wrap">
+  <button type="button" id="menu-btn" aria-haspopup="menu" aria-expanded="false">Actions</button>
+  <ul role="menu" id="menu" aria-labelledby="menu-btn">
+    <li role="none"><button type="button" role="menuitem" id="mi-copy">Copy</button></li>
+    <li role="none"><button type="button" role="menuitem" id="mi-paste">Paste</button></li>
+    <li role="none" class="submenu-wrap" id="share-wrap">
+      <button type="button" role="menuitem" id="mi-share" aria-haspopup="menu" aria-expanded="false">Share ▸</button>
+      <ul role="menu" class="submenu" id="submenu" aria-label="Share">
+        <li role="none"><button type="button" role="menuitem" id="mi-email">Email</button></li>
+        <li role="none"><button type="button" role="menuitem" id="mi-twitter">Twitter</button></li>
+        <li role="none"><button type="button" role="menuitem" id="mi-link">Copy link</button></li>
+      </ul>
+    </li>
+    <li role="none"><button type="button" role="menuitem" id="mi-delete">Delete</button></li>
+  </ul>
+</div>
+<p id="result">none</p>
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("menu");
+  const share = document.getElementById("mi-share");
+  const submenu = document.getElementById("submenu");
+  const result = document.getElementById("result");
+
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) setSub(false);
+  }
+  function setSub(open) {
+    submenu.classList.toggle("open", open);
+    share.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
+  // Open submenu on hover OR click. Do not auto-close on mouseleave —
+  // that races with moving the pointer to a nested item (breaks Playwright).
+  share.addEventListener("mouseenter", () => setSub(true));
+  share.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setSub(true);
+  });
+
+  menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+    if (item.id === "mi-share") return;
+    item.addEventListener("click", () => {
+      result.textContent = item.textContent.trim();
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".menu-wrap")) setMenu(false);
+  });
+</script>
+</body>
+</html>

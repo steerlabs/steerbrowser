@@ -1,0 +1,12 @@
+import { NativeRuntime } from "../../src/runtime/native-client.js";
+import type { FingerprintProfile } from "../../src/types.js";
+const P = { id: "chrome-macos-default", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36" } as unknown as FingerprintProfile;
+const BASE = process.env.STEER_URL ?? "http://127.0.0.1:8788";
+const url = process.argv[2] ?? "https://apnews.com/";
+const rt = new NativeRuntime(BASE, {});
+const t0 = Date.now();
+const res = await rt.load({ html: "", url, profile: P, timeout: 45000, scriptTimeout: 0 });
+const ms = Date.now() - t0;
+const d: any = await rt.getRuntimeDiagnostics?.();
+console.log(`${url} loadMs=${ms} title="${res.title}" links=${res.links?.length??0} challenge=${d?.challenge?.type??'none'} agentNext=${d?.agentNext?.action??'?'}`);
+await rt.close();

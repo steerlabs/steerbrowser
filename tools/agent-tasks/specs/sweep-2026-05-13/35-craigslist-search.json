@@ -1,0 +1,27 @@
+{
+  "id": "35-craigslist-search",
+  "title": "Craigslist NYC: search 'desk', enumerate listings",
+  "description": "Old-school server-rendered classifieds. Tests basic catalog scraping.",
+  "steps": [
+    { "op": "navigate", "url": "https://newyork.craigslist.org/search/sss?query=desk" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we landed on a search-results page",
+      "expression": "return /craigslist/i.test(document.title || '') && /\\/search\\/sss/.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for listing titles",
+      "expression": "const a = Array.from(document.querySelectorAll('a.posting-title, a.titlestring, li.cl-search-result a')).map(x => (x.textContent || '').trim()).filter(t => t.length > 4).slice(0, 10); return a;",
+      "capture": "listing_titles"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for prices in body",
+      "expression": "const t = (document.body && document.body.textContent || ''); const m = t.match(/\\$\\d+(?:,\\d{3})?(?:\\.\\d{2})?/g); return m ? m.slice(0, 10) : [];",
+      "capture": "prices"
+    }
+  ]
+}

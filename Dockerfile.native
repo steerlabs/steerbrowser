@@ -1,0 +1,52 @@
+FROM rust:1.94.1-bookworm@sha256:6ae102bdbf528294bc79ad6e1fae682f6f7c2a6e6621506ba959f9685b308a55 AS builder
+
+# Keep Docker and `native/rust-toolchain.toml` on the same patch release.
+# The digest is the multi-architecture image index, not one platform manifest.
+ENV RUSTUP_TOOLCHAIN=1.94.1
+
+WORKDIR /app
+COPY native/ native/
+RUN cd native && cargo build --release --locked -p steer-cli
+
+FROM debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libgcc-s1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 steer \
+    && useradd --uid 10001 --gid steer --create-home \
+        --home-dir /home/steer --shell /usr/sbin/nologin steer \
+    && chown root:root /home/steer \
+    && chmod 0555 /home/steer
+
+COPY --from=builder /app/native/target/release/steer /usr/local/bin/steer
+COPY native/assets /usr/local/share/steerbrowser/assets
+COPY LICENSE THIRD_PARTY_NOTICES.md native/THIRD_PARTY_LICENSES.html /usr/local/share/doc/steerbrowser/
+
+ENV HOME=/home/steer
+WORKDIR /home/steer
+USER 10001:10001
+
+EXPOSE 8788
+
+# The engine renders 100% in software (no GPU/Metal/Vulkan/GL), so this image
+# runs unchanged on GPU-less hosts. On Linux, each isolate derives its V8 heap
+# policy from the process's finite cgroup memory limit while reserving space for
+# Rust DOM/layout state, response buffers, decoded resources, thread stacks,
+# allocator overhead, and V8's emergency unwind. Unconstrained hosts and limits
+# of at least 1216 MiB retain the regular 64 MiB initial / 768 MiB soft /
+# 1024 MiB hard policy. A 512 MiB cgroup uses 64 / 288 / 352 MiB instead.
+# Total RSS can still include transient native/compiler allocations outside the
+# V8 heap, so validate representative pages at the container boundary.
+#
+# These server-level controls are supported for memory-limited sandboxes:
+#   STEER_MAX_SESSIONS           concurrent sessions (default 256).
+#   STEER_SESSION_IDLE_TTL_SECS  evict idle sessions to reclaim memory sooner.
+# Lower concurrency and idle TTL based on measured whole-process peak RSS for
+# your workload. `MALLOC_ARENA_MAX=2` can reduce glibc fragmentation/retention.
+#
+# Memory release is adaptive rather than an unconditional tax on every page:
+# the server batches cache eviction + glibc `malloc_trim`, and runs it sooner
+# when a Linux cgroup is small or under pressure. This returns freed DOM/style/
+# response pages to the OS without serializing every tiny one-shot request.
+CMD ["steer", "serve", "--host", "0.0.0.0", "--port", "8788"]

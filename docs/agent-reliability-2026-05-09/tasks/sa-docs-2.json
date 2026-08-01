@@ -1,0 +1,305 @@
+{
+  "task": {
+    "id": "sa-docs-2",
+    "title": "Vercel docs SPA navigation: /docs -> Getting Started -> framework sub-page, extract heading/url/code at each level",
+    "description": "Modern SPA documentation site. Validates Vercel docs landing, navigation into Getting Started, then a deeper drill into a framework guide. Captures heading, URL, and a code example at each level."
+  },
+  "startedAt": "2026-05-10T02:36:59.264Z",
+  "durationMs": 8583,
+  "status": "fail",
+  "finalUrl": "https://vercel.com/docs/frameworks",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://vercel.com/docs",
+      "status": "pass",
+      "durationMs": 1151,
+      "details": {
+        "finalUrl": "https://vercel.com/docs",
+        "title": "Vercel Documentation",
+        "textLength": 8853,
+        "interactables": 278,
+        "links": 231,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture top h1 on /docs landing",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Vercel Documentation",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Capture URL on /docs landing",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "/docs",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Locate a Getting Started link in the docs nav/sidebar",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "length": 1,
+          "sample": [
+            "/docs/getting-started-with-vercel"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Click into Getting Started",
+      "status": "pass",
+      "durationMs": 3745,
+      "details": {
+        "finalUrl": "https://vercel.com/docs/getting-started-with-vercel",
+        "interactables": 271,
+        "textLength": 8462,
+        "action": "click"
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Capture heading + URL after first SPA navigation",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "url": "/docs/getting-started-with-vercel",
+          "h1": "Getting started with Vercel",
+          "h2": "Prerequisites"
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Locate a deeper framework / sub-page link from this Getting Started page",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "length": 8,
+          "sample": [
+            "/docs/frameworks",
+            "/docs/cli",
+            "/docs/cli/install"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 9,
+      "op": "act",
+      "description": "Click into a deeper sub-page (framework guide / next deeper docs route)",
+      "status": "pass",
+      "durationMs": 3655,
+      "details": {
+        "finalUrl": "https://vercel.com/docs/frameworks",
+        "interactables": 256,
+        "textLength": 9121,
+        "action": "click"
+      }
+    },
+    {
+      "index": 10,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 11,
+      "op": "evaluate",
+      "description": "Capture heading + URL after second SPA navigation",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": {
+          "url": "/docs/frameworks",
+          "h1": "Frameworks on Vercel",
+          "h2": "Deploy a Template"
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 12,
+      "op": "evaluate",
+      "description": "Capture at least one code example from the deeper page",
+      "status": "fail",
+      "durationMs": 2,
+      "errorMessage": "expectation 'non-empty-string' failed",
+      "details": {
+        "preview": null,
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "level0_heading": "Vercel Documentation",
+    "level0_url": "/docs",
+    "getting_started_links": [
+      "/docs/getting-started-with-vercel"
+    ],
+    "level1": {
+      "url": "/docs/getting-started-with-vercel",
+      "h1": "Getting started with Vercel",
+      "h2": "Prerequisites"
+    },
+    "deeper_links": [
+      "/docs/frameworks",
+      "/docs/cli",
+      "/docs/cli/install",
+      "/docs/cli/integration#vercel-integration-add",
+      "/docs/environment-variables",
+      "/docs/domains/set-up-custom-domain",
+      "/docs/functions",
+      "/docs/frameworks/full-stack/nuxt"
+    ],
+    "level2": {
+      "url": "/docs/frameworks",
+      "h1": "Frameworks on Vercel",
+      "h2": "Deploy a Template"
+    },
+    "code_example": null
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 49,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 49,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "%c\n▲\n\n    ____                               _ __\n   / __ \\________  ____ _____ ___     (_) /_\n  / / / / ___/ _ \\/ __ `/ __ `__ \\   / / __/\n / /_/ / /  /  __/ /_/ / / / / / /  / / /__\n/_____/_/   \\___/\\__,_/_/ /_/ /_/  /_/\\__( )\n   _____ __    _          _ __           |/\n  / ___// /_  (_)___     (_) /_\n  \\__ \\/ __ \\/ / __ \\   / / __/\n ___/ / / / / / /_/ /  / / /_\n/____/_/ /_/_/ .___/  /_/\\__/\n            /_/\n  \n\nHello!\n\n- Open Source https://vercel.com/oss\n- Careers https://vercel.com/careers\n- Status https://vercel-status.com\n\n font-family: \"Geist Mono\", monospace; white-space: pre; line-height: 1;"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "%c\n▲\n\n    ____                               _ __\n   / __ \\________  ____ _____ ___     (_) /_\n  / / / / ___/ _ \\/ __ `/ __ `__ \\   / / __/\n / /_/ / /  /  __/ /_/ / / / / / /  / / /__\n/_____/_/   \\___/\\__,_/_/ /_/ /_/  /_/\\__( )\n   _____ __    _          _ __           |/\n  / ___// /_  (_)___     (_) /_\n  \\__ \\/ __ \\/ / __ \\   / / __/\n ___/ / / / / / /_/ /  / / /_\n/____/_/ /_/_/ .___/  /_/\\__/\n            /_/\n  \n\nHello!\n\n- Open Source https://vercel.com/oss\n- Careers https://vercel.com/careers\n- Status https://vercel-status.com\n\n font-family: \"Geist Mono\", monospace; white-space: pre; line-height: 1;"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

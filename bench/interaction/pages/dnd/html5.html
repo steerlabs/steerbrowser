@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML5 drag and drop basics</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  .row { display: flex; gap: 24px; margin-bottom: 28px; align-items: flex-start; }
+  ul.pool { list-style: none; margin: 0; padding: 8px; border: 1px solid #999; width: 140px; min-height: 40px; }
+  ul.pool li { padding: 6px 8px; margin: 4px 0; background: #dbeafe; border: 1px solid #60a5fa; cursor: grab; user-select: none; }
+  .zone { width: 170px; min-height: 90px; border: 2px dashed #888; padding: 8px; user-select: none; }
+  .zone ul { list-style: none; margin: 0; padding: 0; }
+  .zone li { padding: 6px 8px; margin: 4px 0; background: #dcfce7; border: 1px solid #4ade80; }
+  #trash-zone { border-color: #dc2626; }
+  .chip { display: inline-block; padding: 8px 14px; background: #fde68a; border: 1px solid #d97706; cursor: grab; user-select: none; }
+</style>
+</head>
+<body>
+<h1>HTML5 native drag and drop</h1>
+
+<!-- widget 1: drag a fruit into one of two baskets -->
+<div class="row">
+  <ul class="pool" id="fruit-list">
+    <li id="apple" draggable="true">Apple</li>
+    <li id="pear" draggable="true">Pear</li>
+  </ul>
+  <div class="zone" id="basket-a"><strong>Basket A</strong><ul></ul></div>
+  <div class="zone" id="basket-b"><strong>Basket B</strong><ul></ul></div>
+  <div>status: <output id="h5-status">none</output></div>
+</div>
+
+<!-- widget 2: dataTransfer payload echo -->
+<div class="row">
+  <span class="chip" id="dt-chip" draggable="true">payload chip</span>
+  <div class="zone" id="dt-zone">drop here</div>
+  <div>payload: <output id="dt-echo">none</output></div>
+</div>
+
+<!-- widget 3: drag a document to the trash to delete it -->
+<div class="row">
+  <ul class="pool" id="doc-list">
+    <li id="doc-1" draggable="true">Report.pdf</li>
+    <li id="doc-2" draggable="true">Notes.txt</li>
+    <li id="doc-3" draggable="true">Photo.png</li>
+  </ul>
+  <div class="zone" id="trash-zone">Trash</div>
+  <div>docs left: <output id="doc-count">3</output></div>
+</div>
+
+<script>
+  let dragged = null;
+
+  // widget 1
+  for (const li of document.querySelectorAll("#fruit-list li")) {
+    li.addEventListener("dragstart", (e) => {
+      dragged = li;
+      e.dataTransfer.setData("text/plain", li.id);
+    });
+  }
+  for (const zone of [document.getElementById("basket-a"), document.getElementById("basket-b")]) {
+    zone.addEventListener("dragover", (e) => e.preventDefault());
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (!dragged) return;
+      zone.querySelector("ul").appendChild(dragged);
+      document.getElementById("h5-status").textContent = dragged.id + ":" + zone.id;
+      dragged = null;
+    });
+  }
+
+  // widget 2: the payload must travel through the DataTransfer store itself
+  document.getElementById("dt-chip").addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", "steer-payload-42");
+  });
+  const dtZone = document.getElementById("dt-zone");
+  dtZone.addEventListener("dragover", (e) => e.preventDefault());
+  dtZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    document.getElementById("dt-echo").textContent = e.dataTransfer.getData("text/plain") || "empty";
+  });
+
+  // widget 3
+  for (const li of document.querySelectorAll("#doc-list li")) {
+    li.addEventListener("dragstart", () => { dragged = li; });
+  }
+  const trash = document.getElementById("trash-zone");
+  trash.addEventListener("dragover", (e) => e.preventDefault());
+  trash.addEventListener("drop", (e) => {
+    e.preventDefault();
+    if (!dragged || !dragged.id.startsWith("doc-")) return;
+    dragged.remove();
+    dragged = null;
+    document.getElementById("doc-count").textContent =
+      String(document.querySelectorAll("#doc-list li").length);
+  });
+</script>
+</body>
+</html>

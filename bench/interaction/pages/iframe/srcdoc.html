@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>srcdoc iframe</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  iframe { border: 1px solid #999; display: block; }
+</style>
+</head>
+<body>
+<h1>Inline srcdoc frame</h1>
+<p>Count: <span id="sdcount">0</span></p>
+<iframe id="sd" width="300" height="150" srcdoc="
+  &lt;body style='margin:0'&gt;
+    &lt;p id='sdmark' hidden&gt;srcdoc-alive&lt;/p&gt;
+    &lt;button id='sd-btn' style='width:100vw;height:100vh'
+      onclick=&quot;const c = parent.document.getElementById('sdcount'); c.textContent = String(Number(c.textContent) + 1);&quot;&gt;
+      srcdoc button
+    &lt;/button&gt;
+  &lt;/body&gt;"></iframe>
+</body>
+</html>

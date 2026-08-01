@@ -1,0 +1,11 @@
+[package]
+name = "steer-http1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Hand-built HTTP/1.1 request/response codec for SteerBrowser. Owns the wire format directly so it can be paired with the steer-tls fingerprint surface and a future steer-http connection multiplexer. Pure state machine — no I/O, no async runtime, no allocator surprises."
+
+[dependencies]
+thiserror = "1"

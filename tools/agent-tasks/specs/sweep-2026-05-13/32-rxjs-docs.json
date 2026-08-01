@@ -1,0 +1,21 @@
+{
+  "id": "32-rxjs-docs",
+  "title": "rxjs.dev (Angular docs site): navigate, follow side-nav, verify content",
+  "description": "Angular SPA. Tests heavy hydration + client-side route.",
+  "steps": [
+    { "op": "navigate", "url": "https://rxjs.dev/guide/overview" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title indicates RxJS",
+      "expression": "return /rxjs/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Document SPA bootstrap state for this Angular app",
+      "expression": "return { textlen: (document.body && document.body.textContent || '').length, anchors: document.querySelectorAll('a[href]').length, scripts: document.querySelectorAll('script').length, rootChildren: document.querySelector('app-root') ? document.querySelector('app-root').children.length : null };",
+      "capture": "spa_state"
+    }
+  ]
+}

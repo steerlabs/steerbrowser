@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Infinite Scroll</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .infinite{height:220px;overflow:auto;border:1px solid #d8deea;border-radius:14px;background:#fff;padding:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Infinite Scroll</h1>
+      <div id="infinite-box" class="infinite"></div>
+      <p id="infinite-status" class="status" data-count="0">0</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const box = document.querySelector('#infinite-box');
+    let loaded = 0;
+    function loadMore() {
+      const next = [];
+      for (let i = 0; i < 10; i += 1) {
+        loaded += 1;
+        next.push('<div class="card">Item ' + loaded + '</div>');
+      }
+      box.insertAdjacentHTML('beforeend', next.join(''));
+      document.querySelector('#infinite-status').dataset.count = String(loaded);
+      document.querySelector('#infinite-status').textContent = String(loaded);
+    }
+    box.addEventListener('scroll', () => {
+      if (loaded < 20) loadMore();
+    });
+    loadMore();
+  })();
+  </script>
+</body>
+</html>

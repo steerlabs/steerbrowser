@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture SPA Hash Routing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .route-links{display:flex;gap:12px;margin-bottom:18px}.route-links a{padding:10px 14px;border-radius:999px;background:#dbe7ff;text-decoration:none}.route-view{min-height:140px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>SPA Hash Routing</h1>
+      <nav class="route-links">
+        <a id="route-home" href="#home">Home</a>
+        <a id="route-settings" href="#settings">Settings</a>
+        <a id="route-billing" href="#billing">Billing</a>
+      </nav>
+      <article id="route-view" class="route-view card" data-route="home">Home route content.</article>
+      <p id="route-status" class="status" data-route="home">home</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const views = {
+      home: 'Home route content.',
+      settings: 'Settings route content loaded.',
+      billing: 'Billing route content loaded.'
+    };
+    function render(route) {
+      const key = views[route] ? route : 'home';
+      document.querySelector('#route-view').textContent = views[key];
+      document.querySelector('#route-view').dataset.route = key;
+      document.querySelector('#route-status').dataset.route = key;
+      document.querySelector('#route-status').textContent = key;
+    }
+    window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+    render(location.hash.slice(1));
+  })();
+  </script>
+</body>
+</html>

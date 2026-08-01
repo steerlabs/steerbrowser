@@ -1,0 +1,151 @@
+{
+  "task": {
+    "id": "26-arxiv-paper",
+    "title": "arXiv: open a known paper abstract page, extract title + authors + abstract",
+    "description": "Plain server-rendered scientific paper landing."
+  },
+  "startedAt": "2026-05-14T05:40:05.788Z",
+  "durationMs": 992,
+  "status": "pass",
+  "finalUrl": "https://arxiv.org/abs/1706.03762",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://arxiv.org/abs/1706.03762",
+      "status": "pass",
+      "durationMs": 976,
+      "details": {
+        "finalUrl": "https://arxiv.org/abs/1706.03762",
+        "title": "[1706.03762] Attention Is All You Need",
+        "textLength": 5126,
+        "interactables": 144,
+        "links": 90,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title mentions arXiv or attention",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Extract paper title",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Computer Science > Computation and Language",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Extract authors",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Extract abstract",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an at...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Find related links (PDF, BibTeX, etc.)",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "length": 2,
+          "sample": [
+            "/pdf/1706.03762",
+            "https://dblp.uni-trier.de/rec/bibtex/journals/corr/VaswaniSPUJGKP17"
+          ]
+        }
+      }
+    }
+  ],
+  "captures": {
+    "paper_title": "Computer Science > Computation and Language",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+    "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more ",
+    "related_links": [
+      "/pdf/1706.03762",
+      "https://dblp.uni-trier.de/rec/bibtex/journals/corr/VaswaniSPUJGKP17"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

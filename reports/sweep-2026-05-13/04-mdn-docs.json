@@ -1,0 +1,716 @@
+{
+  "task": {
+    "id": "04-mdn-docs",
+    "title": "MDN: read Array.reduce, follow See Also to Array.map",
+    "description": "Docs reading workflow with mid-document anchor navigation."
+  },
+  "startedAt": "2026-05-14T05:36:38.775Z",
+  "durationMs": 31335,
+  "status": "pass",
+  "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "status": "pass",
+      "durationMs": 15292,
+      "details": {
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+        "title": "Array.prototype.reduce() - JavaScript | MDN",
+        "textLength": 18380,
+        "interactables": 309,
+        "links": 284,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page H1 mentions reduce",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Find code-example block with sample usage",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "const asyncPipe =\n  (...functions) =>\n  (initialValue) =>\n    functions.reduce(async (acc, fn) => fn(await acc), initialValue);",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Find See Also list and pull Array.map link",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Click into Array.map page",
+      "status": "pass",
+      "durationMs": 15701,
+      "details": {
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "interactables": 296,
+        "textLength": 11907,
+        "action": "click"
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Landed on Array.map page",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "act",
+      "description": "Scroll down past Description section",
+      "status": "pass",
+      "durationMs": 313,
+      "details": {
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "interactables": 296,
+        "textLength": 11907,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Count code examples on Array.map",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": 0
+      }
+    }
+  ],
+  "captures": {
+    "reduce_code": "const asyncPipe =\n  (...functions) =>\n  (initialValue) =>\n    functions.reduce(async (acc, fn) => fn(await acc), initialValue);",
+    "map_href": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "map_example_count": 0
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "warn",
+          "message": "(Glean.platform.browser.SendBeaconFallbackUploader) The `sendBeacon` call was not serviced by the browser. Falling back to the `fetch` uploader."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNToggleSidebar.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNToggleSidebar.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNToggleSidebar.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNToggleSidebar._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNColorTheme.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNColorTheme.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNColorTheme.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNColorTheme._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNInteractiveExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNInteractiveExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNInteractiveExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNInteractiveExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNContentFeedback.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNContentFeedback.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNContentFeedback.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNContentFeedback._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSidebarFilter.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSidebarFilter.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSidebarFilter.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSidebarFilter._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "(Glean.platform.browser.FetchUploader) Unknown error while attempting to upload ping.\n Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async BrowserFetchUploader.post (https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:18219)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async l (https://developer.mozilla.org/static/client/index.88050de47c563cea.js:222:617)"
+        },
+        {
+          "level": "warn",
+          "message": "(Glean.core.Upload.PingUploadManager) Recoverable upload failure while attempting to send ping f7201f30-9859-456f-b0b5-25e602d7d7ae, will retry. Error was: no status."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNUserMenu.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNUserMenu.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNUserMenu.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNUserMenu._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNPlacementTop.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNPlacementTop.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNPlacementTop.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNPlacementTop._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:5:6471\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:19:3\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:20:3"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js: fetch aborted — navigation budget exceeded"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js: fetch aborted — navigation budget exceeded"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 4,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 2,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "warn",
+          "message": "(Glean.platform.browser.SendBeaconFallbackUploader) The `sendBeacon` call was not serviced by the browser. Falling back to the `fetch` uploader."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNToggleSidebar.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNToggleSidebar.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNToggleSidebar.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNToggleSidebar._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNColorTheme.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNColorTheme.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNColorTheme.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNColorTheme._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNInteractiveExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNInteractiveExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNInteractiveExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNInteractiveExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNContentFeedback.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNContentFeedback.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNContentFeedback.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNContentFeedback._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSidebarFilter.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSidebarFilter.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSidebarFilter.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSidebarFilter._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "(Glean.platform.browser.FetchUploader) Unknown error while attempting to upload ping.\n Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async BrowserFetchUploader.post (https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:18219)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async l (https://developer.mozilla.org/static/client/index.88050de47c563cea.js:222:617)"
+        },
+        {
+          "level": "warn",
+          "message": "(Glean.core.Upload.PingUploadManager) Recoverable upload failure while attempting to send ping f7201f30-9859-456f-b0b5-25e602d7d7ae, will retry. Error was: no status."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNUserMenu.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNUserMenu.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNUserMenu.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNUserMenu._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNPlacementTop.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNPlacementTop.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNPlacementTop.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNPlacementTop._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:5:6471\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:19:3\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:20:3"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js: fetch aborted — navigation budget exceeded"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js: fetch aborted — navigation budget exceeded"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 4,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 2,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "warn",
+          "message": "(Glean.platform.browser.SendBeaconFallbackUploader) The `sendBeacon` call was not serviced by the browser. Falling back to the `fetch` uploader."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchModal.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchModal.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchModal.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchModal._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSearchButton.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSearchButton.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSearchButton.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSearchButton._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNDropdown.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNDropdown.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNDropdown.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNDropdown._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNToggleSidebar.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNToggleSidebar.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNToggleSidebar.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNToggleSidebar._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNColorTheme.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNColorTheme.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNColorTheme.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNColorTheme._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNLanguageSwitcher.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNLanguageSwitcher.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNLanguageSwitcher.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNLanguageSwitcher._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNInteractiveExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNInteractiveExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNInteractiveExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNInteractiveExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNContentFeedback.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNContentFeedback.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNContentFeedback.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNContentFeedback._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNSidebarFilter.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNSidebarFilter.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNSidebarFilter.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNSidebarFilter._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCodeExample.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCodeExample.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCodeExample.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCodeExample._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "(Glean.platform.browser.FetchUploader) Unknown error while attempting to upload ping.\n Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async BrowserFetchUploader.post (https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:18219)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async l (https://developer.mozilla.org/static/client/index.88050de47c563cea.js:222:617)"
+        },
+        {
+          "level": "warn",
+          "message": "(Glean.core.Upload.PingUploadManager) Recoverable upload failure while attempting to send ping 77d73575-2807-4be3-86a6-53597976c6e1, will retry. Error was: no status."
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNCompatTableLazy.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNCompatTableLazy.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNCompatTableLazy.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNCompatTableLazy._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNUserMenu.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNUserMenu.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNUserMenu.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNUserMenu._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: s.getAttributeNames is not a function or its return value is not iterable\n    at new S (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:1420)\n    at k._$AC (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:4237)\n    at k.$ (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3978)\n    at k._$AI (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:3643)\n    at V (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:3:6568)\n    at MDNPlacementTop.t.update (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:29617)\n    at MDNPlacementTop.performUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:36168)\n    at MDNPlacementTop.scheduleUpdate (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35702)\n    at MDNPlacementTop._$EP (https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:35610)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:5:6471\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:19:3\n    at https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js:20:3"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/1825.54cb636cad696f0e.js: fetch aborted — navigation budget exceeded"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js",
+          "message": "Module fetch failed for https://developer.mozilla.org/static/client/7841.2cf119fa726e035e.js: fetch aborted — navigation budget exceeded"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 4,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 2,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

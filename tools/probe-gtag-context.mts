@@ -1,0 +1,11 @@
+import { chromeFetch } from "../src/browser/fetch.js";
+import { getProfileById } from "../src/fingerprint/profiles.js";
+import { CookieJar } from "../src/browser/cookies.js";
+const profile = getProfileById("mac-chrome-146-m3-retina")!;
+const jar = new CookieJar();
+const r = await chromeFetch("https://www.yelp.com/sf", { profile, cookieJar: jar, timeout: 60_000 });
+const html = await r.response.text();
+const idx = html.indexOf("googletagmanager");
+console.log("idx:", idx);
+console.log("context:", html.slice(Math.max(0, idx - 500), idx + 800));
+process.exit(0);

@@ -1,0 +1,24 @@
+{
+  "id": "22-imdb-title",
+  "title": "IMDB: open a known title page, capture title via warmup-then-extract pattern",
+  "description": "Server-rendered + heavy hydration. IMDB's React tree hydration keeps V8 busy with bursty timers/observers, requiring a generous warmup eval before extraction.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.imdb.com/title/tt0111161/", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    { "op": "wait", "ms": 2500 },
+    {
+      "op": "evaluate",
+      "description": "Warmup eval - waits out IMDB's bursty hydration so subsequent extractions land on an idle isolate",
+      "expression": "return Date.now();",
+      "timeoutMs": 30000
+    },
+    {
+      "op": "evaluate",
+      "description": "Combined extraction (single eval to minimize V8 wedge exposure)",
+      "expression": "const h = document.querySelector('h1'); const r = document.querySelector('[data-testid=\"hero-rating-bar__aggregate-rating__score\"]'); return { h1: h ? (h.textContent || '').trim().slice(0, 200) : null, rating: r ? (r.textContent || '').trim() : null, bodyLength: (document.body && document.body.textContent || '').length, titleMatchesShawshank: /shawshank/i.test(document.title || '') };",
+      "expect": "truthy",
+      "capture": "movie_data",
+      "timeoutMs": 8000
+    }
+  ]
+}

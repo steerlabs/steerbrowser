@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inner frame</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  #deep-btn { width: 100vw; height: 60vh; font-size: 1.1rem; cursor: pointer; }
+  #row { padding: 0.5rem; }
+</style>
+</head>
+<body>
+<button id="deep-btn">Deep button (two frames down)</button>
+<div id="row">
+  <input id="dinput" type="text" placeholder="deep input">
+  <span id="decho"></span>
+</div>
+<script>
+  document.getElementById("deep-btn").addEventListener("click", () => {
+    top.document.getElementById("tout").textContent = "deep-clicked";
+  });
+  const dinput = document.getElementById("dinput");
+  dinput.addEventListener("input", () => {
+    document.getElementById("decho").textContent = "deep:" + dinput.value;
+  });
+</script>
+</body>
+</html>

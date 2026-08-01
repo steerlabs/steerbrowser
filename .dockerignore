@@ -1,0 +1,12 @@
+*
+!Dockerfile.native
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!native/
+
+native/target/
+native/**/target/
+native/**/node_modules/
+native/**/.git/
+native/.cargo/
+native/**/.DS_Store

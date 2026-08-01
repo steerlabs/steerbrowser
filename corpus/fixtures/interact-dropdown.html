@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Dropdown</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .menu{display:none;gap:8px;margin-top:10px}.menu.open{display:grid}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Dropdown</h1>
+      <button id="dropdown-toggle" type="button">Open menu</button>
+      <div id="dropdown-menu" class="menu">
+        <button class="dropdown-option" data-value="alpha" type="button">Alpha</button>
+        <button class="dropdown-option" data-value="bravo" type="button">Bravo</button>
+      </div>
+      <p id="dropdown-status" class="status" data-value="">none</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    document.querySelector('#dropdown-toggle').addEventListener('click', () => {
+      document.querySelector('#dropdown-menu').classList.toggle('open');
+    });
+    for (const option of document.querySelectorAll('.dropdown-option')) {
+      option.addEventListener('click', () => {
+        document.querySelector('#dropdown-status').dataset.value = option.dataset.value;
+        document.querySelector('#dropdown-status').textContent = option.dataset.value;
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

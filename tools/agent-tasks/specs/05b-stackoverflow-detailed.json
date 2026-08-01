@@ -1,0 +1,29 @@
+{
+  "id": "05b-stackoverflow-detailed",
+  "title": "StackOverflow: open a known answered question and inspect answer DOM",
+  "description": "Open a stable, well-answered SO question directly so we can root-cause whether the answers selector / DOM is missing because of hydration or because we used the wrong selectors.",
+  "steps": [
+    { "op": "navigate", "url": "https://stackoverflow.com/questions/19669835/which-equals-operator-vs-should-be-used-in-javascript-comparisons" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page DOM shape: question/answer markers",
+      "expression": "return { textLen: document.body.innerText.length, hasQuestionBody: Boolean(document.querySelector('div.s-prose.js-post-body, div.post-text, div.question div.s-prose')), answerNodes: document.querySelectorAll('div.answer, div[id^=\"answer-\"], [data-answerid]').length, postLayouts: document.querySelectorAll('div.post-layout, div.question, div.answers-list').length };",
+      "expect": "truthy",
+      "capture": "dom_shape"
+    },
+    {
+      "op": "evaluate",
+      "description": "Try multiple answer selectors",
+      "expression": "const variants = ['div.answer', '.answer', '.js-answer', '[data-answerid]', 'div[id^=\"answer-\"]', '#answers .answer', '.answers-list .answer']; return Object.fromEntries(variants.map(v => [v, document.querySelectorAll(v).length]));",
+      "expect": "truthy",
+      "capture": "selector_counts"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture vote counts and accepted-answer marker",
+      "expression": "return { acceptedNodes: document.querySelectorAll('.accepted-answer, .js-accepted-answer-indicator, [data-answer-status=\"accepted\"]').length, voteCells: document.querySelectorAll('.js-vote-count, .vote-count-post').length };",
+      "expect": "truthy"
+    }
+  ]
+}

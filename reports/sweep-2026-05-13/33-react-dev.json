@@ -1,0 +1,258 @@
+{
+  "task": {
+    "id": "33-react-dev",
+    "title": "react.dev: open Learn page, follow next chapter, capture content",
+    "description": "Tests a Next.js docs SPA with client-side routing."
+  },
+  "startedAt": "2026-05-14T05:41:48.271Z",
+  "durationMs": 7085,
+  "status": "pass",
+  "finalUrl": "https://react.dev/learn/thinking-in-react",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://react.dev/learn",
+      "status": "pass",
+      "durationMs": 2010,
+      "details": {
+        "finalUrl": "https://react.dev/learn",
+        "title": "Quick Start – React",
+        "textLength": 13644,
+        "interactables": 162,
+        "links": 131,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "On Quick Start / Learn page",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Has H1/H2 with React content",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "Quick Start"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Look for code samples",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": 130
+      }
+    },
+    {
+      "index": 5,
+      "op": "navigate",
+      "description": "navigate to https://react.dev/learn/thinking-in-react",
+      "status": "pass",
+      "durationMs": 5048,
+      "details": {
+        "finalUrl": "https://react.dev/learn/thinking-in-react",
+        "title": "Thinking in React – React",
+        "textLength": 21277,
+        "interactables": 143,
+        "links": 121,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "On Thinking in React page",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Has code samples on deeper page",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": 71
+      }
+    }
+  ],
+  "captures": {
+    "h1": "Quick Start",
+    "code_count": 130,
+    "deeper_code_count": 71
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 4,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/index.json",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.1,
+          "elapsedMs": 43
+        },
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/versions.json?markdownPath=versions",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.2,
+          "elapsedMs": 43
+        },
+        {
+          "id": 6,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/community/translations.json?markdownPath=community&markdownPath=translations",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.3,
+          "elapsedMs": 43
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 4,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/index.json",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.1,
+          "elapsedMs": 46
+        },
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/versions.json?markdownPath=versions",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.2,
+          "elapsedMs": 46
+        },
+        {
+          "id": 6,
+          "type": "Fetch",
+          "url": "https://react.dev/_next/data/MNWyTLE_bcVMjrXmgoiBA/community/translations.json?markdownPath=community&markdownPath=translations",
+          "startedAt": 1778737315301,
+          "startedPerf": 2049.3,
+          "elapsedMs": 46
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

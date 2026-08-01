@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Star rating</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; }
+  .stars { display: inline-flex; gap: 4px; }
+  .star {
+    font-size: 32px;
+    line-height: 1;
+    border: none;
+    background: transparent;
+    color: #d1d5db;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .star[aria-checked="true"],
+  .star.active { color: #f59e0b; }
+  .star:focus { outline: 2px solid #fbbf24; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Star rating</h1>
+<div class="stars" role="radiogroup" aria-label="Rating">
+  <button type="button" class="star" data-n="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+  <button type="button" class="star" data-n="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+  <button type="button" class="star" data-n="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+  <button type="button" class="star" data-n="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+  <button type="button" class="star" data-n="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+</div>
+<p>rating: <span id="rating-echo">0</span></p>
+<p>aria: <span id="rating-aria">0</span></p>
+<script>
+  const stars = [...document.querySelectorAll(".star")];
+  let rating = 0;
+  function setRating(n) {
+    rating = n;
+    stars.forEach((s) => {
+      const on = Number(s.dataset.n) <= n;
+      s.classList.toggle("active", on);
+      s.setAttribute("aria-checked", on && Number(s.dataset.n) === n ? "true" : "false");
+    });
+    document.getElementById("rating-echo").textContent = String(n);
+    document.getElementById("rating-aria").textContent = String(n);
+  }
+  stars.forEach((s) => s.addEventListener("click", () => setRating(Number(s.dataset.n))));
+</script>
+</body>
+</html>

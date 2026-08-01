@@ -1,0 +1,44 @@
+{
+  "id": "probe-github-issues",
+  "title": "Probe DOM of github /issues to discover live selectors",
+  "steps": [
+    { "op": "navigate", "url": "https://github.com/vercel/next.js/issues" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Header probe",
+      "expression": "return { title: document.title, bodyChars: (document.body.innerText || '').length, h1: Array.from(document.querySelectorAll('h1, h2')).slice(0,5).map(n => (n.textContent || '').trim()) };",
+      "capture": "header_probe"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count anchors that look like issue links",
+      "expression": "return Array.from(document.querySelectorAll('a[href*=\"/vercel/next.js/issues/\"]')).length;",
+      "capture": "issue_anchor_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Sample 5 issue-anchor hrefs/texts",
+      "expression": "return Array.from(document.querySelectorAll('a[href*=\"/vercel/next.js/issues/\"]')).slice(0,5).map(a => ({ text: (a.textContent || '').trim().slice(0,120), href: a.getAttribute('href'), classes: a.className, role: a.getAttribute('role'), parentTag: a.parentElement?.tagName, parentClass: a.parentElement?.className }));",
+      "capture": "issue_anchor_samples"
+    },
+    {
+      "op": "evaluate",
+      "description": "Are common React row containers present?",
+      "expression": "return { js_issue_row: document.querySelectorAll('.js-issue-row').length, data_testid_issue_row: document.querySelectorAll('[data-testid=\"issue-row\"]').length, markdown_title: document.querySelectorAll('a.markdown-title').length, data_hovercard: document.querySelectorAll('a[data-hovercard-type=\"issue\"]').length, listitem: document.querySelectorAll('[role=\"listitem\"]').length, issueRowTitle: document.querySelectorAll('[data-testid=\"issue-row-title\"]').length };",
+      "capture": "selector_counts"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for any element with 'issue' in className/data attributes",
+      "expression": "const out = new Set(); document.querySelectorAll('*').forEach(el => { if (el.className && typeof el.className === 'string' && /issue/i.test(el.className)) out.add(el.tagName + '.' + el.className.split(' ').filter(c => /issue/i.test(c)).join('.')); }); return Array.from(out).slice(0, 12);",
+      "capture": "issue_class_sample"
+    },
+    {
+      "op": "evaluate",
+      "description": "First 800 chars of body innerText",
+      "expression": "return (document.body.innerText || '').slice(0, 800);",
+      "capture": "body_preview"
+    }
+  ]
+}

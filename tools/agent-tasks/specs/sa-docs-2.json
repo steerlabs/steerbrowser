@@ -1,0 +1,72 @@
+{
+  "id": "sa-docs-2",
+  "title": "Vercel docs SPA navigation: /docs -> Getting Started -> framework sub-page, extract heading/url/code at each level",
+  "description": "Modern SPA documentation site. Validates Vercel docs landing, navigation into Getting Started, then a deeper drill into a framework guide. Captures heading, URL, and a code example at each level.",
+  "steps": [
+    { "op": "navigate", "url": "https://vercel.com/docs", "timeout": 35000 },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture top h1 on /docs landing",
+      "expression": "const h = document.querySelector('main h1, article h1, h1'); return h ? (h.textContent || '').trim().slice(0, 240) : null;",
+      "expect": "non-empty-string",
+      "capture": "level0_heading"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture URL on /docs landing",
+      "expression": "return window.location.pathname;",
+      "expect": "non-empty-string",
+      "capture": "level0_url"
+    },
+    {
+      "op": "evaluate",
+      "description": "Locate a Getting Started link in the docs nav/sidebar",
+      "expression": "const matches = Array.from(document.querySelectorAll('a[href]')).filter(a => { const h = a.getAttribute('href') || ''; const t = (a.textContent || '').trim().toLowerCase(); return /\\/docs\\/getting-started/i.test(h) || (/(^|\\/)getting[-_ ]?started/i.test(h) && /^\\/docs/.test(h)) || (t === 'getting started' && /^\\/docs/.test(h)); }); const hrefs = Array.from(new Set(matches.map(a => a.getAttribute('href')))); return hrefs.slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "getting_started_links"
+    },
+    {
+      "op": "act",
+      "description": "Click into Getting Started",
+      "action": { "type": "click", "selector": "a[href*=\"/docs/getting-started\" i], a[href$=\"/getting-started\"], nav a[href*=\"getting-started\" i]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture heading + URL after first SPA navigation",
+      "expression": "const h1 = document.querySelector('main h1, article h1, h1'); const h2 = document.querySelector('main h2, article h2, h2'); return { url: window.location.pathname, h1: h1 ? (h1.textContent || '').trim().slice(0,240) : null, h2: h2 ? (h2.textContent || '').trim().slice(0,240) : null };",
+      "expect": "truthy",
+      "capture": "level1"
+    },
+    {
+      "op": "evaluate",
+      "description": "Locate a deeper framework / sub-page link from this Getting Started page",
+      "expression": "const cur = window.location.pathname; const matches = Array.from(document.querySelectorAll('a[href]')).filter(a => { const h = a.getAttribute('href') || ''; if (!/^\\/docs\\//.test(h)) return false; if (h === cur) return false; return /\\/docs\\/(frameworks|getting-started\\/[^?#]+|deployments|projects|cli|builds|functions|edge|domains|environment-variables)/i.test(h); }); const hrefs = Array.from(new Set(matches.map(a => a.getAttribute('href')))); return hrefs.slice(0, 8);",
+      "expect": "non-empty-array",
+      "capture": "deeper_links"
+    },
+    {
+      "op": "act",
+      "description": "Click into a deeper sub-page (framework guide / next deeper docs route)",
+      "action": { "type": "click", "selector": "a[href*=\"/docs/frameworks\"], a[href*=\"/docs/getting-started/\"]:not([href$=\"/getting-started\"]), a[href*=\"/docs/deployments\"], a[href*=\"/docs/projects\"], a[href*=\"/docs/cli\"]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture heading + URL after second SPA navigation",
+      "expression": "const h1 = document.querySelector('main h1, article h1, h1'); const h2 = document.querySelector('main h2, article h2, h2'); return { url: window.location.pathname, h1: h1 ? (h1.textContent || '').trim().slice(0,240) : null, h2: h2 ? (h2.textContent || '').trim().slice(0,240) : null };",
+      "expect": "truthy",
+      "capture": "level2"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture at least one code example from the deeper page",
+      "expression": "const cands = Array.from(document.querySelectorAll('pre code, pre, code[class*=\"language-\"], [class*=\"code-block\"]')); for (const el of cands) { const t = (el.textContent || '').trim(); if (t.length >= 20) return t.slice(0, 600); } return null;",
+      "expect": "non-empty-string",
+      "capture": "code_example"
+    }
+  ]
+}

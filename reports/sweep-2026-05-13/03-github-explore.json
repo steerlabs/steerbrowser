@@ -1,0 +1,255 @@
+{
+  "task": {
+    "id": "03-github-explore",
+    "title": "GitHub: open vercel/next.js, extract repo metadata, navigate to Issues, count rows",
+    "description": "Heavy React/Next SSR + hydration. Tests cross-page session reuse via PJAX-style navigation."
+  },
+  "startedAt": "2026-05-14T05:36:21.399Z",
+  "durationMs": 17105,
+  "status": "pass",
+  "finalUrl": "https://github.com/vercel/next.js/issues",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://github.com/vercel/next.js",
+      "status": "pass",
+      "durationMs": 4546,
+      "details": {
+        "finalUrl": "https://github.com/vercel/next.js",
+        "title": "GitHub - vercel/next.js: The React Framework · GitHub",
+        "textLength": 7303,
+        "interactables": 364,
+        "links": 317,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm we landed on the repo home (header has user/repo)",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Star count text present somewhere on the page",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "31.1k"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "README content / repo description rendered",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "Next.js\n\n\n\n\n\nGetting Started\nUsed by some of the world's largest companies, Next.js enables you to create full-stack web applications by extending the latest React features, and integrating powerful Rust-based JavaScript..."
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Navigate to Issues via direct URL",
+      "status": "pass",
+      "durationMs": 12520,
+      "details": {
+        "finalUrl": "https://github.com/vercel/next.js/issues",
+        "interactables": 198,
+        "textLength": 6445,
+        "action": "click"
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Confirm landed on issues page",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Enumerate issue anchors (#92xxx style)",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "length": 10,
+          "sample": [
+            "/vercel/next.js/issues/93822",
+            "/vercel/next.js/issues/93790",
+            "/vercel/next.js/issues/93758"
+          ]
+        }
+      }
+    }
+  ],
+  "captures": {
+    "stars_signal": "31.1k",
+    "readme_excerpt": "Next.js\n\n\n\n\n\nGetting Started\nUsed by some of the world's largest companies, Next.js enables you to create full-stack web applications by extending the latest React features, and integrating powerful Rust-based JavaScript tooling for the fastest builds.\n\nVisit our Learn Next.js course to get started with Next.js.\nVisit the Next.js Showcase to see more sites built with Next.js.\n\nDocumentation\nVisit ",
+    "issue_links": [
+      "/vercel/next.js/issues/93822",
+      "/vercel/next.js/issues/93790",
+      "/vercel/next.js/issues/93758",
+      "/vercel/next.js/issues/93757",
+      "/vercel/next.js/issues/93700",
+      "/vercel/next.js/issues/93604",
+      "/vercel/next.js/issues/93583",
+      "/vercel/next.js/issues/93556",
+      "/vercel/next.js/issues/93515",
+      "/vercel/next.js/issues/93495"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 1,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/hovercards/citation/sidebar_partial?tree_name=canary",
+          "startedAt": 1778736985864,
+          "startedPerf": 3145.8,
+          "elapsedMs": 81
+        },
+        {
+          "id": 2,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/used_by_list",
+          "startedAt": 1778736985865,
+          "startedPerf": 3146.8,
+          "elapsedMs": 80
+        },
+        {
+          "id": 3,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/contributors_list?current_repository=next.js&deferred=true",
+          "startedAt": 1778736985865,
+          "startedPerf": 3146.9,
+          "elapsedMs": 80
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 69,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 1,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/hovercards/citation/sidebar_partial?tree_name=canary",
+          "startedAt": 1778736985864,
+          "startedPerf": 3145.8,
+          "elapsedMs": 84
+        },
+        {
+          "id": 2,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/used_by_list",
+          "startedAt": 1778736985865,
+          "startedPerf": 3146.8,
+          "elapsedMs": 83
+        },
+        {
+          "id": 3,
+          "type": "Fetch",
+          "url": "https://github.com/vercel/next.js/contributors_list?current_repository=next.js&deferred=true",
+          "startedAt": 1778736985865,
+          "startedPerf": 3146.9,
+          "elapsedMs": 83
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 69,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 76,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

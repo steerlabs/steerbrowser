@@ -1,0 +1,203 @@
+{
+  "task": {
+    "id": "19-linear-marketing",
+    "title": "Linear marketing site: navigate to features, scroll, follow a link",
+    "description": "Heavy modern marketing SPA. Tests hydration of a Next.js / React Spring style site."
+  },
+  "startedAt": "2026-05-14T05:38:58.867Z",
+  "durationMs": 6856,
+  "status": "pass",
+  "finalUrl": "https://linear.app/pricing",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://linear.app/",
+      "status": "pass",
+      "durationMs": 1298,
+      "details": {
+        "finalUrl": "https://linear.app/",
+        "title": "Linear – The system for product development",
+        "textLength": 8337,
+        "interactables": 164,
+        "links": 72,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Body mentions Linear",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "act",
+      "description": "Scroll halfway down the homepage",
+      "status": "pass",
+      "durationMs": 326,
+      "details": {
+        "finalUrl": "https://linear.app/",
+        "interactables": 164,
+        "textLength": 8337,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Find a feature anchor (homepage / features / customers / etc.)",
+      "status": "pass",
+      "durationMs": 12,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/customers",
+            "/pricing",
+            "/customers/openai"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Click into the pricing page (first available internal anchor)",
+      "status": "pass",
+      "durationMs": 5172,
+      "details": {
+        "finalUrl": "https://linear.app/pricing",
+        "interactables": 82,
+        "textLength": 2625,
+        "action": "click"
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "URL is now /pricing",
+      "status": "pass",
+      "durationMs": 11,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Pricing page heading present",
+      "status": "pass",
+      "durationMs": 11,
+      "details": {
+        "preview": "Pricing"
+      }
+    }
+  ],
+  "captures": {
+    "internal_links": [
+      "/customers",
+      "/pricing",
+      "/customers/openai",
+      "/customers/ramp",
+      "/customers/opendoor"
+    ],
+    "pricing_h1": "Pricing"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 40,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 40,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 29,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible compatibility, interaction, correctness, or resource regression.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not submit security vulnerabilities here. Follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.x.y or full commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Content or navigation
+        - Interaction or page state
+        - Layout or rendering
+        - Browser API compatibility
+        - Network or protocol compatibility
+        - CPU, memory, or latency
+        - CLI, API, packaging, or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include exact commands, a deterministic fixture when possible, and sanitized output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Comparative evidence
+      description: If this is a regression, include the last known-good commit and relevant content, interaction, CPU, RSS, or timing measurements.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Data hygiene
+      options:
+        - label: I removed cookies, tokens, signed URLs, proxy credentials, and personal machine paths from this report.
+          required: true

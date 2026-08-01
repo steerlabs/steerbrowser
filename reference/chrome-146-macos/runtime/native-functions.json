@@ -1,0 +1,1495 @@
+{
+  "label": "runtime/native-functions.json",
+  "value": {
+    "window.alert": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "alert",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function alert() { [native code] }"
+    },
+    "window.atob": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "atob",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function atob() { [native code] }"
+    },
+    "window.btoa": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "btoa",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function btoa() { [native code] }"
+    },
+    "window.cancelAnimationFrame": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "cancelAnimationFrame",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function cancelAnimationFrame() { [native code] }"
+    },
+    "window.clearInterval": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "clearInterval",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function clearInterval() { [native code] }"
+    },
+    "window.clearTimeout": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "clearTimeout",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function clearTimeout() { [native code] }"
+    },
+    "window.document.createElement": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "createElement",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function createElement() { [native code] }"
+    },
+    "window.document.createElementNS": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 2,
+      "name": "createElementNS",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function createElementNS() { [native code] }"
+    },
+    "window.document.getElementById": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "getElementById",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getElementById() { [native code] }"
+    },
+    "window.document.getElementsByClassName": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "getElementsByClassName",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getElementsByClassName() { [native code] }"
+    },
+    "window.document.getElementsByTagName": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "getElementsByTagName",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getElementsByTagName() { [native code] }"
+    },
+    "window.document.querySelector": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "querySelector",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function querySelector() { [native code] }"
+    },
+    "window.document.querySelectorAll": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "querySelectorAll",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function querySelectorAll() { [native code] }"
+    },
+    "window.Element": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "Element",
+      "ownKeys": [
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function Element() { [native code] }"
+    },
+    "window.Element.prototype.addEventListener": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 2,
+      "name": "addEventListener",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function addEventListener() { [native code] }"
+    },
+    "window.Element.prototype.getAttribute": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "getAttribute",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getAttribute() { [native code] }"
+    },
+    "window.Element.prototype.getBoundingClientRect": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "getBoundingClientRect",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getBoundingClientRect() { [native code] }"
+    },
+    "window.Element.prototype.setAttribute": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 2,
+      "name": "setAttribute",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function setAttribute() { [native code] }"
+    },
+    "window.Event": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 1,
+      "name": "Event",
+      "ownKeys": [
+        "AT_TARGET",
+        "BUBBLING_PHASE",
+        "CAPTURING_PHASE",
+        "NONE",
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function Event() { [native code] }"
+    },
+    "window.EventTarget": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "EventTarget",
+      "ownKeys": [
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function EventTarget() { [native code] }"
+    },
+    "window.EventTarget.prototype.addEventListener": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 2,
+      "name": "addEventListener",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function addEventListener() { [native code] }"
+    },
+    "window.EventTarget.prototype.dispatchEvent": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "dispatchEvent",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function dispatchEvent() { [native code] }"
+    },
+    "window.EventTarget.prototype.removeEventListener": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 2,
+      "name": "removeEventListener",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function removeEventListener() { [native code] }"
+    },
+    "window.fetch": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "(...args) => {\n        const tracked = tracker.collecting === true;\n        tracker.pendingFetches += 1;\n        if (tracked) {\n          tracker.trackedPendingFetches += 1;\n          markTrackedNetwork();\n        } else {\n          markNetwork();\n        }\n        return nativeFetch(...args)\n          .finally(() => {\n            tracker.pendingFetches = Math.max(0, tracker.pendingFetches - 1);\n            if (tracked) {\n              tracker.trackedPendingFetches = Math.max(0, tracker.trackedPendingFetches - 1);\n              markTrackedNetwork();\n            } else {\n              markNetwork();\n            }\n          });\n      }"
+    },
+    "window.HTMLCanvasElement": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "HTMLCanvasElement",
+      "ownKeys": [
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function HTMLCanvasElement() { [native code] }"
+    },
+    "window.HTMLCanvasElement.prototype.getContext": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "getContext",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function getContext() { [native code] }"
+    },
+    "window.HTMLCanvasElement.prototype.toBlob": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "toBlob",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function toBlob() { [native code] }"
+    },
+    "window.HTMLCanvasElement.prototype.toDataURL": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "toDataURL",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function toDataURL() { [native code] }"
+    },
+    "window.HTMLElement": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "HTMLElement",
+      "ownKeys": [
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function HTMLElement() { [native code] }"
+    },
+    "window.HTMLElement.prototype.blur": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "blur",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function blur() { [native code] }"
+    },
+    "window.HTMLElement.prototype.focus": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "focus",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function focus() { [native code] }"
+    },
+    "window.navigator.javaEnabled": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "javaEnabled",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function javaEnabled() { [native code] }"
+    },
+    "window.navigator.sendBeacon": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "sendBeacon",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function sendBeacon() { [native code] }"
+    },
+    "window.navigator.vibrate": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "vibrate",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function vibrate() { [native code] }"
+    },
+    "window.Node": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "Node",
+      "ownKeys": [
+        "ATTRIBUTE_NODE",
+        "CDATA_SECTION_NODE",
+        "COMMENT_NODE",
+        "DOCUMENT_FRAGMENT_NODE",
+        "DOCUMENT_NODE",
+        "DOCUMENT_POSITION_CONTAINED_BY",
+        "DOCUMENT_POSITION_CONTAINS",
+        "DOCUMENT_POSITION_DISCONNECTED",
+        "DOCUMENT_POSITION_FOLLOWING",
+        "DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC",
+        "DOCUMENT_POSITION_PRECEDING",
+        "DOCUMENT_TYPE_NODE",
+        "ELEMENT_NODE",
+        "ENTITY_NODE",
+        "ENTITY_REFERENCE_NODE",
+        "NOTATION_NODE",
+        "PROCESSING_INSTRUCTION_NODE",
+        "TEXT_NODE",
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function Node() { [native code] }"
+    },
+    "window.Node.prototype.appendChild": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "appendChild",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function appendChild() { [native code] }"
+    },
+    "window.Node.prototype.cloneNode": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 0,
+      "name": "cloneNode",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function cloneNode() { [native code] }"
+    },
+    "window.postMessage": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "postMessage",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function postMessage() { [native code] }"
+    },
+    "window.queueMicrotask": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "queueMicrotask",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function queueMicrotask() { [native code] }"
+    },
+    "window.requestAnimationFrame": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "requestAnimationFrame",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function requestAnimationFrame() { [native code] }"
+    },
+    "window.setInterval": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "setInterval",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function setInterval() { [native code] }"
+    },
+    "window.setTimeout": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "setTimeout",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function setTimeout() { [native code] }"
+    },
+    "window.structuredClone": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": null
+      },
+      "hasPrototype": false,
+      "length": 1,
+      "name": "structuredClone",
+      "ownKeys": [
+        "length",
+        "name"
+      ],
+      "present": true,
+      "toString": "function structuredClone() { [native code] }"
+    },
+    "window.URL": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 1,
+      "name": "URL",
+      "ownKeys": [
+        "canParse",
+        "createObjectURL",
+        "length",
+        "name",
+        "parse",
+        "prototype",
+        "revokeObjectURL"
+      ],
+      "present": true,
+      "toString": "function URL() { [native code] }"
+    },
+    "window.URLSearchParams": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "URLSearchParams",
+      "ownKeys": [
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function URLSearchParams() { [native code] }"
+    },
+    "window.XMLHttpRequest": {
+      "descriptors": {
+        "length": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "name": {
+          "configurable": true,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        },
+        "prototype": {
+          "configurable": false,
+          "enumerable": false,
+          "hasGet": false,
+          "hasSet": false,
+          "hasValue": true,
+          "writable": false
+        }
+      },
+      "hasPrototype": true,
+      "length": 0,
+      "name": "XMLHttpRequest",
+      "ownKeys": [
+        "DONE",
+        "HEADERS_RECEIVED",
+        "LOADING",
+        "OPENED",
+        "UNSENT",
+        "length",
+        "name",
+        "prototype"
+      ],
+      "present": true,
+      "toString": "function XMLHttpRequest() { [native code] }"
+    }
+  },
+  "meta": {
+    "capturedAt": "2026-04-16T18:18:02.577Z",
+    "chromeUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36",
+    "chromeVersion": "147.0.0.0",
+    "platform": "darwin",
+    "notes": "Captured from opensteer headless Chrome; Object.getOwnPropertyNames and descriptor flags for curated native-function set."
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "task": {
+    "id": "sa-news-1",
+    "title": "BBC News deep-read: land on /news, click first article, extract title/lede/date/paragraph count",
+    "description": "News-site agent workflow. Validates landing on bbc.com/news, capturing the top promoted headline, navigating into the first article, then extracting the article title, first substantive paragraph (>=80 chars), publication date, and total paragraph count."
+  },
+  "startedAt": "2026-05-10T03:17:22.150Z",
+  "durationMs": 57943,
+  "status": "pass",
+  "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.bbc.com/news",
+      "status": "pass",
+      "durationMs": 36042,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news",
+        "title": "BBC News - Breaking news, video and the latest top stories from the U.S. and around the world",
+        "textLength": 22207,
+        "interactables": 191,
+        "links": 165,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture top promoted headline text from BBC News landing page",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Lebanon says Israeli strikes killed 39",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve first article link href",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "/news/articles/cn4pjegk358o",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click into the first article link",
+      "status": "pass",
+      "durationMs": 21270,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+        "interactables": 142,
+        "textLength": 19860,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Capture URL after navigating into article",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "/news/articles/cn4pjegk358o",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Capture article title (h1)",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "Lebanon says Israeli strikes killed 39",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Capture first paragraph >= 80 chars from article body",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "Thirty-nine people have been killed in another day of intense Israeli strikes in Lebanon, the country's health ministry said.",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Capture publication date if present (time element or data-testid)",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "2026-05-09T21:23:14.463Z",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 10,
+      "op": "act",
+      "description": "Scroll the article body to engage any lazy content",
+      "status": "pass",
+      "durationMs": 609,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+        "interactables": 142,
+        "textLength": 19860,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 11,
+      "op": "evaluate",
+      "description": "Count paragraph elements in article body",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": 25,
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "top_headline": "Lebanon says Israeli strikes killed 39",
+    "first_article_href": "/news/articles/cn4pjegk358o",
+    "article_url": "/news/articles/cn4pjegk358o",
+    "article_title": "Lebanon says Israeli strikes killed 39",
+    "first_paragraph": "Thirty-nine people have been killed in another day of intense Israeli strikes in Lebanon, the country's health ministry said.",
+    "publication_date": "2026-05-09T21:23:14.463Z",
+    "paragraph_count": 25
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "TypeError: Cannot set property __NEXT_DATA__ of #<Window> which has only a getter\n    at z (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:112332)\n    at Object.5883 (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:5914)\n    at r (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:143)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135134\n    at r.O (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:546)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135154\n    at t (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:4749)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:51"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: DocumentType is not defined\n    at Module.eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:131867)\n    at o (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:496)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2569)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2580)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "TypeError: Cannot set property __NEXT_DATA__ of #<Window> which has only a getter\n    at z (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:112332)\n    at Object.5883 (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:5914)\n    at r (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:143)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135134\n    at r.O (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:546)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135154\n    at t (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:4749)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:51"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: DocumentType is not defined\n    at Module.eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:131867)\n    at o (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:496)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2569)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2580)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "TypeError: Cannot set property __NEXT_DATA__ of #<Window> which has only a getter\n    at z (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:112332)\n    at Object.5883 (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:5914)\n    at r (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:143)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135134\n    at r.O (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:546)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:135154\n    at t (https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/webpack-42638bb6d40da59c.js:1:4749)\n    at https://static.files.bbci.co.uk/bbcdotcom/web/20260427-074339-4d487e3684-web-3.2.0-4/_next/static/chunks/main-fec0878bf69bd0df.js:1:51"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: DocumentType is not defined\n    at Module.eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:131867)\n    at o (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:496)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2569)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2580)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

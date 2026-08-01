@@ -1,0 +1,45 @@
+[package]
+name = "steer-js"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+aes = "0.8"
+aes-gcm = "0.10"
+base64 = "0.22"
+cbc = "0.1"
+deno_core = "0.398"
+deno_error = "0.7"
+ed25519-dalek = { version = "2.2.0", default-features = false, features = ["fast", "pkcs8", "rand_core", "std", "zeroize"] }
+flate2 = "1.1"
+futures = "0.3"
+hkdf = "0.12"
+hmac = "0.12"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "ico", "tiff"] }
+naga = { version = "24", features = ["glsl-in"] }
+p256 = { version = "0.13.2", default-features = false, features = ["ecdsa", "ecdh", "pkcs8", "std"] }
+p384 = { version = "0.13.1", default-features = false, features = ["ecdsa", "ecdh", "pkcs8", "std"] }
+p521 = { version = "0.13.3", default-features = false, features = ["ecdsa", "ecdh", "getrandom", "pkcs8", "std"] }
+pbkdf2 = "0.12"
+pkcs8_010 = { package = "pkcs8", version = "0.10.2", features = ["alloc"] }
+rand = "0.8"
+rand10 = { package = "rand", version = "0.10" }
+reqwest.workspace = true
+rsa = { version = "0.10.0-rc.18", features = ["sha1", "sha2"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sha1 = "0.10"
+sha1_011 = { package = "sha1", version = "0.11" }
+sha2 = "0.10"
+tokio = { workspace = true, features = ["rt", "macros", "time"] }
+steer-audio = { path = "../steer-audio" }
+steer-canvas2d = { path = "../steer-canvas2d" }
+steer-css = { path = "../steer-css" }
+steer-dom = { path = "../steer-dom" }
+steer-font = { path = "../steer-font" }
+steer-layout = { path = "../steer-layout" }
+x25519-dalek = { version = "2.0.1", default-features = false, features = ["getrandom", "precomputed-tables", "static_secrets", "zeroize"] }

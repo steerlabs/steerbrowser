@@ -1,0 +1,42 @@
+{
+  "id": "03-mdn-deep-link-and-extract",
+  "title": "MDN: read Array.prototype.reduce, click 'See also', capture next page section",
+  "description": "Documentation reading workflow with mid-document anchor click that triggers SPA-style navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we're on the reduce reference page",
+      "expression": "return Boolean(document.querySelector('h1') && /reduce/i.test(document.querySelector('h1').textContent || ''));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract syntax block",
+      "expression": "const code = document.querySelector('pre.brush\\\\:js, pre[class*=\"language-\"], div.code-example pre'); return code ? (code.textContent || '').trim().slice(0, 600) : null;",
+      "expect": "non-empty-string",
+      "capture": "syntax_block"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find anchors in 'See also' section pointing to other Array methods",
+      "expression": "const see = Array.from(document.querySelectorAll('a[href*=\"/Array/\"]')).map(a => a.getAttribute('href')).filter(h => h && !h.endsWith('/reduce') && /\\/Array\\/(map|forEach|filter|every|some|reduceRight)$/.test(h)); return Array.from(new Set(see)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "see_also_links"
+    },
+    {
+      "op": "act",
+      "description": "Click first Array.map link",
+      "action": { "type": "click", "selector": "a[href$=\"/Array/map\"]" },
+      "postWaitMs": 2000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm landed on map page",
+      "expression": "const h = document.querySelector('h1'); return h ? /map/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    }
+  ]
+}

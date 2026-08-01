@@ -1,0 +1,452 @@
+{
+  "label": "wire/tls-ja4.json",
+  "value": {
+    "info": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+      "ja3": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,11-13-51764-18-65037-16-5-17613-27-65281-0-35-51-43-23-10-45,4588-29-23-24,0",
+      "ja3_hash": "ecd7484bbca115abf0596bab6782a051",
+      "ja4": "t13d1517h2_8daaf6152771_dcad5a053991",
+      "ja4_r": "t13d1517h2_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0017,001b,0023,002b,002d,0033,44cd,ca34,fe0d,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
+      "akamai_fingerprint": "1:65536;2:0;4:6291456;6:262144;:1881631672|15663105|0|m,a,s,p",
+      "http_version": "h2",
+      "tls": {
+        "ciphers": [
+          "TLS_GREASE (0xEAEA)",
+          "TLS_AES_128_GCM_SHA256",
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+          "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+          "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+          "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+          "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+          "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+          "TLS_RSA_WITH_AES_128_GCM_SHA256",
+          "TLS_RSA_WITH_AES_256_GCM_SHA384",
+          "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "TLS_RSA_WITH_AES_256_CBC_SHA"
+        ],
+        "extensions": [
+          {
+            "name": "TLS_GREASE (0x3a3a)"
+          },
+          {
+            "name": "ec_point_formats (11)",
+            "elliptic_curves_point_formats": [
+              "0x00"
+            ]
+          },
+          {
+            "name": "signature_algorithms (13)",
+            "signature_algorithms": [
+              "ecdsa_secp256r1_sha256",
+              "rsa_pss_rsae_sha256",
+              "rsa_pkcs1_sha256",
+              "ecdsa_secp384r1_sha384",
+              "rsa_pss_rsae_sha384",
+              "rsa_pkcs1_sha384",
+              "rsa_pss_rsae_sha512",
+              "rsa_pkcs1_sha512"
+            ]
+          },
+          {
+            "name": "Unknown extension 51764",
+            "data": "0000"
+          },
+          {
+            "name": "signed_certificate_timestamp (18)"
+          },
+          {
+            "name": "extensionEncryptedClientHello (boringssl) (65037)",
+            "data": "0000010001830020c632d0d6fb402e4cc524319f7eed2b684b2f1ffc0a3126bc1d590e30c500685e00d0a0ef4564290318eabbb6ca23b243464c972f5701af8392c5045f02f51f23443409314323a1814af61476e33af2948a0d9e5407ec8d6b51a94f3be5cb88122f6bd3ff896ebdb577fc2cd56608ade788e07d6fa22ebe4ba27ed8cee982400d2f5a0d0ce12d1dde50b0a06b4bf3b5b2bd1156d7ad0099e68b38aef029809f3dee66de28175a71cbbed72157f5a0261eff5de897c9441348d73fd08b379977a9ddd5d0adaec3ec69af52e3741e525d640649c1e7d5b3a86da5bc1b9f410746e84ddcfe720298d1010c7186308b87080f726e"
+          },
+          {
+            "name": "application_layer_protocol_negotiation (16)",
+            "protocols": [
+              "h2",
+              "http/1.1"
+            ]
+          },
+          {
+            "name": "status_request (5)",
+            "status_request": {
+              "certificate_status_type": "OSCP (1)",
+              "responder_id_list_length": 0,
+              "request_extensions_length": 0
+            }
+          },
+          {
+            "name": "application_settings (17613)",
+            "protocols": [
+              "h2"
+            ]
+          },
+          {
+            "name": "compress_certificate (27)",
+            "algorithms": [
+              "brotli (2)"
+            ]
+          },
+          {
+            "name": "extensionRenegotiationInfo (boringssl) (65281)",
+            "data": "00"
+          },
+          {
+            "name": "server_name (0)",
+            "server_name": "tls.peet.ws"
+          },
+          {
+            "name": "session_ticket (35)",
+            "data": ""
+          },
+          {
+            "name": "key_share (51)",
+            "shared_keys": [
+              {
+                "TLS_GREASE (0x5a5a)": "00"
+              },
+              {
+                "X25519MLKEM768 (4588)": "1006b4f958574a26922cbc0e80a16be2dc546aa2c5e501217f4b3407899ef3a00c7837564b35a804182fdc100ccf248b546078b13306fc91112d4405d7935fdf388f619b5f0780416e077e5a45601b17194d8130dfd5ba41e81c37956dd71b4910190910d5cd61b4b0871caf6c26c5c42747bcc1cfbd012b3868c30af8078a13640a8a96f1493bc5f163d0243afa608dc6fc34581380de105d1a26606085751e5073f265784b01ae07e10f58b89a786c607412865adb53e2daaf5a42a1100c633269675815539568cff40a0a14a79de78b5037b165fbbc5b3a071a8dc00c13f34ec45ccef1365ed532185946c234592f46e71c8b15a8db6628eb93557ca7c4eaa489bec76927f64e8ac260634746dcc72a9ff4c407b93fd32ac6df361680e583f73a30badbbbbd20584bb25e8e5193cdd6100a730ffc6935f2e40f9f0c559eacc057e4b4afec719c82b4e0f6c12ca62e3617516c863bbe8a7b65fbb9b1c9a3d97a6b5b677dcc0c6a5c88883763409a324c3f73878d60479c09c0c403b4459ca37137977851c917495b351b51195a3b0c187411a659b721c98e993f9b6c26266114d7796a78b630aff99f7e47948adc197027b0448318a84a242de9013c098ac83b853f8011e6e49edf54b50128c666fab013954cb5228dd1109cdef800cfc0c2392372c6c115fd888ca086aafc8673735ab876ac7b22e46ecd46531e240649586703b6acfe05aca521b6ea1442fac8b0d2f51f6214b84e2366a1c696a59a8c9c0c46c31005de383b50b1a3d578af2a776538bb6a9460a510fb79264bb72066b40817073c47ab066329cbba044d829aefe90546b3133ae0919e84a1e035306b37a1382694f37b06fdc10fc9baaf04165375483702a803378511a12343c3d25e553a77fa54b0dc933ee75187c199cab1e8415688cacff53d9e8a278622885f67478b19b197e4670cf692ff866b17a71ba7fb5a24b1498d86a6b3700786314705d24d50193c6e27683fd9651cda2adbc19a2cc03e2d853fcd434f2101764d91800fdb76b2c053ccb7925b33b5f968ca6077888e0b3575603eadf63d7f0b61eb55ceea38cbb02461117055d4023a04492066d1b85df89aeb21acfb7c26ff2495707722b709baa9208ce2f25fcdb81b60b555c2600781c11ac6f9130af68a24d39667ba8edc1b630ab62e0033715575c2468377fc543b62041bbf617350e3924cf06149e53774324754182a7d6294b44289a4724bebd60d97f21209416e3259616a7060d20c41a6d4346fd931e20405b585b087c5ab59d1acf79b64cc549870871983731843221dcde7484f457bbaf05b12b83e0259267833858f0496a9299a4ee29d4a348f664738cf121dfbf5105fa32979962fd2e046160bba6ab9c502133ffb6709573a2396412444b6862754cc8d204ee3a8b2854b670390391681ac6e8506807bcdf3dc34f900273fb40eee824414316416e952eef23d8d09975ef6291c4b95749061e3a0605489c94123155bc495d3bbcd99993164f182ef4330ade5a0cc83c8cda3a1a6975aade29d7b4b4ea193066394650fdc75cb955bbb04393862507b52a747f72b6082bec4628d5ab948a179576fa5c820d6871242bcfd1118c252388a83eb11e8b6c358e85858c084fe9bc9d348959f37b269611a60db141b6ad57fdeaefd289cdf48b41af272488ef888f4603764e5f394dc6bb62c324eb2253c7f"
+              },
+              {
+                "X25519 (29)": "ffc72eb49bc8daad2e57f1902dfba7b69f692dbd49aa033f09c9f84dd0ca1b48"
+              }
+            ]
+          },
+          {
+            "name": "supported_versions (43)",
+            "versions": [
+              "TLS_GREASE (0xeaea)",
+              "TLS 1.3",
+              "TLS 1.2"
+            ]
+          },
+          {
+            "name": "extended_master_secret (23)",
+            "master_secret_data": "",
+            "extended_master_secret_data": ""
+          },
+          {
+            "name": "supported_groups (10)",
+            "supported_groups": [
+              "TLS_GREASE (0x5a5a)",
+              "X25519MLKEM768 (4588)",
+              "X25519 (29)",
+              "P-256 (23)",
+              "P-384 (24)"
+            ]
+          },
+          {
+            "name": "psk_key_exchange_modes (45)",
+            "PSK_Key_Exchange_Mode": "PSK with (EC)DHE key establishment (psk_dhe_ke) (1)"
+          },
+          {
+            "name": "TLS_GREASE (0x4a4a)"
+          }
+        ],
+        "tls_version_record": "771",
+        "tls_version_negotiated": "772",
+        "ja3": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,11-13-51764-18-65037-16-5-17613-27-65281-0-35-51-43-23-10-45,4588-29-23-24,0",
+        "ja3_hash": "ecd7484bbca115abf0596bab6782a051",
+        "ja4": "t13d1517h2_8daaf6152771_dcad5a053991",
+        "ja4_r": "t13d1517h2_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0017,001b,0023,002b,002d,0033,44cd,ca34,fe0d,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
+        "peetprint": "GREASE-772-771|2-1.1|GREASE-4588-29-23-24|1027-2052-1025-1283-2053-1281-2054-1537|1|2|GREASE-4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53|0-10-11-13-16-17613-18-23-27-35-43-45-5-51-51764-65037-65281-GREASE-GREASE",
+        "peetprint_hash": "0ffa2b0b90ae9e8b2a75534def29ffd9",
+        "client_random": "779f508a06036833b9de9ae46b775bbcc8bde3765f61856a1bd3bca5bb10c075",
+        "session_id": "7ff6841d1993ecb2187ef05c975ed442e46e53a6d7afff1c1bfe84159605acc7"
+      },
+      "http2": {
+        "akamai_fingerprint": "1:65536;2:0;4:6291456;6:262144;:1881631672|15663105|0|m,a,s,p",
+        "akamai_fingerprint_hash": "1770b77337b71cbb0d2c43ff97308eb5",
+        "sent_frames": [
+          {
+            "frame_type": "SETTINGS",
+            "length": 30,
+            "settings": [
+              "HEADER_TABLE_SIZE = 65536",
+              "ENABLE_PUSH = 0",
+              "INITIAL_WINDOW_SIZE = 6291456",
+              "MAX_HEADER_LIST_SIZE = 262144",
+              "UNKNOWN_SETTING_39674 = 1881631672"
+            ]
+          },
+          {
+            "frame_type": "WINDOW_UPDATE",
+            "length": 4,
+            "increment": 15663105
+          },
+          {
+            "frame_type": "HEADERS",
+            "stream_id": 1,
+            "length": 446,
+            "headers": [
+              ":method: GET",
+              ":authority: tls.peet.ws",
+              ":scheme: https",
+              ":path: /api/all",
+              "sec-ch-ua: \\\"Not-A.Brand\\\";v=\\\"24\\\", \\\"Chromium\\\";v=\\\"146\\",
+              "sec-ch-ua-mobile: ?0",
+              "sec-ch-ua-platform: \\\"macOS\\",
+              "accept-language: en-US,en;q=0.9",
+              "upgrade-insecure-requests: 1",
+              "user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+              "accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+              "sec-fetch-site: none",
+              "sec-fetch-mode: navigate",
+              "sec-fetch-user: ?1",
+              "sec-fetch-dest: document",
+              "accept-encoding: gzip, deflate, br, zstd",
+              "priority: u=0, i"
+            ],
+            "flags": [
+              "EndStream (0x1)",
+              "EndHeaders (0x4)",
+              "Priority (0x20)"
+            ],
+            "priority": {
+              "weight": 256,
+              "depends_on": 0,
+              "exclusive": 1
+            }
+          }
+        ]
+      }
+    },
+    "raw": {
+      "donate": "Please consider donating to keep this API running. Visit https://tls.peet.ws",
+      "ip": "184.181.97.135:56563",
+      "http_version": "h2",
+      "method": "GET",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+      "tls": {
+        "ciphers": [
+          "TLS_GREASE (0xEAEA)",
+          "TLS_AES_128_GCM_SHA256",
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+          "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+          "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+          "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+          "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+          "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+          "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+          "TLS_RSA_WITH_AES_128_GCM_SHA256",
+          "TLS_RSA_WITH_AES_256_GCM_SHA384",
+          "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "TLS_RSA_WITH_AES_256_CBC_SHA"
+        ],
+        "extensions": [
+          {
+            "name": "TLS_GREASE (0x3a3a)"
+          },
+          {
+            "name": "ec_point_formats (11)",
+            "elliptic_curves_point_formats": [
+              "0x00"
+            ]
+          },
+          {
+            "name": "signature_algorithms (13)",
+            "signature_algorithms": [
+              "ecdsa_secp256r1_sha256",
+              "rsa_pss_rsae_sha256",
+              "rsa_pkcs1_sha256",
+              "ecdsa_secp384r1_sha384",
+              "rsa_pss_rsae_sha384",
+              "rsa_pkcs1_sha384",
+              "rsa_pss_rsae_sha512",
+              "rsa_pkcs1_sha512"
+            ]
+          },
+          {
+            "name": "Unknown extension 51764",
+            "data": "0000"
+          },
+          {
+            "name": "signed_certificate_timestamp (18)"
+          },
+          {
+            "name": "extensionEncryptedClientHello (boringssl) (65037)",
+            "data": "0000010001830020c632d0d6fb402e4cc524319f7eed2b684b2f1ffc0a3126bc1d590e30c500685e00d0a0ef4564290318eabbb6ca23b243464c972f5701af8392c5045f02f51f23443409314323a1814af61476e33af2948a0d9e5407ec8d6b51a94f3be5cb88122f6bd3ff896ebdb577fc2cd56608ade788e07d6fa22ebe4ba27ed8cee982400d2f5a0d0ce12d1dde50b0a06b4bf3b5b2bd1156d7ad0099e68b38aef029809f3dee66de28175a71cbbed72157f5a0261eff5de897c9441348d73fd08b379977a9ddd5d0adaec3ec69af52e3741e525d640649c1e7d5b3a86da5bc1b9f410746e84ddcfe720298d1010c7186308b87080f726e"
+          },
+          {
+            "name": "application_layer_protocol_negotiation (16)",
+            "protocols": [
+              "h2",
+              "http/1.1"
+            ]
+          },
+          {
+            "name": "status_request (5)",
+            "status_request": {
+              "certificate_status_type": "OSCP (1)",
+              "responder_id_list_length": 0,
+              "request_extensions_length": 0
+            }
+          },
+          {
+            "name": "application_settings (17613)",
+            "protocols": [
+              "h2"
+            ]
+          },
+          {
+            "name": "compress_certificate (27)",
+            "algorithms": [
+              "brotli (2)"
+            ]
+          },
+          {
+            "name": "extensionRenegotiationInfo (boringssl) (65281)",
+            "data": "00"
+          },
+          {
+            "name": "server_name (0)",
+            "server_name": "tls.peet.ws"
+          },
+          {
+            "name": "session_ticket (35)",
+            "data": ""
+          },
+          {
+            "name": "key_share (51)",
+            "shared_keys": [
+              {
+                "TLS_GREASE (0x5a5a)": "00"
+              },
+              {
+                "X25519MLKEM768 (4588)": "1006b4f958574a26922cbc0e80a16be2dc546aa2c5e501217f4b3407899ef3a00c7837564b35a804182fdc100ccf248b546078b13306fc91112d4405d7935fdf388f619b5f0780416e077e5a45601b17194d8130dfd5ba41e81c37956dd71b4910190910d5cd61b4b0871caf6c26c5c42747bcc1cfbd012b3868c30af8078a13640a8a96f1493bc5f163d0243afa608dc6fc34581380de105d1a26606085751e5073f265784b01ae07e10f58b89a786c607412865adb53e2daaf5a42a1100c633269675815539568cff40a0a14a79de78b5037b165fbbc5b3a071a8dc00c13f34ec45ccef1365ed532185946c234592f46e71c8b15a8db6628eb93557ca7c4eaa489bec76927f64e8ac260634746dcc72a9ff4c407b93fd32ac6df361680e583f73a30badbbbbd20584bb25e8e5193cdd6100a730ffc6935f2e40f9f0c559eacc057e4b4afec719c82b4e0f6c12ca62e3617516c863bbe8a7b65fbb9b1c9a3d97a6b5b677dcc0c6a5c88883763409a324c3f73878d60479c09c0c403b4459ca37137977851c917495b351b51195a3b0c187411a659b721c98e993f9b6c26266114d7796a78b630aff99f7e47948adc197027b0448318a84a242de9013c098ac83b853f8011e6e49edf54b50128c666fab013954cb5228dd1109cdef800cfc0c2392372c6c115fd888ca086aafc8673735ab876ac7b22e46ecd46531e240649586703b6acfe05aca521b6ea1442fac8b0d2f51f6214b84e2366a1c696a59a8c9c0c46c31005de383b50b1a3d578af2a776538bb6a9460a510fb79264bb72066b40817073c47ab066329cbba044d829aefe90546b3133ae0919e84a1e035306b37a1382694f37b06fdc10fc9baaf04165375483702a803378511a12343c3d25e553a77fa54b0dc933ee75187c199cab1e8415688cacff53d9e8a278622885f67478b19b197e4670cf692ff866b17a71ba7fb5a24b1498d86a6b3700786314705d24d50193c6e27683fd9651cda2adbc19a2cc03e2d853fcd434f2101764d91800fdb76b2c053ccb7925b33b5f968ca6077888e0b3575603eadf63d7f0b61eb55ceea38cbb02461117055d4023a04492066d1b85df89aeb21acfb7c26ff2495707722b709baa9208ce2f25fcdb81b60b555c2600781c11ac6f9130af68a24d39667ba8edc1b630ab62e0033715575c2468377fc543b62041bbf617350e3924cf06149e53774324754182a7d6294b44289a4724bebd60d97f21209416e3259616a7060d20c41a6d4346fd931e20405b585b087c5ab59d1acf79b64cc549870871983731843221dcde7484f457bbaf05b12b83e0259267833858f0496a9299a4ee29d4a348f664738cf121dfbf5105fa32979962fd2e046160bba6ab9c502133ffb6709573a2396412444b6862754cc8d204ee3a8b2854b670390391681ac6e8506807bcdf3dc34f900273fb40eee824414316416e952eef23d8d09975ef6291c4b95749061e3a0605489c94123155bc495d3bbcd99993164f182ef4330ade5a0cc83c8cda3a1a6975aade29d7b4b4ea193066394650fdc75cb955bbb04393862507b52a747f72b6082bec4628d5ab948a179576fa5c820d6871242bcfd1118c252388a83eb11e8b6c358e85858c084fe9bc9d348959f37b269611a60db141b6ad57fdeaefd289cdf48b41af272488ef888f4603764e5f394dc6bb62c324eb2253c7f"
+              },
+              {
+                "X25519 (29)": "ffc72eb49bc8daad2e57f1902dfba7b69f692dbd49aa033f09c9f84dd0ca1b48"
+              }
+            ]
+          },
+          {
+            "name": "supported_versions (43)",
+            "versions": [
+              "TLS_GREASE (0xeaea)",
+              "TLS 1.3",
+              "TLS 1.2"
+            ]
+          },
+          {
+            "name": "extended_master_secret (23)",
+            "master_secret_data": "",
+            "extended_master_secret_data": ""
+          },
+          {
+            "name": "supported_groups (10)",
+            "supported_groups": [
+              "TLS_GREASE (0x5a5a)",
+              "X25519MLKEM768 (4588)",
+              "X25519 (29)",
+              "P-256 (23)",
+              "P-384 (24)"
+            ]
+          },
+          {
+            "name": "psk_key_exchange_modes (45)",
+            "PSK_Key_Exchange_Mode": "PSK with (EC)DHE key establishment (psk_dhe_ke) (1)"
+          },
+          {
+            "name": "TLS_GREASE (0x4a4a)"
+          }
+        ],
+        "tls_version_record": "771",
+        "tls_version_negotiated": "772",
+        "ja3": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,11-13-51764-18-65037-16-5-17613-27-65281-0-35-51-43-23-10-45,4588-29-23-24,0",
+        "ja3_hash": "ecd7484bbca115abf0596bab6782a051",
+        "ja4": "t13d1517h2_8daaf6152771_dcad5a053991",
+        "ja4_r": "t13d1517h2_002f,0035,009c,009d,1301,1302,1303,c013,c014,c02b,c02c,c02f,c030,cca8,cca9_0005,000a,000b,000d,0012,0017,001b,0023,002b,002d,0033,44cd,ca34,fe0d,ff01_0403,0804,0401,0503,0805,0501,0806,0601",
+        "peetprint": "GREASE-772-771|2-1.1|GREASE-4588-29-23-24|1027-2052-1025-1283-2053-1281-2054-1537|1|2|GREASE-4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53|0-10-11-13-16-17613-18-23-27-35-43-45-5-51-51764-65037-65281-GREASE-GREASE",
+        "peetprint_hash": "0ffa2b0b90ae9e8b2a75534def29ffd9",
+        "client_random": "779f508a06036833b9de9ae46b775bbcc8bde3765f61856a1bd3bca5bb10c075",
+        "session_id": "7ff6841d1993ecb2187ef05c975ed442e46e53a6d7afff1c1bfe84159605acc7"
+      },
+      "http2": {
+        "akamai_fingerprint": "1:65536;2:0;4:6291456;6:262144;:1881631672|15663105|0|m,a,s,p",
+        "akamai_fingerprint_hash": "1770b77337b71cbb0d2c43ff97308eb5",
+        "sent_frames": [
+          {
+            "frame_type": "SETTINGS",
+            "length": 30,
+            "settings": [
+              "HEADER_TABLE_SIZE = 65536",
+              "ENABLE_PUSH = 0",
+              "INITIAL_WINDOW_SIZE = 6291456",
+              "MAX_HEADER_LIST_SIZE = 262144",
+              "UNKNOWN_SETTING_39674 = 1881631672"
+            ]
+          },
+          {
+            "frame_type": "WINDOW_UPDATE",
+            "length": 4,
+            "increment": 15663105
+          },
+          {
+            "frame_type": "HEADERS",
+            "stream_id": 1,
+            "length": 446,
+            "headers": [
+              ":method: GET",
+              ":authority: tls.peet.ws",
+              ":scheme: https",
+              ":path: /api/all",
+              "sec-ch-ua: \\\"Not-A.Brand\\\";v=\\\"24\\\", \\\"Chromium\\\";v=\\\"146\\",
+              "sec-ch-ua-mobile: ?0",
+              "sec-ch-ua-platform: \\\"macOS\\",
+              "accept-language: en-US,en;q=0.9",
+              "upgrade-insecure-requests: 1",
+              "user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+              "accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+              "sec-fetch-site: none",
+              "sec-fetch-mode: navigate",
+              "sec-fetch-user: ?1",
+              "sec-fetch-dest: document",
+              "accept-encoding: gzip, deflate, br, zstd",
+              "priority: u=0, i"
+            ],
+            "flags": [
+              "EndStream (0x1)",
+              "EndHeaders (0x4)",
+              "Priority (0x20)"
+            ],
+            "priority": {
+              "weight": 256,
+              "depends_on": 0,
+              "exclusive": 1
+            }
+          }
+        ]
+      },
+      "tcpip": {
+        "cap_length": 1024,
+        "dst_port": 443,
+        "src_port": 56563,
+        "ip": {
+          "ttl": 55,
+          "ip_version": 4,
+          "dst_ip": "205.185.123.167",
+          "src_ip": "184.181.97.135"
+        },
+        "tcp": {
+          "ack": 673896817,
+          "checksum": 27331,
+          "seq": 2139410203,
+          "window": 2061
+        }
+      }
+    }
+  },
+  "meta": {
+    "capturedAt": "2026-04-16T21:16:56.587Z",
+    "chromeUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+    "platform": "darwin",
+    "notes": "Chrome 146 TLS ClientHello + H2 fingerprint from tls.peet.ws."
+  }
+}

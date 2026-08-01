@@ -1,0 +1,39 @@
+{
+  "id": "probe-twitch-deep",
+  "title": "Inspect what JS scripts Twitch ran and where the React app is",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "What's in document.body?",
+      "expression": "return { bodyHTML_first2k: (document.body?.outerHTML || '').slice(0, 2000), bodyChars: (document.body?.innerText || '').length };",
+      "capture": "body_snapshot"
+    },
+    {
+      "op": "evaluate",
+      "description": "Does React's root mount node have anything in it?",
+      "expression": "const root = document.getElementById('root'); const ts = document.querySelector('div.tw-root, div.tw-root--theme-dark'); return { rootExists: Boolean(root), rootChildren: root?.children?.length ?? 0, twRootExists: Boolean(ts), twRootChildren: ts?.children?.length ?? 0, allMains: document.querySelectorAll('main, [role=\"main\"]').length };",
+      "capture": "root_probe"
+    },
+    {
+      "op": "evaluate",
+      "description": "Last few console errors / warnings",
+      "expression": "if (typeof globalThis.__steerLastConsoleMessages === 'function') return globalThis.__steerLastConsoleMessages(); return null;",
+      "capture": "console_probe"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pending timers + resources",
+      "expression": "return { pendingTimers: typeof globalThis.__steerPendingTimerCount === 'function' ? globalThis.__steerPendingTimerCount() : null, pendingResources: typeof globalThis.__steerPendingResourceLoadCount === 'function' ? globalThis.__steerPendingResourceLoadCount() : null };",
+      "capture": "pending_probe"
+    },
+    { "op": "wait", "ms": 4000 },
+    {
+      "op": "evaluate",
+      "description": "After 4s wait, did anything render?",
+      "expression": "return { bodyChars: (document.body?.innerText || '').length, anchors: document.querySelectorAll('a[href]').length, gameCards: document.querySelectorAll('a[href^=\"/directory/game/\"]').length };",
+      "capture": "post_wait_probe"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "02-hackernews-deep",
+  "title": "Hacker News: enumerate front-page stories, click into top item's comments, scroll, extract top-level comments",
+  "description": "Tests a content-heavy server-rendered site that requires multi-step navigation between list and detail.",
+  "steps": [
+    { "op": "navigate", "url": "https://news.ycombinator.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Enumerate first 10 story titles",
+      "expression": "const rows = Array.from(document.querySelectorAll('tr.athing')); return rows.slice(0, 10).map(r => { const a = r.querySelector('.titleline > a, a.storylink'); return a ? (a.textContent || '').trim() : null; }).filter(Boolean);",
+      "expect": "non-empty-array",
+      "capture": "top_titles"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find the comments link for the top story",
+      "expression": "const firstRow = document.querySelector('tr.athing'); if (!firstRow) return null; const subtext = firstRow.nextElementSibling; if (!subtext) return null; const commentsLink = subtext.querySelector('a[href^=\"item?id=\"]:last-of-type, a[href*=\"item?id=\"]'); return commentsLink ? commentsLink.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "top_comments_href"
+    },
+    {
+      "op": "act",
+      "description": "Click the top story's comment link",
+      "action": { "type": "click", "selector": "tr.athing + tr td.subtext a[href^=\"item?id=\"]:last-of-type" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "We're now on an HN item page",
+      "expression": "return /item\\?id=\\d+/.test(window.location.href || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Scroll down 800px to load comments into view",
+      "action": { "type": "scroll", "y": 800 },
+      "postWaitMs": 200
+    },
+    {
+      "op": "evaluate",
+      "description": "Count comment rows present",
+      "expression": "return document.querySelectorAll('tr.comtr, .comment-tree .comment, .commtext').length;",
+      "capture": "comment_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract first 3 comment text snippets",
+      "expression": "const c = Array.from(document.querySelectorAll('div.commtext, span.commtext')); return c.slice(0, 3).map(n => (n.textContent || '').trim().slice(0, 240)).filter(t => t.length > 0);",
+      "expect": "non-empty-array",
+      "capture": "first_comments"
+    }
+  ]
+}

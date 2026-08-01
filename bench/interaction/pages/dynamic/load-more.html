@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Load more button</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  #list li { padding: 4px 0; border-bottom: 1px solid #eee; }
+  #load-more[disabled] { opacity: 0.5; }
+</style>
+</head>
+<body>
+<h1>Products</h1>
+<ul id="list"></ul>
+<button id="load-more" type="button">Load more</button>
+<p id="status">10 items loaded</p>
+<script>
+  const list = document.getElementById("list");
+  const btn = document.getElementById("load-more");
+  const status = document.getElementById("status");
+  function addRows(n) {
+    const start = list.children.length;
+    for (let i = 0; i < n; i++) {
+      const li = document.createElement("li");
+      li.textContent = "Product " + (start + i + 1);
+      list.appendChild(li);
+    }
+  }
+  addRows(10);
+  btn.addEventListener("click", () => {
+    btn.disabled = true;
+    status.textContent = "Loading...";
+    // Simulated network fetch.
+    setTimeout(() => {
+      addRows(5);
+      status.textContent = list.children.length + " items loaded";
+      btn.disabled = false;
+    }, 500);
+  });
+</script>
+</body>
+</html>

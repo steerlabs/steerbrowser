@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Single file upload</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  .visually-hidden { opacity: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .fake-btn { display: inline-block; border: 1px solid #333; padding: 0.5rem 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Single file input</h1>
+
+<input id="file" type="file">
+<button id="clear">Clear</button>
+<p>Name: <span id="file-name">none</span></p>
+<p>Size: <span id="file-size">-</span></p>
+<p>Count: <span id="file-count">no files</span></p>
+<p>Change events: <span id="ev-count">0</span></p>
+<p>Content: <span id="content">-</span></p>
+
+<h2>Styled hidden input</h2>
+<label class="fake-btn" for="hidden-file">Choose a file…</label>
+<input id="hidden-file" type="file" class="visually-hidden">
+<p>Hidden picked: <span id="hidden-name">none</span></p>
+
+<script>
+  const file = document.getElementById("file");
+  let evCount = 0;
+  function render() {
+    const fs = file.files;
+    document.getElementById("file-count").textContent = fs.length ? `${fs.length} file` : "no files";
+    document.getElementById("file-name").textContent = fs.length ? fs[0].name : "none";
+    document.getElementById("file-size").textContent = fs.length ? `${fs[0].size} bytes` : "-";
+    if (fs.length) {
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById("content").textContent = String(reader.result); };
+      reader.readAsText(fs[0]);
+    } else {
+      document.getElementById("content").textContent = "-";
+    }
+  }
+  file.addEventListener("change", () => {
+    evCount += 1;
+    document.getElementById("ev-count").textContent = String(evCount);
+    render();
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    file.value = "";
+    render();
+  });
+
+  const hidden = document.getElementById("hidden-file");
+  hidden.addEventListener("change", () => {
+    document.getElementById("hidden-name").textContent =
+      hidden.files.length ? hidden.files[0].name : "none";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+{
+  "task": {
+    "id": "31-w3schools-tryit",
+    "title": "W3Schools: keyboard + select dropdown interaction primitives",
+    "description": "Exercises a real form with select, checkbox, button, and inline JS handlers."
+  },
+  "startedAt": "2026-05-14T05:41:23.914Z",
+  "durationMs": 22735,
+  "status": "pass",
+  "finalUrl": "https://www.w3schools.com/html/html_forms.asp",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.w3schools.com/html/html_forms.asp",
+      "status": "pass",
+      "durationMs": 22723,
+      "details": {
+        "finalUrl": "https://www.w3schools.com/html/html_forms.asp",
+        "title": "HTML Forms",
+        "textLength": 14602,
+        "interactables": 680,
+        "links": 624,
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "On HTML Forms page",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Find any select / input / button on the page",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "selects": 0,
+          "inputs": 22,
+          "buttons": 10
+        }
+      }
+    }
+  ],
+  "captures": {
+    "form_counts": {
+      "selects": 0,
+      "inputs": 22,
+      "buttons": 10
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 6,
+          "type": "script",
+          "url": "https://sync.sparteo.com/crossfire.js",
+          "startedAt": 1778737285452,
+          "startedPerf": 1209.5,
+          "elapsedMs": 21185
+        },
+        {
+          "id": 7,
+          "type": "script",
+          "url": "https://assets.sparteo.com/dependencies.js",
+          "startedAt": 1778737285454,
+          "startedPerf": 1211.4,
+          "elapsedMs": 21183
+        }
+      ],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://www.w3schools.com/html/html_forms.asp",
+        "status": 200,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 6,
+          "type": "script",
+          "url": "https://sync.sparteo.com/crossfire.js",
+          "startedAt": 1778737285452,
+          "startedPerf": 1209.5,
+          "elapsedMs": 21187
+        },
+        {
+          "id": 7,
+          "type": "script",
+          "url": "https://assets.sparteo.com/dependencies.js",
+          "startedAt": 1778737285454,
+          "startedPerf": 1211.4,
+          "elapsedMs": 21185
+        }
+      ],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://www.w3schools.com/html/html_forms.asp",
+        "status": 200,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

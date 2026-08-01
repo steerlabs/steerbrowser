@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Sticky Header</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .scroll-wrap{height:260px;overflow:auto;border:1px solid #d8deea;border-radius:14px;background:#fff}.sticky{position:sticky;top:0;padding:12px;background:#0b5fff;color:#fff}.spacer{height:800px;padding:20px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Sticky Header</h1>
+      <div id="sticky-wrap" class="scroll-wrap">
+        <div id="sticky-header" class="sticky">Sticky header</div>
+        <div class="spacer">Scrollable content</div>
+      </div>
+      <p id="sticky-status" class="status">ready</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    document.querySelector('#sticky-wrap').addEventListener('scroll', () => {
+      const wrap = document.querySelector('#sticky-wrap').getBoundingClientRect();
+      const header = document.querySelector('#sticky-header').getBoundingClientRect();
+      document.querySelector('#sticky-status').dataset.delta = String(Math.round(header.top - wrap.top));
+    });
+  })();
+  </script>
+</body>
+</html>

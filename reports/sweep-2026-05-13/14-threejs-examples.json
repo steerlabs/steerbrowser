@@ -1,0 +1,155 @@
+{
+  "task": {
+    "id": "14-threejs-examples",
+    "title": "Three.js examples: enumerate demos, click one demo, verify iframe present",
+    "description": "Tests a static + heavy WebGL examples gallery."
+  },
+  "startedAt": "2026-05-14T05:38:47.394Z",
+  "durationMs": 1955,
+  "status": "pass",
+  "finalUrl": "https://threejs.org/examples/?q=cube",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://threejs.org/examples/",
+      "status": "pass",
+      "durationMs": 1929,
+      "details": {
+        "finalUrl": "https://threejs.org/examples/",
+        "title": "three.js examples",
+        "textLength": 17,
+        "interactables": 2,
+        "links": 1,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Find demo links in the sidebar",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 12,
+          "sample": [
+            "webgl_animation_keyframes.html",
+            "webgl_animation_skinning_blending.html",
+            "webgl_animation_skinning_additive_blending.html"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Count search filterable demos in the navigation",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": 578
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Try the search input if present",
+      "status": "pass",
+      "durationMs": 13,
+      "details": {
+        "finalUrl": "https://threejs.org/examples/?q=cube",
+        "interactables": 2,
+        "textLength": 17,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Filter input has cube",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "cube",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "demo_links": [
+      "webgl_animation_keyframes.html",
+      "webgl_animation_skinning_blending.html",
+      "webgl_animation_skinning_additive_blending.html",
+      "webgl_animation_skinning_ik.html",
+      "webgl_animation_skinning_morph.html",
+      "webgl_animation_multiple.html",
+      "webgl_animation_walk.html",
+      "webgl_batch_lod_bvh.html",
+      "webgl_camera.html",
+      "webgl_camera_array.html",
+      "webgl_camera_logarithmicdepthbuffer.html",
+      "webgl_clipping.html"
+    ],
+    "nav_link_count": 578,
+    "filter_value": "cube"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

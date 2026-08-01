@@ -1,0 +1,59 @@
+name: Repository Security
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "31 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  repository-and-javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked root dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Check tracked repository hygiene
+        run: npm run check:repository
+      - name: Audit root dependencies
+        run: npm audit --audit-level=high
+      - name: Install locked benchmark dependencies without lifecycle scripts
+        working-directory: bench
+        run: npm ci --ignore-scripts
+      - name: Audit benchmark dependencies
+        working-directory: bench
+        run: npm audit --audit-level=high
+
+  go-vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: 1.26.5
+          cache-dependency-path: tls-proxy/go.sum
+      - name: Analyze reachable Go vulnerabilities
+        working-directory: tls-proxy
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.6.0 ./...
+      - name: Scan the tracked source tree for secrets
+        shell: bash
+        run: |
+          scan_dir="$(mktemp -d)"
+          trap 'rm -rf "${scan_dir}"' EXIT
+          git archive HEAD | tar -xf - -C "${scan_dir}"
+          go run github.com/zricethezav/gitleaks/v8@v8.30.1 \
+            dir --no-banner --redact \
+            --config="${GITHUB_WORKSPACE}/.gitleaks.toml" \
+            "${scan_dir}"

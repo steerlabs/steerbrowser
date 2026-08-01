@@ -1,0 +1,65 @@
+{
+  "id": "sa-wiki-1",
+  "title": "Wikipedia: Photosynthesis lead extraction then click into Chlorophyll subarticle",
+  "description": "Server-rendered MediaWiki article. Validates lead-paragraph extraction, section-heading enumeration, reference-marker counting, and internal-anchor navigation to a related article.",
+  "steps": [
+    { "op": "navigate", "url": "https://en.wikipedia.org/wiki/Photosynthesis", "timeout": 30000 },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture main heading",
+      "expression": "const h = document.querySelector('h1#firstHeading'); return h ? (h.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "page_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture first non-empty lead paragraph",
+      "expression": "const ps = Array.from(document.querySelectorAll('.mw-parser-output > p')); for (const p of ps) { const t = (p.textContent || '').trim(); if (t.length > 80) return t.slice(0, 600); } return null;",
+      "expect": "non-empty-string",
+      "capture": "lead_paragraph"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate top-level section headings",
+      "expression": "return Array.from(document.querySelectorAll('h2 .mw-headline, h2 span.mw-headline, h2')).map(s => (s.textContent || '').replace(/\\[edit\\]/g, '').trim()).filter(t => t && t.length > 1).slice(0, 14);",
+      "expect": "non-empty-array",
+      "capture": "section_headings"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count inline reference markers",
+      "expression": "return document.querySelectorAll('sup.reference, sup[class*=\"reference\"], .reference').length;",
+      "expect": "truthy",
+      "capture": "reference_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Verify Chlorophyll link is present in lead",
+      "expression": "return Boolean(document.querySelector('a[href=\"/wiki/Chlorophyll\"]'));",
+      "expect": "truthy",
+      "capture": "chlorophyll_link_present"
+    },
+    {
+      "op": "act",
+      "description": "Click first inline link to /wiki/Chlorophyll",
+      "action": { "type": "click", "selector": "a[href=\"/wiki/Chlorophyll\"]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm landed on Chlorophyll article",
+      "expression": "const h = document.querySelector('h1#firstHeading'); return h ? (h.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "chlorophyll_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture lead paragraph of Chlorophyll article",
+      "expression": "const ps = Array.from(document.querySelectorAll('.mw-parser-output > p')); for (const p of ps) { const t = (p.textContent || '').trim(); if (t.length > 60) return t.slice(0, 500); } return null;",
+      "expect": "non-empty-string",
+      "capture": "chlorophyll_lead"
+    }
+  ]
+}

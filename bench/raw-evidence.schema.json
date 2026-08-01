@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://steerbrowser.com/schemas/benchmark-raw-results-v1.json",
+  "title": "SteerBrowser raw Chromium comparison results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactVersion",
+    "engineCommit",
+    "engineBinarySha256",
+    "chromiumVersion",
+    "chromiumExecutableSha256",
+    "harnessManifestSha256",
+    "pageSetSha256",
+    "iterationsPerCase",
+    "comparisons"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.[0-9]+\\.[0-9]+$"
+    },
+    "engineCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "engineBinarySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chromiumVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "chromiumExecutableSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harnessManifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pageSetSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "iterationsPerCase": { "type": "integer", "minimum": 5 },
+    "comparisons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "unit",
+          "lowerIsBetter",
+          "steerSamples",
+          "chromiumSamples"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "cold-render-latency",
+              "warm-render-latency",
+              "peak-rss",
+              "sequential-throughput",
+              "concurrent-throughput"
+            ]
+          },
+          "unit": {
+            "enum": ["milliseconds", "megabytes", "pages-per-second"]
+          },
+          "lowerIsBetter": { "type": "boolean" },
+          "steerSamples": {
+            "type": "array",
+            "minItems": 5,
+            "items": { "type": "number", "minimum": 0 }
+          },
+          "chromiumSamples": {
+            "type": "array",
+            "minItems": 5,
+            "items": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

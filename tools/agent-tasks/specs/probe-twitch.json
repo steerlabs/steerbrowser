@@ -1,0 +1,32 @@
+{
+  "id": "probe-twitch",
+  "title": "Probe Twitch /directory render",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Header probe + counts",
+      "expression": "return { title: document.title, bodyChars: (document.body?.innerText || '').length, h1Count: document.querySelectorAll('h1').length, h2Count: document.querySelectorAll('h2').length, anchorCount: document.querySelectorAll('a[href]').length, articleCount: document.querySelectorAll('article').length, divCount: document.querySelectorAll('div').length };",
+      "capture": "header_probe"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for Twitch-style category cards / tile classes",
+      "expression": "const out = new Set(); document.querySelectorAll('*[class]').forEach(el => { const c = el.className && typeof el.className === 'string' ? el.className : ''; if (/(card|tile|category|tw-)/i.test(c)) out.add(el.tagName + '.' + c.split(' ').slice(0,1).join('')); }); return Array.from(out).slice(0, 20);",
+      "capture": "tile_classes"
+    },
+    {
+      "op": "evaluate",
+      "description": "Sample 5 anchor hrefs (look for /directory/category/...)",
+      "expression": "return Array.from(document.querySelectorAll('a[href*=\"/directory/\"], a[href*=\"/category/\"]')).slice(0, 5).map(a => ({ href: a.getAttribute('href'), text: (a.textContent || '').trim().slice(0, 60) }));",
+      "capture": "directory_links"
+    },
+    {
+      "op": "evaluate",
+      "description": "Body preview",
+      "expression": "return (document.body?.innerText || '').slice(0, 1200);",
+      "capture": "body_preview"
+    }
+  ]
+}

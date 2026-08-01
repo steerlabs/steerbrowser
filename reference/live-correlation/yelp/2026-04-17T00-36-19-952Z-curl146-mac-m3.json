@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-04-17T00-36-19-952Z",
+  "condition": "curl146-mac-m3",
+  "tlsPreset": "curl-impersonate-chrome146",
+  "profileId": "mac-chrome-146-m3-retina",
+  "status": 403,
+  "headerXddb": 1,
+  "xddb": 2,
+  "irCodes": [],
+  "dm": "dc_ir",
+  "dd872": null,
+  "payloadPreview": null,
+  "metricCount": 4,
+  "errors": [],
+  "elapsedMs": 3623,
+  "phaseTimings": {
+    "initialFetch": 53,
+    "interstitialFetch": 302,
+    "sdkRender": 3264
+  },
+  "ddCookiePresent": true,
+  "ddCookieLength": 128,
+  "htmlLength": 822,
+  "hasPizzaContent": false,
+  "hasDatadomeChallenge": true
+}

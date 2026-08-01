@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open shadow components</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  x-counter, x-name, x-outer { display: block; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<h1>Open shadow roots</h1>
+
+<x-counter id="counter"></x-counter>
+<x-name id="name-card"></x-name>
+<x-outer id="outer"></x-outer>
+<p>Retarget log: <span id="retarget-log">none</span></p>
+
+<script>
+  customElements.define("x-counter", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <button id="inc-btn" style="padding:0.6rem 1.2rem">+1</button>
+        <span id="count">0</span>`;
+      r.getElementById("inc-btn").addEventListener("click", () => {
+        const c = r.getElementById("count");
+        c.textContent = String(Number(c.textContent) + 1);
+      });
+    }
+  });
+
+  customElements.define("x-name", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <label>Shadow name <input id="sh-name" placeholder="name in shadow"></label>
+        <span id="sh-echo"></span>`;
+      const input = r.getElementById("sh-name");
+      input.addEventListener("input", () => {
+        r.getElementById("sh-echo").textContent = input.value;
+        this.setAttribute("name", input.value); // reflect to host for outside observers
+      });
+    }
+  });
+
+  // Nested: x-outer's shadow contains an x-inner, whose shadow has the button.
+  customElements.define("x-inner", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <button id="deep-btn" style="padding:0.5rem 1rem">deep +1</button>
+        <span id="deep-count">0</span>`;
+      r.getElementById("deep-btn").addEventListener("click", () => {
+        const c = r.getElementById("deep-count");
+        c.textContent = String(Number(c.textContent) + 1);
+      });
+    }
+  });
+  customElements.define("x-outer", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `<div><em>outer shell</em> <x-inner id="inner"></x-inner></div>`;
+    }
+  });
+
+  // Document-level listener sees the RETARGETED event: target must be the
+  // shadow host, never a node inside the shadow tree.
+  document.addEventListener("click", (e) => {
+    if (e.target.tagName && e.target.tagName.startsWith("X-")) {
+      document.getElementById("retarget-log").textContent = e.target.tagName;
+    }
+  });
+</script>
+</body>
+</html>

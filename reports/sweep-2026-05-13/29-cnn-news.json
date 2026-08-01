@@ -1,0 +1,303 @@
+{
+  "task": {
+    "id": "29-cnn-news",
+    "title": "CNN: open homepage, enumerate headlines, click into first article",
+    "description": "Heavy ad-laden news site with React hydration."
+  },
+  "startedAt": "2026-05-14T05:40:19.433Z",
+  "durationMs": 33150,
+  "status": "pass",
+  "finalUrl": "https://www.cnn.com/2026/05/13/us/alex-murdaugh-murder-appeal",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.cnn.com/",
+      "status": "pass",
+      "durationMs": 10439,
+      "details": {
+        "finalUrl": "https://www.cnn.com/",
+        "title": "Breaking News, Latest News and Videos | CNN",
+        "textLength": 14405,
+        "interactables": 609,
+        "links": 550,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 9,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title contains CNN",
+      "status": "pass",
+      "durationMs": 12,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Enumerate headlines (CNN uses /20XX/MM/DD/ pattern URLs)",
+      "status": "pass",
+      "durationMs": 12,
+      "details": {
+        "preview": {
+          "length": 8,
+          "sample": [
+            {
+              "href": "/2026/05/13/us/alex-murdaugh-murder-appeal",
+              "text": "Trending\n                    Alex Murdaugh"
+            },
+            {
+              "href": "/2026/05/13/politics/mike-lawler-rand-paul-son",
+              "text": "‘Disgusting’ comments"
+            },
+            {
+              "href": "/2026/05/13/politics/kash-patel-trump-administration-congressional-hearings",
+              "text": "Kash Patel"
+            }
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click first article anchor",
+      "status": "pass",
+      "durationMs": 22636,
+      "details": {
+        "finalUrl": "https://www.cnn.com/2026/05/13/us/alex-murdaugh-murder-appeal",
+        "interactables": 445,
+        "textLength": 13117,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 14,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "URL is article-style",
+      "status": "pass",
+      "durationMs": 17,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract article headline + first paragraph",
+      "status": "pass",
+      "durationMs": 9,
+      "details": {
+        "preview": "{\"h1\":\"Court overturns Alex Murdaugh’s murder convictions and orders new trial\",\"lead\":\"The South Carolina Supreme Court on Wednesday overturned Alex Murdaugh’s murder convictions and ordered a new trial in the killing o..."
+      }
+    }
+  ],
+  "captures": {
+    "headlines": [
+      {
+        "href": "/2026/05/13/us/alex-murdaugh-murder-appeal",
+        "text": "Trending\n                    Alex Murdaugh"
+      },
+      {
+        "href": "/2026/05/13/politics/mike-lawler-rand-paul-son",
+        "text": "‘Disgusting’ comments"
+      },
+      {
+        "href": "/2026/05/13/politics/kash-patel-trump-administration-congressional-hearings",
+        "text": "Kash Patel"
+      },
+      {
+        "href": "/2026/05/13/politics/trump-bizarre-behavior",
+        "text": "Analysis: Trump’s odd behavior"
+      },
+      {
+        "href": "/2026/05/13/middleeast/iran-war-people-chance-intl-latam",
+        "text": "A CNN crew on the ground in Iran witnessed a bridge damaged by strikes while en route to Tehran.\n                        CNN"
+      },
+      {
+        "href": "/2026/05/14/politics/trump-iran-strait-of-hormuz-missile-military-analysis",
+        "text": "function imageLoadError(img) {\n    const fallbackImage = '/media/sites/cnn/cnn-fallback-image.jpg';\n\n    img.removeAttribute('onerror');\n    img.src = fallbackI"
+      },
+      {
+        "href": "/2026/05/13/us/kouri-richins-murder-sentencing",
+        "text": "Trent Nelson/The Salt Lake Tribune/Pool/AP"
+      },
+      {
+        "href": "/2026/05/14/business/limited-leverage-trump-xi-china-meeting",
+        "text": "•\n          Analysis\n        \n        \n      \n    \n    \n      \n        \n        \n        Andrew Harnik/Getty Images"
+      }
+    ],
+    "article": {
+      "h1": "Court overturns Alex Murdaugh’s murder convictions and orders new trial",
+      "lead": "The South Carolina Supreme Court on Wednesday overturned Alex Murdaugh’s murder convictions and ordered a new trial in the killing of his wife and son in June 2021, saying the trial was marred by the “improper” influence of the county clerk, Becky Hill."
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "AdFuelError event fired: {\"type\":\"AdFuelError\",\"bubbles\":true,\"cancelable\":false,\"composed\":false,\"defaultPrevented\":false,\"target\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"currentTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"eventPhase\":2,\"isTrusted\":false,\"timeStamp\":1778737229641,\"__path\":[{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},{}],\"__stopPropagation\":false,\"__stopImmediatePropagation\":false,\"detail\":{\"error\":\"TEST EVENT\",\"area\":\"AdFuel Load\"},\"__originalTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}}}"
+        },
+        {
+          "level": "error",
+          "message": "%c TOS was NOT accepted, AdFuel will not load. background: red;color:white;"
+        },
+        {
+          "level": "log",
+          "message": "AdFuelError event fired: {\"type\":\"AdFuelError\",\"bubbles\":true,\"cancelable\":false,\"composed\":false,\"defaultPrevented\":false,\"target\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"currentTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"eventPhase\":2,\"isTrusted\":false,\"timeStamp\":1778737229641,\"__path\":[{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},{}],\"__stopPropagation\":false,\"__stopImmediatePropagation\":false,\"detail\":{\"error\":\"TOS was NOT accepted, AdFuel will not load.\",\"area\":\"ContextCheck\",\"hasContext\":false,\"hasConsent\":false},\"__originalTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}}}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.cnn.com/#inline-script-12",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 1,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "AdFuelError event fired: {\"type\":\"AdFuelError\",\"bubbles\":true,\"cancelable\":false,\"composed\":false,\"defaultPrevented\":false,\"target\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"currentTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"eventPhase\":2,\"isTrusted\":false,\"timeStamp\":1778737229641,\"__path\":[{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},{}],\"__stopPropagation\":false,\"__stopImmediatePropagation\":false,\"detail\":{\"error\":\"TEST EVENT\",\"area\":\"AdFuel Load\"},\"__originalTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}}}"
+        },
+        {
+          "level": "error",
+          "message": "%c TOS was NOT accepted, AdFuel will not load. background: red;color:white;"
+        },
+        {
+          "level": "log",
+          "message": "AdFuelError event fired: {\"type\":\"AdFuelError\",\"bubbles\":true,\"cancelable\":false,\"composed\":false,\"defaultPrevented\":false,\"target\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"currentTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},\"eventPhase\":2,\"isTrusted\":false,\"timeStamp\":1778737229641,\"__path\":[{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}},{}],\"__stopPropagation\":false,\"__stopImmediatePropagation\":false,\"detail\":{\"error\":\"TOS was NOT accepted, AdFuel will not load.\",\"area\":\"ContextCheck\",\"hasContext\":false,\"hasConsent\":false},\"__originalTarget\":{\"__nodeId\":0,\"cookie\":\"wbdFch=4b40adaf40392a8cd641618812c6a8dbcb9025c0; hpt=homepage|product-zone_layout--full-width|product-zone|1|18|undefined|undefined|undefined|container_ribbon|undefined|1|1|1|43|link|Alex Murdaugh|2|6|Trending; cto_bundle=-5uwLl9MVm1jcFY3UUs4d09QSmlJUjVxUk52Zk51TkhNNU1iRGJid2slMkJPY2h1JTJGakZiMFo5Vm9ZdHFWRHdGdWhyT3N6YWJEOUZwRG8yQWlGcHVpVXJVSDFYNmV4Z3FTQnRnRDdFUWh2d2FWWFp0MzMyRDlqWjZvNUtVSmFRVkl3WVBsUUF4OGhqSTZ1aEhZOXZtdUdpUmtEOEtRJTNEJTNE; cto_bidid=_FWQ4F91QmFZOTZGWUJUWTNlSmphUjBOaEMlMkJLeCUyQmNEWTFJTGdGMmFrN04xV2hJNlp6aTEzcmlYdnVOQTRJN3A1OXBMdnlVUGlsb1B1OUI2VXFoc0xzRWE0SE5HWnJlRlVtZkpXZ3Y1eWN6aDNtSmclM0Q; _pprv=eyJjb25zZW50Ijp7IjAiOnsibW9kZSI6Im9wdC1pbiJ9LCIxIjp7Im1vZGUiOiJvcHQtaW4ifSwiMiI6eyJtb2RlIjoib3B0LWluIn0sIjMiOnsibW9kZSI6Im9wdC1pbiJ9LCI0Ijp7Im1vZGUiOiJvcHQtaW4ifSwiNSI6eyJtb2RlIjoib3B0LWluIn0sIjYiOnsibW9kZSI6Im9wdC1pbiJ9LCI3Ijp7Im1vZGUiOiJvcHQtaW4ifX0sInB1cnBvc2VzIjp7IjAiOiJBTSIsIjEiOiJBRCIsIjIiOiJDUCIsIjMiOiJQUiIsIjQiOiJQUiIsIjUiOiJQUiIsIjYiOiJBRCIsIjciOiJETCJ9LCJfdCI6Im40dGdqbmphfG1wNTFtNjdhIn0%3D; countryCode=US; FastAB=0=683,1=889,2=039,3=132,4=000,5=989,6=712,7=409,8=951,9=579,10=238,11=416,12=662,13=358,14=726,15=068,16=198,17=121,18=011,19=507,h=31,c=6a05586e,u=6a05586e; SecGpc=0; geoData=irvine|CA|92614|US|NA|-700|cable|33.680|-117.830|803; usprivacy=1YYN; stateCode=CA\",\"__currentScript\":{\"__nodeId\":10721,\"async\":true,\"defer\":false,\"__steerExecuted\":true}}}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.cnn.com/#inline-script-12",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 1,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://www.cnn.com/2026/05/13/us/alex-murdaugh-murder-appeal#inline-script-13",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [
+        {
+          "id": 7,
+          "type": "script",
+          "url": "https://www.cnn.com/media/sites/js/bundles/cnn-adfuel-4d69557d001b9822427172815e2ee2fe16de118f95a4bc7285ab871c3b7f85e6.min.js",
+          "startedAt": 1778737233765,
+          "startedPerf": 1303.2,
+          "elapsedMs": 18791
+        },
+        {
+          "id": 8,
+          "type": "script",
+          "url": "https://www.cnn.com/media/sites/js/bundles/cnn-adfuel-body-64657ad77953d8d82b727ea5791e7be2ecd5593e139a66d673c880ff57e829b1.min.js",
+          "startedAt": 1778737233766,
+          "startedPerf": 1304.2,
+          "elapsedMs": 18790
+        },
+        {
+          "id": 9,
+          "type": "Fetch",
+          "url": "https://www.cnn.com/public/api/alerts",
+          "startedAt": 1778737236706,
+          "startedPerf": 4244.2,
+          "elapsedMs": 15850
+        },
+        {
+          "id": 10,
+          "type": "script",
+          "url": "https://js.stripe.com/v3",
+          "startedAt": 1778737239513,
+          "startedPerf": 7051.2,
+          "elapsedMs": 13043
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 1,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

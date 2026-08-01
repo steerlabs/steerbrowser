@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disclosure Combo</title>
+<style>
+  body { font-family: system-ui, sans-serif; }
+  .panel { display: none; padding: 12px; border: 1px solid #ccc; margin-top: 8px; }
+  .panel.open { display: block; }
+  #drawer {
+    position: fixed; top: 0; right: -320px; width: 300px; height: 100%;
+    background: #fff; border-left: 1px solid #ccc; padding: 16px;
+    transition: right 0.15s ease; z-index: 20;
+  }
+  #drawer.open { right: 0; }
+  #drawer-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 15;
+  }
+  #drawer-backdrop.open { display: block; }
+</style>
+</head>
+<body>
+<h1>Combo disclosures</h1>
+<button type="button" id="info-toggle" aria-expanded="false" aria-controls="info-panel">Show info</button>
+<div id="info-panel" class="panel" role="region" hidden>
+  <p id="info-text">Info panel is now visible.</p>
+</div>
+
+<button type="button" id="open-drawer">Open drawer</button>
+<div id="drawer-backdrop"></div>
+<aside id="drawer" aria-hidden="true" role="dialog" aria-label="Side drawer">
+  <h2>Drawer</h2>
+  <p id="drawer-body">Side panel content</p>
+  <button type="button" id="close-drawer">Close drawer</button>
+</aside>
+<p id="drawer-state">drawer=closed</p>
+
+<script>
+  const infoBtn = document.getElementById("info-toggle");
+  const infoPanel = document.getElementById("info-panel");
+  infoBtn.addEventListener("click", () => {
+    const open = infoBtn.getAttribute("aria-expanded") === "true";
+    const next = !open;
+    infoBtn.setAttribute("aria-expanded", next ? "true" : "false");
+    infoBtn.textContent = next ? "Hide info" : "Show info";
+    infoPanel.classList.toggle("open", next);
+    infoPanel.hidden = !next;
+  });
+
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const state = document.getElementById("drawer-state");
+  function setDrawer(open) {
+    drawer.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    state.textContent = open ? "drawer=open" : "drawer=closed";
+  }
+  document.getElementById("open-drawer").addEventListener("click", () => setDrawer(true));
+  document.getElementById("close-drawer").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+</script>
+</body>
+</html>

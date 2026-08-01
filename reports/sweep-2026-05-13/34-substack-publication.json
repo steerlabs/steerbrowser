@@ -1,0 +1,169 @@
+{
+  "task": {
+    "id": "34-substack-publication",
+    "title": "Substack: open Astral Codex Ten, enumerate posts",
+    "description": "React SSR + heavy hydration. Tests reading a public publication."
+  },
+  "startedAt": "2026-05-14T05:41:55.626Z",
+  "durationMs": 4132,
+  "status": "pass",
+  "finalUrl": "https://www.astralcodexten.com/",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.astralcodexten.com/",
+      "status": "pass",
+      "durationMs": 3582,
+      "details": {
+        "finalUrl": "https://www.astralcodexten.com/",
+        "title": "Astral Codex Ten | Scott Alexander | Substack",
+        "textLength": 936,
+        "interactables": 116,
+        "links": 49,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title mentions Astral Codex Ten or Substack",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Enumerate post links",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "preview": {
+          "length": 9,
+          "sample": [
+            "/p/mistakes",
+            "https://www.astralcodexten.com/p/nostalgebraists-hydrogen-jukeboxes",
+            "https://www.astralcodexten.com/p/open-thread-433"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Find headlines",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "length": 1,
+          "sample": [
+            "Astral Codex Ten"
+          ]
+        }
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Scroll halfway down homepage",
+      "status": "pass",
+      "durationMs": 512,
+      "details": {
+        "finalUrl": "https://www.astralcodexten.com/",
+        "interactables": 116,
+        "textLength": 936,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Anchor count after scroll",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "preview": 49
+      }
+    }
+  ],
+  "captures": {
+    "post_links": [
+      "/p/mistakes",
+      "https://www.astralcodexten.com/p/nostalgebraists-hydrogen-jukeboxes",
+      "https://www.astralcodexten.com/p/open-thread-433",
+      "https://www.astralcodexten.com/p/three-model-organisms-for-taste",
+      "https://www.astralcodexten.com/p/contra-everyone-on-taste",
+      "https://www.astralcodexten.com/p/open-thread-432",
+      "https://www.astralcodexten.com/p/what-deontological-bars",
+      "https://www.astralcodexten.com/p/your-attempt-to-solve-debate-will",
+      "https://www.astralcodexten.com/p/open-thread-431"
+    ],
+    "headlines": [
+      "Astral Codex Ten"
+    ],
+    "anchor_count_after_scroll": 49
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 200,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 200,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "04c-hackernews-selector-probe",
+  "title": "HN: probe descendant selectors and spans inside comment rows",
+  "description": "Diagnose whether descendant CSS selectors (tr X) work and whether span.commtext exists at all on a comments page.",
+  "steps": [
+    { "op": "navigate", "url": "https://news.ycombinator.com/item?id=48073680" },
+    {
+      "op": "evaluate",
+      "description": "Direct counts and inline structure",
+      "expression": "return { commtrCount: document.querySelectorAll('tr.comtr').length, commtextDirect: document.querySelectorAll('span.commtext').length, commtextDescendant: document.querySelectorAll('tr.comtr span.commtext').length, divCommentCount: document.querySelectorAll('div.comment').length, divCommentChild: document.querySelectorAll('tr.comtr div.comment').length };",
+      "expect": "truthy",
+      "capture": "selector_breakdown"
+    },
+    {
+      "op": "evaluate",
+      "description": "Walk first comment row HTML to inspect structure",
+      "expression": "const row = document.querySelector('tr.comtr'); if (!row) return { err: 'no row' }; const inner = row.innerHTML; const text = (row.innerText || '').slice(0,180); return { html: inner.slice(0, 500), text, descendantSpanCount: row.querySelectorAll('span').length, descendantDivCount: row.querySelectorAll('div').length, classes: Array.from(row.classList) };",
+      "expect": "truthy",
+      "capture": "first_row_structure"
+    },
+    {
+      "op": "evaluate",
+      "description": "Class names of all spans in first row",
+      "expression": "const row = document.querySelector('tr.comtr'); if (!row) return null; return Array.from(row.querySelectorAll('span')).map(s => s.className || '(no class)').slice(0, 10);",
+      "expect": "non-empty-array",
+      "capture": "first_row_span_classes"
+    },
+    {
+      "op": "evaluate",
+      "description": "Try div.commtext (alternate)",
+      "expression": "return { divCommtext: document.querySelectorAll('div.commtext').length, anyCommtext: document.querySelectorAll('.commtext').length };",
+      "expect": "truthy",
+      "capture": "alt_commtext"
+    }
+  ]
+}

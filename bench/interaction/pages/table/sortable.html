@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sortable table</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
+  th { cursor: pointer; background: #f2f2f2; }
+  th[aria-sort]::after { content: " •"; }
+</style>
+</head>
+<body>
+<h1>Products (click a header to sort)</h1>
+
+<table id="products">
+  <thead>
+    <tr>
+      <th id="th-name" data-key="name" data-type="text">Name</th>
+      <th id="th-price" data-key="price" data-type="number">Price</th>
+      <th id="th-qty" data-key="qty" data-type="number">Qty</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+
+<script>
+  // Numeric traps on purpose: lexicographic sort would order 100 before 40.
+  const ROWS = [
+    { name: "widget", price: 40, qty: 3 },
+    { name: "anvil", price: 100, qty: 12 },
+    { name: "gizmo", price: 5, qty: 40 },
+    { name: "doohickey", price: 7.5, qty: 100 },
+    { name: "sprocket", price: 62, qty: 5 },
+    { name: "cog", price: 18, qty: 7 },
+    { name: "flange", price: 33, qty: 21 },
+  ];
+  const tbody = document.getElementById("tbody");
+  let rows = [...ROWS];
+  function render() {
+    tbody.innerHTML = rows
+      .map((r) => `<tr><td class="c-name">${r.name}</td><td class="c-price">${r.price}</td><td class="c-qty">${r.qty}</td></tr>`)
+      .join("");
+  }
+  render();
+
+  document.querySelectorAll("th").forEach((th) => {
+    th.addEventListener("click", () => {
+      const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      document.querySelectorAll("th").forEach((o) => o.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", dir);
+      const key = th.dataset.key;
+      const numeric = th.dataset.type === "number";
+      rows.sort((a, b) => {
+        const cmp = numeric ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]));
+        return dir === "ascending" ? cmp : -cmp;
+      });
+      render();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choice: radio groups</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  label { display: block; padding: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Radio groups</h1>
+
+<!-- shipping speed: nothing pre-selected -->
+<div id="ship-group" role="radiogroup" aria-label="Shipping speed">
+  <label><input type="radio" name="ship" id="ship-std" value="standard">  Standard</label>
+  <label><input type="radio" name="ship" id="ship-exp" value="express">   Express</label>
+  <label><input type="radio" name="ship" id="ship-ovr" value="overnight"> Overnight</label>
+</div>
+<span>ship: <output id="ship-echo">none</output>, picks: <output id="ship-picks">0</output></span>
+<script>
+  (() => {
+    let picks = 0;
+    Array.from(document.querySelectorAll("#ship-group input")).forEach((r) => {
+      r.addEventListener("change", (e) => {
+        if (!e.target.checked) return;
+        picks += 1;
+        document.getElementById("ship-echo").textContent = e.target.value;
+        document.getElementById("ship-picks").textContent = String(picks);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

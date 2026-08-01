@@ -1,0 +1,180 @@
+# Ultra-wide test set: every category, intentional duplication of
+# previously fixed sites, deep paths, query strings, redirects.
+
+# === Browser-native baseline ===
+https://example.com/
+https://example.org/
+https://example.net/
+https://www.iana.org/
+https://www.rfc-editor.org/
+
+# === Search engines ===
+https://duckduckgo.com/
+https://html.duckduckgo.com/html/?q=hello
+https://www.google.com/
+https://www.google.com/search?q=test
+https://www.bing.com/
+https://www.bing.com/search?q=test
+https://www.ecosia.org/
+https://hn.algolia.com/
+
+# === Google properties (post-ALPS) ===
+https://maps.google.com/
+https://accounts.google.com/
+https://drive.google.com/
+https://docs.google.com/
+https://cloud.google.com/
+https://policies.google.com/
+https://photos.google.com/
+
+# === Major news ===
+https://news.bbc.co.uk/
+https://www.bbc.com/news
+https://www.cnn.com/
+https://www.nytimes.com/
+https://www.washingtonpost.com/
+https://www.theguardian.com/
+https://www.theatlantic.com/
+https://www.reuters.com/
+https://www.bloomberg.com/
+https://www.wsj.com/
+https://www.ft.com/
+https://www.economist.com/
+
+# === Dev tooling ===
+https://github.com/
+https://api.github.com/
+https://gitlab.com/
+https://codeberg.org/
+https://stackoverflow.com/
+https://www.npmjs.com/
+https://crates.io/
+https://pypi.org/
+https://rubygems.org/
+https://docs.rs/
+https://docs.python.org/3/
+https://doc.rust-lang.org/std/
+https://nodejs.org/
+https://www.rust-lang.org/
+https://golang.org/
+
+# === Reference / wiki ===
+https://en.wikipedia.org/wiki/HTTPS
+https://en.wikipedia.org/wiki/JavaScript
+https://en.wikipedia.org/wiki/Photosynthesis
+https://www.wikipedia.org/
+https://en.wiktionary.org/
+https://www.wikidata.org/
+https://developer.mozilla.org/en-US/docs/Web/HTTP
+https://developer.mozilla.org/en-US/docs/Web/JavaScript
+https://web.dev/
+https://caniuse.com/
+https://html.spec.whatwg.org/
+https://www.w3.org/
+https://www.w3schools.com/
+
+# === E-commerce ===
+https://www.amazon.com/
+https://www.ebay.com/
+https://www.etsy.com/
+https://www.aliexpress.com/
+https://www.target.com/
+https://www.walmart.com/
+https://www.bestbuy.com/
+https://www.costco.com/
+https://www.homedepot.com/
+https://www.lowes.com/
+https://www.macys.com/
+
+# === Social ===
+https://twitter.com/
+https://x.com/
+https://www.linkedin.com/
+https://www.reddit.com/
+https://www.facebook.com/
+https://www.instagram.com/
+https://www.tiktok.com/
+https://www.pinterest.com/
+https://www.tumblr.com/
+https://medium.com/
+
+# === Streaming / media ===
+https://www.youtube.com/
+https://www.netflix.com/
+https://www.spotify.com/
+https://www.twitch.tv/
+https://www.vimeo.com/
+
+# === Travel / hospitality ===
+https://www.booking.com/
+https://www.expedia.com/
+https://www.tripadvisor.com/
+https://www.yelp.com/
+https://www.airbnb.com/
+
+# === SPA-heavy ===
+https://www.figma.com/
+https://app.slack.com/
+https://www.notion.so/
+https://www.dropbox.com/
+https://www.canva.com/
+
+# === CDN providers ===
+https://www.cloudflare.com/
+https://www.fastly.com/
+https://www.akamai.com/
+https://www.digitalocean.com/
+https://aws.amazon.com/
+https://cloud.google.com/
+https://azure.microsoft.com/
+
+# === Documentation servers ===
+https://docs.docker.com/
+https://kubernetes.io/
+https://docs.deno.com/
+https://nextjs.org/
+https://react.dev/
+https://tailwindcss.com/
+https://laravel.com/
+https://rubyonrails.org/
+https://expressjs.com/
+https://fastapi.tiangolo.com/
+https://flask.palletsprojects.com/
+https://www.djangoproject.com/
+
+# === Misc + tricky TLS ===
+https://www.openssl.org/
+https://nginx.org/
+https://www.python.org/
+https://www.ruby-lang.org/
+https://www.php.net/
+https://golang.org/
+https://www.lua.org/
+https://www.haskell.org/
+https://elixir-lang.org/
+
+# === Government + education ===
+https://www.usa.gov/
+https://www.mit.edu/
+https://www.harvard.edu/
+https://www.stanford.edu/
+https://www.berkeley.edu/
+
+# === Finance ===
+https://stripe.com/
+https://www.paypal.com/
+https://www.coinbase.com/
+
+# === Misc small/medium origins ===
+https://lobste.rs/
+https://news.ycombinator.com/
+https://archive.org/
+https://gandi.net/
+https://lemonde.fr/
+https://www.aljazeera.com/
+https://www.spiegel.de/
+
+# === TLS 1.2 stragglers ===
+https://httpbin.org/ip
+https://httpbin.org/headers
+https://example.org/

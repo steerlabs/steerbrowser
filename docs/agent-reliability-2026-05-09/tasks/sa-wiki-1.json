@@ -1,0 +1,235 @@
+{
+  "task": {
+    "id": "sa-wiki-1",
+    "title": "Wikipedia: Photosynthesis lead extraction then click into Chlorophyll subarticle",
+    "description": "Server-rendered MediaWiki article. Validates lead-paragraph extraction, section-heading enumeration, reference-marker counting, and internal-anchor navigation to a related article."
+  },
+  "startedAt": "2026-05-10T02:37:47.983Z",
+  "durationMs": 4121,
+  "status": "pass",
+  "finalUrl": "https://en.wikipedia.org/wiki/Chlorophyll",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://en.wikipedia.org/wiki/Photosynthesis",
+      "status": "pass",
+      "durationMs": 1028,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+        "title": "Photosynthesis - Wikipedia",
+        "textLength": 96795,
+        "interactables": 2730,
+        "links": 2692,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture main heading",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "Photosynthesis",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Capture first non-empty lead paragraph",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "Photosynthesis (/ˌfoʊtəˈsɪnθəsɪs/ FOH-tə-SINTH-ə-sis)[1] is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy — typic...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Enumerate top-level section headings",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "length": 14,
+          "sample": [
+            "Contents",
+            "Overview",
+            "Photosynthetic membranes and organelles"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Count inline reference markers",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": 135,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Verify Chlorophyll link is present in lead",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Click first inline link to /wiki/Chlorophyll",
+      "status": "pass",
+      "durationMs": 3053,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/Chlorophyll",
+        "interactables": 947,
+        "textLength": 33842,
+        "action": "click"
+      }
+    },
+    {
+      "index": 8,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Confirm landed on Chlorophyll article",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "Chlorophyll",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 10,
+      "op": "evaluate",
+      "description": "Capture lead paragraph of Chlorophyll article",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "Chlorophyll is any of several related green pigments found in cyanobacteria and in the chloroplasts of algae and plants.[2] Its name is derived from the Greek words χλωρός (khloros, \"pale green\") and φύλλον (phyllon, \"le...",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "page_title": "Photosynthesis",
+    "lead_paragraph": "Photosynthesis (/ˌfoʊtəˈsɪnθəsɪs/ FOH-tə-SINTH-ə-sis)[1] is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy — typically from sunlight — into the chemical energy necessary to fuel their metabolism. The term photosynthesis usually refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting. Photosynthetic organisms store the converted chemical energy within the bonds of intracellular organic compounds (complex compounds containing carbon), typically car",
+    "section_headings": [
+      "Contents",
+      "Overview",
+      "Photosynthetic membranes and organelles",
+      "Light-dependent reactions",
+      "Light-independent reactions",
+      "Order and kinetics",
+      "Efficiency",
+      "Evolution",
+      "Experimental history",
+      "Factors",
+      "See also",
+      "References",
+      "Further reading",
+      "External links"
+    ],
+    "reference_count": 135,
+    "chlorophyll_link_present": true,
+    "chlorophyll_title": "Chlorophyll",
+    "chlorophyll_lead": "Chlorophyll is any of several related green pigments found in cyanobacteria and in the chloroplasts of algae and plants.[2] Its name is derived from the Greek words χλωρός (khloros, \"pale green\") and φύλλον (phyllon, \"leaf\").[3] Chlorophyll allows plants to absorb energy from light. Those pigments are involved in oxygenic photosynthesis, as opposed to bacteriochlorophylls, related molecules found only in bacteria and involved in anoxygenic photosynthesis.[4]"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

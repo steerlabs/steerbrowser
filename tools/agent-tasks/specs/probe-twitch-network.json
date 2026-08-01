@@ -1,0 +1,9 @@
+{
+  "id": "probe-twitch-network",
+  "title": "Inspect Twitch network log",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "wait", "ms": 4000 },
+    { "op": "diagnostics" }
+  ]
+}

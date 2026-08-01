@@ -1,0 +1,71 @@
+{
+  "id": "sa-news-1",
+  "title": "BBC News deep-read: land on /news, click first article, extract title/lede/date/paragraph count",
+  "description": "News-site agent workflow. Validates landing on bbc.com/news, capturing the top promoted headline, navigating into the first article, then extracting the article title, first substantive paragraph (>=80 chars), publication date, and total paragraph count.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.bbc.com/news", "timeout": 35000 },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture top promoted headline text from BBC News landing page",
+      "expression": "const cands = ['a[data-testid=\"internal-link\"] h2', 'a[data-testid=\"internal-link\"] h3', '[data-testid*=\"hero\"] a h2', '[data-testid*=\"hero\"] a h3', 'a.gs-c-promo-heading h3', 'a[href*=\"/news/\"] h2', 'a[href*=\"/news/\"] h3']; for (const sel of cands) { const el = document.querySelector(sel); if (el && (el.textContent || '').trim().length > 5) return (el.textContent || '').trim().slice(0, 240); } return null;",
+      "expect": "non-empty-string",
+      "capture": "top_headline"
+    },
+    {
+      "op": "evaluate",
+      "description": "Resolve first article link href",
+      "expression": "const sels = ['a[data-testid=\"internal-link\"][href*=\"/news/articles/\"]', 'a[data-testid=\"internal-link\"][href*=\"/news/\"]', 'a[href*=\"/news/articles/\"]', 'a.gs-c-promo-heading[href*=\"/news/\"]', 'a[href*=\"/news/\"][href*=\"-\"]']; for (const s of sels) { const a = document.querySelector(s); if (a) { const h = a.getAttribute('href') || ''; if (h && !/\\/live\\//.test(h) && !/\\/av\\//.test(h)) return h; } } return null;",
+      "expect": "non-empty-string",
+      "capture": "first_article_href"
+    },
+    {
+      "op": "act",
+      "description": "Click into the first article link",
+      "action": { "type": "click", "selector": "a[data-testid=\"internal-link\"][href*=\"/news/articles/\"], a[data-testid=\"internal-link\"][href*=\"/news/\"], a[href*=\"/news/articles/\"], a.gs-c-promo-heading[href*=\"/news/\"]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture URL after navigating into article",
+      "expression": "return window.location.pathname + window.location.search;",
+      "expect": "non-empty-string",
+      "capture": "article_url"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture article title (h1)",
+      "expression": "const h = document.querySelector('article h1, main h1, h1'); return h ? (h.textContent || '').trim().slice(0, 280) : null;",
+      "expect": "non-empty-string",
+      "capture": "article_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture first paragraph >= 80 chars from article body",
+      "expression": "const scopes = [document.querySelector('article'), document.querySelector('main'), document]; for (const scope of scopes) { if (!scope) continue; const ps = scope.querySelectorAll('p'); for (const p of ps) { const t = (p.textContent || '').replace(/\\s+/g,' ').trim(); if (t.length >= 80) return t.slice(0, 600); } } return null;",
+      "expect": "non-empty-string",
+      "capture": "first_paragraph"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture publication date if present (time element or data-testid)",
+      "expression": "const t = document.querySelector('time[datetime]') || document.querySelector('time') || document.querySelector('[data-testid*=\"timestamp\" i]') || document.querySelector('[data-testid*=\"published\" i]'); if (!t) return null; const dt = t.getAttribute('datetime') || (t.textContent || '').trim(); return dt || null;",
+      "expect": "non-empty-string",
+      "capture": "publication_date"
+    },
+    {
+      "op": "act",
+      "description": "Scroll the article body to engage any lazy content",
+      "action": { "type": "scroll", "x": 0, "y": 1200, "coordinateOrigin": "viewport" },
+      "postWaitMs": 600
+    },
+    {
+      "op": "evaluate",
+      "description": "Count paragraph elements in article body",
+      "expression": "const scope = document.querySelector('article') || document.querySelector('main') || document.body; const ps = scope.querySelectorAll('p'); return ps.length;",
+      "expect": "truthy",
+      "capture": "paragraph_count"
+    }
+  ]
+}

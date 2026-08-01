@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Web Component Form Control</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Web Component Form Control</h1>
+      <wc-email-field id="wc-email"></wc-email-field>
+      <p id="wc-email-status" class="status" data-valid="false">false</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    customElements.define('wc-email-field', class extends HTMLElement {
+      constructor() {
+        super();
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<label>Email <input id="inner-email" type="email"></label><button id="validate" type="button">Validate</button>';
+      }
+      connectedCallback() {
+        this.shadowRoot.querySelector('#validate').addEventListener('click', () => {
+          const value = this.shadowRoot.querySelector('#inner-email').value;
+          const valid = /@/.test(value);
+          document.querySelector('#wc-email-status').dataset.valid = String(valid);
+          document.querySelector('#wc-email-status').textContent = String(valid);
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

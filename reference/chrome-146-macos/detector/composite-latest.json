@@ -1,0 +1,169 @@
+{
+  "label": "detector/composite-latest.json",
+  "value": {
+    "jsScore": 575,
+    "wireScore": 0,
+    "totalScore": 575,
+    "wireDivergences": [],
+    "topJsDivergences": [
+      {
+        "path": "$.canvas2d.imageDataSampleHash",
+        "chrome": -747862910,
+        "steer": -1760298174,
+        "weight": 80
+      },
+      {
+        "path": "$.audio.sum",
+        "chrome": 124.04347624466754,
+        "steer": 124.06064343848271,
+        "weight": 40
+      },
+      {
+        "path": "$.canvas2d.toDataURLHash",
+        "chrome": 12474,
+        "steer": 9918,
+        "weight": 40
+      },
+      {
+        "path": "$.navigator.languages.length",
+        "chrome": 1,
+        "steer": 2,
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.languages[1]",
+        "steer": "en",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgent",
+        "chrome": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+        "steer": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands.length",
+        "chrome": 2,
+        "steer": 3,
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands[0].brand",
+        "chrome": "Not-A.Brand",
+        "steer": "Google Chrome",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands[0].version",
+        "chrome": "24",
+        "steer": "147",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands[1].brand",
+        "chrome": "Chromium",
+        "steer": "Not.A/Brand",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands[1].version",
+        "chrome": "146",
+        "steer": "8",
+        "weight": 30
+      },
+      {
+        "path": "$.navigator.userAgentData.brands[2]",
+        "steer": {
+          "brand": "Chromium",
+          "version": "147"
+        },
+        "weight": 30
+      },
+      {
+        "path": "$.nativeFunctions.HTMLCanvasElement.prototype.toDataURL.length",
+        "chrome": 0,
+        "steer": 2,
+        "weight": 25
+      },
+      {
+        "path": "$.nativeFunctions.document.createElement.length",
+        "chrome": 1,
+        "steer": 2,
+        "weight": 25
+      },
+      {
+        "path": "$.nativeFunctions.fetch.length",
+        "chrome": 0,
+        "steer": 1,
+        "weight": 25
+      },
+      {
+        "path": "$.nativeFunctions.fetch.toString",
+        "chrome": "(...args) => {\n        const tracked = tracker.collecting === true;\n        tracker.pendingFetches += 1;\n        if (tracked) {\n          tracker.trackedPendingFetches += 1;\n          markTrackedNetwork();\n        } else {\n          markNetwork();\n        }\n        return nativeFetch(...args)\n          .finally(() => {\n            tracker.pendingFetches = Math.max(0, tracker.pendingFetches - 1);\n            if (tracked) {\n              tracker.trackedPendingFetches = Math.max(0, tracker.trackedPendingFetches - 1);\n              markTrackedNetwork();\n            } else {\n              markNetwork();\n            }\n          });\n      }",
+        "steer": "function fetch() { [native code] }",
+        "weight": 20
+      },
+      {
+        "path": "$.errorStack.stackFirstLines.length",
+        "chrome": 5,
+        "steer": 1,
+        "weight": 5
+      },
+      {
+        "path": "$.errorStack.stackFirstLines[1]",
+        "chrome": "    at eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:331:17)",
+        "weight": 5
+      },
+      {
+        "path": "$.errorStack.stackFirstLines[2]",
+        "chrome": "    at t (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:8:21)",
+        "weight": 5
+      },
+      {
+        "path": "$.errorStack.stackFirstLines[3]",
+        "chrome": "    at eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:330:20)",
+        "weight": 5
+      },
+      {
+        "path": "$.errorStack.stackFirstLines[4]",
+        "chrome": "    at async eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:1:38)",
+        "weight": 5
+      },
+      {
+        "path": "$.nativeFunctions.fetch.name",
+        "chrome": "",
+        "steer": "fetch",
+        "weight": 5
+      },
+      {
+        "path": "$.navigator.appVersion",
+        "chrome": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+        "steer": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "weight": 5
+      },
+      {
+        "path": "$.navigator.connection.downlink",
+        "chrome": 1.5,
+        "steer": 10,
+        "weight": 5
+      },
+      {
+        "path": "$.window.locationOrigin",
+        "chrome": "https://example.com",
+        "steer": "https://fixtures.local",
+        "weight": 5
+      },
+      {
+        "path": "$.worker.nav.userAgent",
+        "chrome": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+        "steer": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "weight": 5
+      }
+    ]
+  },
+  "meta": {
+    "capturedAt": "2026-04-22T00:09:12.703Z",
+    "platform": "darwin",
+    "notes": "Composite detector score (JS + pre-JS layers) and top divergences."
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture Video Player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; color: #1f2328; }
+    main { padding: 24px; }
+    video { display: block; width: 480px; height: 270px; background: #111827; }
+    .controls { margin-top: 12px; display: flex; gap: 12px; }
+    button { width: 120px; height: 36px; }
+  </style>
+</head>
+<body>
+  <main data-task="play-pause-video">
+    <h1>Video Fixture</h1>
+    <video id="demo-video" controls preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='270'%3E%3Crect width='480' height='270' fill='%23111827'/%3E%3Ctext x='32' y='140' fill='white' font-size='28'%3EFixture Video%3C/text%3E%3C/svg%3E" data-expected-x="24" data-expected-y="104">
+      <source src="fixture-video.mp4" type="video/mp4">
+    </video>
+    <section class="controls" aria-label="Video controls">
+      <button id="play-toggle" type="button">Play</button>
+      <button id="mute-toggle" type="button">Mute</button>
+    </section>
+    <output id="video-status" data-state="paused" data-muted="false">Paused at 0 seconds.</output>
+  </main>
+  <script>
+    (function () {
+      var video = document.querySelector("#demo-video");
+      var status = document.querySelector("#video-status");
+      var button = document.querySelector("#play-toggle");
+      var events = [];
+      [
+        "loadstart", "durationchange", "loadedmetadata", "loadeddata",
+        "canplay", "canplaythrough", "play", "waiting", "playing",
+        "pause", "seeking", "seeked", "timeupdate", "volumechange"
+      ].forEach(function (eventName) {
+        video.addEventListener(eventName, function () {
+          events.push(eventName);
+        });
+      });
+      button.addEventListener("click", function () {
+        var playing = status.getAttribute("data-state") !== "playing";
+        status.setAttribute("data-state", playing ? "playing" : "paused");
+        status.textContent = playing ? "Playing fixture video." : "Paused fixture video.";
+        button.textContent = playing ? "Pause" : "Play";
+        video.setAttribute("data-playing", playing ? "true" : "false");
+      });
+      document.querySelector("#mute-toggle").addEventListener("click", function () {
+        var muted = status.getAttribute("data-muted") !== "true";
+        status.setAttribute("data-muted", muted ? "true" : "false");
+        video.muted = muted;
+      });
+      function tick() {
+        return new Promise(function (resolve) { setTimeout(resolve, 0); });
+      }
+      window.__videoStateReport = (async function () {
+        video.load();
+        await tick();
+        var afterLoad = {
+          readyState: video.readyState,
+          networkState: video.networkState,
+          duration: video.duration,
+          bufferedLength: video.buffered.length,
+          bufferedEnd: video.buffered.length ? video.buffered.end(0) : 0,
+          seekableLength: video.seekable.length
+        };
+        await video.play();
+        await tick();
+        var afterPlay = { paused: video.paused, playedLength: video.played.length };
+        video.pause();
+        await tick();
+        var afterPause = { paused: video.paused };
+        video.currentTime = 12.5;
+        await tick();
+        video.volume = 0.4;
+        video.muted = true;
+        await tick();
+        return {
+          afterLoad: afterLoad,
+          afterPlay: afterPlay,
+          afterPause: afterPause,
+          currentTime: video.currentTime,
+          volume: video.volume,
+          muted: video.muted,
+          canPlayMp4: video.canPlayType("video/mp4; codecs=\"avc1.42E01E\""),
+          canPlayWebm: video.canPlayType("video/webm; codecs=\"vp9, opus\""),
+          mseMp4: MediaSource.isTypeSupported("video/mp4; codecs=\"avc1.42E01E\""),
+          mediaSource: (function () {
+            var ms = new MediaSource();
+            var sb = ms.addSourceBuffer("video/mp4; codecs=\"avc1.42E01E\"");
+            sb.appendBuffer(new Uint8Array([1, 2, 3]).buffer);
+            return { readyState: ms.readyState, sourceBuffers: ms.sourceBuffers.length, updating: sb.updating };
+          })(),
+          events: events
+        };
+      })();
+    })();
+  </script>
+</body>
+</html>

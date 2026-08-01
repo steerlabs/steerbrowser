@@ -1,0 +1,47 @@
+{
+  "id": "07-tailwind-docs",
+  "title": "Tailwind CSS docs: navigate, follow sidebar link to /docs/display, verify URL+content change",
+  "description": "SPA navigation through a static-feeling docs site. Tests that an in-page anchor click swaps the visible content.",
+  "steps": [
+    { "op": "navigate", "url": "https://tailwindcss.com/docs/installation" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm installation page (H1 or H2 mentions install/get started/tailwind)",
+      "expression": "const txts = Array.from(document.querySelectorAll('h1, h2')).map(h => (h.textContent || '').toLowerCase()); return txts.some(t => /install|get started|tailwind/.test(t));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Sidebar has /docs/display link",
+      "expression": "const a = document.querySelector('a[href*=\"/docs/display\"]'); return a ? a.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "display_href"
+    },
+    {
+      "op": "act",
+      "description": "Click into /docs/display via sidebar",
+      "action": { "type": "click", "selector": "a[href*=\"/docs/display\"]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL is /docs/display after SPA route",
+      "expression": "return /\\/docs\\/display/.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Page heading mentions display",
+      "expression": "const txts = Array.from(document.querySelectorAll('h1, h2')).map(h => (h.textContent || '').toLowerCase()); return txts.some(t => /display/.test(t));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count code snippet elements on display page",
+      "expression": "return document.querySelectorAll('pre, code[class*=\"language-\"]').length;",
+      "capture": "snippet_count"
+    }
+  ]
+}

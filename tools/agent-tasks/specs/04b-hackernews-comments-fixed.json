@@ -1,0 +1,40 @@
+{
+  "id": "04b-hackernews-comments-fixed",
+  "title": "Hacker News: front page → first story comments, with HN-correct selectors",
+  "description": "Same flow as 04 but using the actual HN markup (tr.comtr / span.commtext) to disentangle selector bugs from browser bugs.",
+  "steps": [
+    { "op": "navigate", "url": "https://news.ycombinator.com/" },
+    {
+      "op": "evaluate",
+      "description": "Resolve first story comments href",
+      "expression": "const subtext = document.querySelector('tr.athing + tr td.subtext'); const links = subtext ? subtext.querySelectorAll('a') : []; const last = links[links.length - 1]; return last ? last.getAttribute('href') : null;",
+      "expect": "non-empty-string"
+    },
+    {
+      "op": "act",
+      "description": "Click comments link",
+      "action": { "type": "click", "selector": "tr.athing + tr td.subtext a:last-of-type" },
+      "postWaitMs": 1500
+    },
+    {
+      "op": "evaluate",
+      "description": "Count comment rows (HN structure: tr.comtr)",
+      "expression": "return document.querySelectorAll('tr.comtr').length;",
+      "expect": "truthy",
+      "capture": "comment_row_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract first 3 comment bodies (HN uses div.commtext)",
+      "expression": "return Array.from(document.querySelectorAll('tr.comtr div.commtext')).slice(0,3).map(n => (n.textContent || '').replace(/\\s+/g,' ').trim().slice(0,180)).filter(Boolean);",
+      "expect": "non-empty-array",
+      "capture": "comments"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture parent post score",
+      "expression": "const s = document.querySelector('span.score'); return s ? (s.textContent || '').trim() : null;",
+      "expect": "non-empty-string"
+    }
+  ]
+}

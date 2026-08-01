@@ -1,0 +1,225 @@
+{
+  "task": {
+    "id": "28-booksto-scrape",
+    "title": "books.toscrape.com: browse catalog, click into a book, capture price and stock",
+    "description": "Static-HTML training catalog. Tests product-detail navigation and metadata extraction."
+  },
+  "startedAt": "2026-05-14T05:40:15.364Z",
+  "durationMs": 3777,
+  "status": "pass",
+  "finalUrl": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://books.toscrape.com/",
+      "status": "pass",
+      "durationMs": 1529,
+      "details": {
+        "finalUrl": "https://books.toscrape.com/",
+        "title": "\n    All products | Books to Scrape - Sandbox\n",
+        "textLength": 1809,
+        "interactables": 114,
+        "links": 94,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Enumerate the first 5 book titles + prices",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            {
+              "title": "A Light in the Attic",
+              "price": "£51.77",
+              "href": "catalogue/a-light-in-the-attic_1000/index.html"
+            },
+            {
+              "title": "Tipping the Velvet",
+              "price": "£53.74",
+              "href": "catalogue/tipping-the-velvet_999/index.html"
+            },
+            {
+              "title": "Soumission",
+              "price": "£50.10",
+              "href": "catalogue/soumission_998/index.html"
+            }
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Find the href to the first book detail",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "catalogue/a-light-in-the-attic_1000/index.html",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click into the first book",
+      "status": "pass",
+      "durationMs": 2223,
+      "details": {
+        "finalUrl": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+        "interactables": 4,
+        "textLength": 1471,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "URL contains /catalogue/",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract product details (title, price, stock, description)",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": "{\"title\":\"A Light in the Attic\",\"price\":\"£51.77\",\"stock\":\"In stock (22 available)\",\"description\":\"It's hard to imagine a world without A Light in the Attic. This now-classic collection of poetry and drawings from Shel Si..."
+      }
+    }
+  ],
+  "captures": {
+    "catalog": [
+      {
+        "title": "A Light in the Attic",
+        "price": "£51.77",
+        "href": "catalogue/a-light-in-the-attic_1000/index.html"
+      },
+      {
+        "title": "Tipping the Velvet",
+        "price": "£53.74",
+        "href": "catalogue/tipping-the-velvet_999/index.html"
+      },
+      {
+        "title": "Soumission",
+        "price": "£50.10",
+        "href": "catalogue/soumission_998/index.html"
+      },
+      {
+        "title": "Sharp Objects",
+        "price": "£47.82",
+        "href": "catalogue/sharp-objects_997/index.html"
+      },
+      {
+        "title": "Sapiens: A Brief History of Humankind",
+        "price": "£54.23",
+        "href": "catalogue/sapiens-a-brief-history-of-humankind_996/index.html"
+      }
+    ],
+    "first_book_href": "catalogue/a-light-in-the-attic_1000/index.html",
+    "product": {
+      "title": "A Light in the Attic",
+      "price": "£51.77",
+      "stock": "In stock (22 available)",
+      "description": "It's hard to imagine a world without A Light in the Attic. This now-classic collection of poetry and drawings from Shel Silverstein celebrates its 20th anniversary with this special edition. Silverste"
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

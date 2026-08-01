@@ -1,0 +1,300 @@
+{
+  "task": {
+    "id": "01-amazon-product-research",
+    "title": "Amazon: search 'usb-c hub', click first product, extract title/price/rating",
+    "description": "Realistic shopping research workflow that requires search → list-page extraction → click into product detail page → DOM inspection."
+  },
+  "startedAt": "2026-05-10T02:30:42.528Z",
+  "durationMs": 60857,
+  "status": "fail",
+  "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.amazon.com/s?k=usb-c+hub",
+      "status": "pass",
+      "durationMs": 40185,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+        "title": "Amazon.com : usb-c hub",
+        "textLength": 37154,
+        "interactables": 1064,
+        "links": 566,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture top 3 result titles from search page",
+      "status": "fail",
+      "durationMs": 7,
+      "errorMessage": "JavaScript heap exceeded the 1024MB per-page budget",
+      "details": {
+        "preview": "{\"error\":\"JavaScript heap exceeded the 1024MB per-page budget\",\"expression\":\"(() => { return Array.from(document.querySelectorAll('div.s-main-slot div[data-component-type=\\\"s-search-result\\\"] h2 span')).slice(0,3).map(n ...",
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve href of first product link",
+      "status": "fail",
+      "durationMs": 6,
+      "errorMessage": "JavaScript heap exceeded the 1024MB per-page budget",
+      "details": {
+        "preview": "{\"error\":\"JavaScript heap exceeded the 1024MB per-page budget\",\"expression\":\"(() => { const a = document.querySelector('div.s-main-slot div[data-component-type=\\\"s-search-result\\\"] a.a-link-normal.s-no-outline, div.s-mai...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click first product link",
+      "status": "pass",
+      "durationMs": 20555,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+        "interactables": 1064,
+        "textLength": 37154,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Extract product title on detail page",
+      "status": "fail",
+      "durationMs": 74,
+      "errorMessage": "expectation 'non-empty-string' failed",
+      "details": {
+        "preview": null,
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract price text",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "$19.99",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Extract rating text",
+      "status": "fail",
+      "durationMs": 6,
+      "errorMessage": "expectation 'non-empty-string' failed",
+      "details": {
+        "preview": null,
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "search_results": {
+      "error": "JavaScript heap exceeded the 1024MB per-page budget",
+      "expression": "(() => { return Array.from(document.querySelectorAll('div.s-main-slot div[data-component-type=\"s-search-result\"] h2 span')).slice(0,3).map(n => (n.textContent || '').trim()).filter(Boolean)\n})()"
+    },
+    "first_product_url": {
+      "error": "JavaScript heap exceeded the 1024MB per-page budget",
+      "expression": "(() => { const a = document.querySelector('div.s-main-slot div[data-component-type=\"s-search-result\"] a.a-link-normal.s-no-outline, div.s-main-slot div[data-component-type=\"s-search-result\"] h2 a'); return a ? a.href : null\n})()"
+    },
+    "product_title": null,
+    "product_price": "$19.99",
+    "product_rating": null
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-88:1:27\"],\"t\":5960} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-88:1:27\"],\"t\":5960}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-91:1:27\"],\"t\":5961} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-91:1:27\"],\"t\":5961}"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets#us.1245996-T1.1340248-T1.1293805-T1.1221147-T1.1339675-T1.1166904-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets#us.1245996-T1.1340248-T1.1293805-T1.1221147-T1.1339675-T1.1166904-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/01+j5KphOOL._RC|618J1zyHq8L.js,01NHtfVSo2L.js,11cB1L4DIsL.js,41Zr2gcUUDL.js_.js?AUIClients/PortableOffersDisplayAssets#language-en.us.1221147-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/01+j5KphOOL._RC|618J1zyHq8L.js,01NHtfVSo2L.js,11cB1L4DIsL.js,41Zr2gcUUDL.js_.js?AUIClients/PortableOffersDisplayAssets#language-en.us.1221147-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-180",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "halt",
+        "reason": "javascript-heap-budget-exceeded",
+        "contentUsable": false,
+        "hydration": {
+          "status": "memory-exceeded",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "reload"
+        },
+        "recommendedProbe": "page.reload"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-88:1:27\"],\"t\":5960} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-88:1:27\"],\"t\":5960}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-91:1:27\"],\"t\":5961} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-91:1:27\"],\"t\":5961}"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: fetch aborted — navigation budget exceeded\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets#us.1245996-T1.1340248-T1.1293805-T1.1221147-T1.1339675-T1.1166904-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets#us.1245996-T1.1340248-T1.1293805-T1.1221147-T1.1339675-T1.1166904-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/01+j5KphOOL._RC|618J1zyHq8L.js,01NHtfVSo2L.js,11cB1L4DIsL.js,41Zr2gcUUDL.js_.js?AUIClients/PortableOffersDisplayAssets#language-en.us.1221147-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/01+j5KphOOL._RC|618J1zyHq8L.js,01NHtfVSo2L.js,11cB1L4DIsL.js,41Zr2gcUUDL.js_.js?AUIClients/PortableOffersDisplayAssets#language-en.us.1221147-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":19819}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-180",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "halt",
+        "reason": "javascript-heap-budget-exceeded",
+        "contentUsable": false,
+        "hydration": {
+          "status": "memory-exceeded",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "reload"
+        },
+        "recommendedProbe": "page.reload"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-180",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

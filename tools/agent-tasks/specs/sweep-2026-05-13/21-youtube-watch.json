@@ -1,0 +1,21 @@
+{
+  "id": "21-youtube-watch",
+  "title": "YouTube: open a known public video page, capture metadata",
+  "description": "Heavy SPA (Polymer/lit) + media-detection. We don't expect playback, just metadata.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title or body mentions YouTube",
+      "expression": "return /youtube/i.test(document.title || '') || /youtube/i.test(document.body && document.body.textContent || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Document SPA state - the page bootstraps via Polymer",
+      "expression": "return { textlen: (document.body && document.body.textContent || '').length, anchors: document.querySelectorAll('a[href]').length, videoTitleVisible: !!document.querySelector('h1.title, h1.style-scope, [itemprop=\"name\"]') };",
+      "capture": "spa_state"
+    }
+  ]
+}

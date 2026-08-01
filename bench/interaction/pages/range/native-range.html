@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Native range slider</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; }
+  .track-wrap {
+    position: relative;
+    width: 400px;
+    margin: 32px 0 8px;
+  }
+  #vol {
+    width: 400px;
+    display: block;
+  }
+  .drop-row {
+    position: relative;
+    width: 400px;
+    height: 28px;
+    margin-bottom: 16px;
+  }
+  .drop {
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    transform: translateX(-50%);
+    background: #64748b;
+    border: 1px solid #334155;
+    border-radius: 2px;
+    padding: 0;
+    cursor: crosshair;
+  }
+  #marker-0 { left: 0%; }
+  #marker-25 { left: 25%; }
+  #marker-50 { left: 50%; }
+  #marker-75 { left: 75%; }
+  #marker-100 { left: 100%; }
+  #vol-echo, #aria-echo { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Native range</h1>
+<label for="vol">Volume</label>
+<div class="track-wrap">
+  <input id="vol" type="range" min="0" max="100" value="0" step="1"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+</div>
+<div class="drop-row" aria-hidden="true">
+  <button type="button" class="drop" id="marker-0" title="0"></button>
+  <button type="button" class="drop" id="marker-25" title="25"></button>
+  <button type="button" class="drop" id="marker-50" title="50"></button>
+  <button type="button" class="drop" id="marker-75" title="75"></button>
+  <button type="button" class="drop" id="marker-100" title="100"></button>
+</div>
+<p>value: <span id="vol-echo">0</span></p>
+<p>aria: <span id="aria-echo">0</span></p>
+<script>
+  const vol = document.getElementById("vol");
+  function sync() {
+    document.getElementById("vol-echo").textContent = vol.value;
+    vol.setAttribute("aria-valuenow", vol.value);
+    document.getElementById("aria-echo").textContent = vol.getAttribute("aria-valuenow");
+  }
+  vol.addEventListener("input", sync);
+  vol.addEventListener("change", sync);
+  // Drop markers also set an absolute value on click (not used by drag tasks).
+  for (const id of ["marker-0", "marker-25", "marker-50", "marker-75", "marker-100"]) {
+    const el = document.getElementById(id);
+    el.addEventListener("click", () => {
+      vol.value = el.title;
+      sync();
+      vol.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  sync();
+</script>
+</body>
+</html>

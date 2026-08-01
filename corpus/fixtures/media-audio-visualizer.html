@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Audio Visualizer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    canvas{display:block;border:1px solid #d8deea;border-radius:12px;background:#0f172a}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Audio Visualizer</h1>
+      <button id="audio-play" type="button">Play</button>
+      <canvas id="audio-canvas" width="320" height="120"></canvas>
+      <p id="audio-status" class="status" data-state="idle">idle</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const canvas = document.querySelector('#audio-canvas');
+    const ctx = canvas.getContext('2d');
+    document.querySelector('#audio-play').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      [32, 80, 52, 96, 68].forEach((height, index) => {
+        ctx.fillStyle = ['#6ee7b7', '#60a5fa', '#f59e0b', '#f472b6', '#a78bfa'][index];
+        ctx.fillRect(24 + index * 56, canvas.height - height, 28, height);
+      });
+      document.querySelector('#audio-status').dataset.state = 'active';
+      document.querySelector('#audio-status').textContent = 'active';
+    });
+  })();
+  </script>
+</body>
+</html>

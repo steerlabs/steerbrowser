@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Web Component Dialog</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Web Component Dialog</h1>
+      <wc-dialog-panel id="wc-dialog"></wc-dialog-panel>
+      <p id="wc-dialog-status" class="status" data-open="false">closed</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    customElements.define('wc-dialog-panel', class extends HTMLElement {
+      constructor() {
+        super();
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<button id="open">Open</button><div id="dialog" hidden><p>Dialog body</p><button id="close">Close</button></div>';
+      }
+      connectedCallback() {
+        this.shadowRoot.querySelector('#open').addEventListener('click', () => {
+          this.shadowRoot.querySelector('#dialog').hidden = false;
+          document.querySelector('#wc-dialog-status').dataset.open = 'true';
+          document.querySelector('#wc-dialog-status').textContent = 'open';
+        });
+        this.shadowRoot.querySelector('#close').addEventListener('click', () => {
+          this.shadowRoot.querySelector('#dialog').hidden = true;
+          document.querySelector('#wc-dialog-status').dataset.open = 'false';
+          document.querySelector('#wc-dialog-status').textContent = 'closed';
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "id": "10-bbc-news",
+  "title": "BBC News: enumerate top stories, click first, capture headline + lead",
+  "description": "Heavy content-site SSR with progressive enhancement.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.bbc.com/news" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page title contains BBC",
+      "expression": "return /bbc/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate top story anchors",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).filter(x => /\\/news\\/(articles|world|business|technology|uk|live|av\\/|videos\\/)/.test(x.getAttribute('href') || x.href || '')).map(x => ({ href: x.getAttribute('href') || x.href, text: (x.textContent || '').trim().slice(0, 140) })).filter(x => x.text.length > 8); const seen = new Set(); const out = []; for (const r of a) { if (seen.has(r.href)) continue; seen.add(r.href); out.push(r); if (out.length >= 8) break; } return out;",
+      "expect": "non-empty-array",
+      "capture": "top_stories"
+    },
+    {
+      "op": "act",
+      "description": "Click the first article anchor",
+      "action": { "type": "click", "selector": "a[href*='/news/articles/'], a[href*='/news/world/'], a[href*='/news/uk-']" },
+      "postWaitMs": 3500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Article URL or title indicates we navigated",
+      "expression": "return /\\/news\\/(articles|world|uk-|business|technology)/.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract article H1 and first paragraph",
+      "expression": "const h = document.querySelector('h1#main-heading, h1[id*=\"heading\"], h1'); const p = document.querySelector('article p, [data-component=\"text-block\"] p, [data-testid=\"article-body\"] p'); return { h1: h ? (h.textContent || '').trim().slice(0, 200) : null, lead: p ? (p.textContent || '').trim().slice(0, 320) : null };",
+      "capture": "article_lead"
+    },
+    {
+      "op": "act",
+      "description": "Scroll further into article",
+      "action": { "type": "scroll", "y": 1200 },
+      "postWaitMs": 200
+    },
+    {
+      "op": "evaluate",
+      "description": "Count paragraphs after scroll",
+      "expression": "return document.querySelectorAll('article p, [data-component=\"text-block\"] p').length;",
+      "capture": "paragraph_count"
+    }
+  ]
+}

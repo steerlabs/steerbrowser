@@ -1,0 +1,37 @@
+{
+  "id": "06-tailwind-docs-search-and-paginate",
+  "title": "Tailwind v4 docs: navigate sidebar, capture grid utility doc snippet",
+  "description": "Modern, JS-heavy docs site. Validates sidebar navigation, code-snippet extraction, and routing without full reloads.",
+  "steps": [
+    { "op": "navigate", "url": "https://tailwindcss.com/docs/installation" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture page heading",
+      "expression": "const h = document.querySelector('h1'); return h ? (h.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "install_heading"
+    },
+    {
+      "op": "act",
+      "description": "Click 'Grid Template Columns' (or 'Display' as fallback) in nav",
+      "action": { "type": "click", "selector": "nav a[href*=\"/docs/grid-template-columns\"], nav a[href*=\"/docs/display\"]" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture URL after click",
+      "expression": "return window.location.pathname;",
+      "expect": "non-empty-string",
+      "capture": "post_click_path"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture a code example",
+      "expression": "const c = document.querySelector('pre code, pre, [class*=\"language-html\"]'); return c ? (c.textContent || '').trim().slice(0, 400) : null;",
+      "expect": "non-empty-string",
+      "capture": "code_snippet"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "maxExpectedFailures": 16,
+    "maxExpectedFailureRatio": 0.35,
+    "maxExpectedFailuresPerArea": 8,
+    "maxExpiryDays": 180
+  },
+  "expectedFailures": [
+    {
+      "suite": "wpt",
+      "test": "webstorage/storage_getitem.window.js",
+      "area": "storage",
+      "id": "webstorage/storage_getitem.window.js::Named access to localStorage should be correct",
+      "expected": [
+        "FAIL"
+      ],
+      "reason": "Storage methods work, but the named-property proxy does not expose localStorage keys through bracket access.",
+      "tracking": "docs/conformance.md#known-baseline-gaps",
+      "expires": "2026-10-31"
+    },
+    {
+      "suite": "wpt",
+      "test": "webstorage/storage_getitem.window.js",
+      "area": "storage",
+      "id": "webstorage/storage_getitem.window.js::Named access to sessionStorage should be correct",
+      "expected": [
+        "FAIL"
+      ],
+      "reason": "Storage methods work, but the named-property proxy does not expose sessionStorage keys through bracket access.",
+      "tracking": "docs/conformance.md#known-baseline-gaps",
+      "expires": "2026-10-31"
+    },
+    {
+      "suite": "wpt",
+      "test": "content-security-policy/script-src/scripthash-basic-blocked-error-event.html",
+      "area": "csp",
+      "id": "content-security-policy/script-src/scripthash-basic-blocked-error-event.html::CSP script-hash block causes error event",
+      "expected": [
+        "FAIL"
+      ],
+      "reason": "The blocked injected inline script currently emits a script-element error event that this WPT forbids.",
+      "tracking": "docs/conformance.md#known-baseline-gaps",
+      "expires": "2026-10-31"
+    }
+  ]
+}

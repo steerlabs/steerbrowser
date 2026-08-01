@@ -1,0 +1,27 @@
+{
+  "id": "17-reddit-old",
+  "title": "old.reddit.com: enumerate r/programming posts, click into top one, count comments",
+  "description": "Legacy Reddit HTML interface — typically less aggressive anti-bot than www.reddit.com.",
+  "steps": [
+    { "op": "navigate", "url": "https://old.reddit.com/r/programming/", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Body mentions /r/programming",
+      "expression": "const t = (document.body && document.body.textContent || '').toLowerCase(); return /\\/r\\/programming|programming/.test(t) && t.length > 200;",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate up to 10 thing/site-table post titles",
+      "expression": "const t = Array.from(document.querySelectorAll('.thing .title a.title, p.title a.title')).slice(0, 10).map(a => (a.textContent || '').trim().slice(0, 200)).filter(Boolean); return t;",
+      "capture": "post_titles"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pull comments link for the top post",
+      "expression": "const c = document.querySelector('.thing a.comments, li.first a.comments, .thing .first a[href*=\"/comments/\"]'); return c ? (c.getAttribute('href') || c.href || null) : null;",
+      "capture": "first_comments_href"
+    }
+  ]
+}

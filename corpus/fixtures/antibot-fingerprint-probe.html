@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture Fingerprint Probe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; color: #1f2328; }
+    main { padding: 24px; max-width: 920px; }
+    #probe-target { width: 100%; height: 120px; border: 1px solid #d0d7de; margin-top: 16px; }
+    pre { white-space: pre-wrap; border: 1px solid #d0d7de; padding: 12px; max-height: 420px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <main data-task="fingerprint-profile-consistency">
+    <h1>Fingerprint Consistency Probe</h1>
+    <p>This local fixture checks browser-observable surfaces and records contradictions as a JSON report.</p>
+    <button id="run-probe" type="button">Run probe</button>
+    <div id="probe-target">Layout target with deterministic body width.</div>
+    <canvas id="fingerprint-canvas" width="280" height="80"></canvas>
+    <canvas id="webgl-canvas" width="16" height="16"></canvas>
+    <pre id="probe-output" aria-live="polite">{ "status": "idle" }</pre>
+  </main>
+  <script>
+    (function () {
+      function clean(value) {
+        if (value === undefined) return "undefined";
+        if (typeof value === "number" && !Number.isFinite(value)) return String(value);
+        if (typeof value === "function") return "[function " + (value.name || "anonymous") + "]";
+        if (value instanceof Map) return Array.from(value.entries());
+        if (ArrayBuffer.isView(value)) return Array.from(value);
+        if (Array.isArray(value)) return value.map(clean);
+        if (value && typeof value === "object") {
+          var out = {};
+          Object.keys(value).forEach(function (key) {
+            out[key] = clean(value[key]);
+          });
+          return out;
+        }
+        return value;
+      }
+
+      function deepEqual(a, b) {
+        return JSON.stringify(clean(a)) === JSON.stringify(clean(b));
+      }
+
+      function includes(value, needle) {
+        return String(value || "").indexOf(needle) !== -1;
+      }
+
+      function almost(value, expected, tolerance) {
+        return Math.abs(Number(value) - Number(expected)) <= tolerance;
+      }
+
+      async function runFingerprintProbe(expected) {
+        expected = expected || {};
+        var surfaces = [];
+        var crossChecks = [];
+
+        async function record(id, category, getter, check, detail) {
+          var value;
+          var error = null;
+          try {
+            value = await getter();
+          } catch (err) {
+            error = err && err.message ? err.message : String(err);
+          }
+          var pass = false;
+          if (!error) {
+            try {
+              pass = check ? Boolean(check(value)) : value !== undefined && value !== null;
+            } catch (err2) {
+              error = err2 && err2.message ? err2.message : String(err2);
+            }
+          }
+          surfaces.push({
+            id: id,
+            category: category,
+            value: clean(value),
+            pass: pass,
+            detail: pass ? "" : (detail || error || "check failed")
+          });
+          return value;
+        }
+
+        function recordCross(id, pass, detail, value) {
+          var item = { id: id, category: "cross-check", value: clean(value), pass: Boolean(pass), detail: pass ? "" : detail };
+          crossChecks.push(item);
+          surfaces.push(item);
+        }
+
+        var uaData = navigator.userAgentData || null;
+        var highEntropy = uaData && uaData.getHighEntropyValues
+          ? await uaData.getHighEntropyValues(["brands", "fullVersionList", "uaFullVersion", "architecture", "bitness", "platformVersion", "model", "wow64"])
+          : null;
+
+        await record("navigator.userAgent", "navigator", function () { return navigator.userAgent; }, function (v) { return v === expected.userAgent; });
+        await record("navigator.platform", "navigator", function () { return navigator.platform; }, function (v) { return v === expected.platform; });
+        await record("navigator.vendor", "navigator", function () { return navigator.vendor; }, function (v) { return v === expected.vendor; });
+        await record("navigator.language", "navigator", function () { return navigator.language; }, function (v) { return v === expected.languages[0]; });
+        await record("navigator.languages", "navigator", function () { return Array.from(navigator.languages); }, function (v) { return deepEqual(v, expected.languages); });
+        await record("navigator.hardwareConcurrency", "navigator", function () { return navigator.hardwareConcurrency; }, function (v) { return v === expected.cpuCores; });
+        await record("navigator.deviceMemory", "navigator", function () { return navigator.deviceMemory; }, function (v) { return v === expected.deviceMemory; });
+        await record("navigator.maxTouchPoints", "navigator", function () { return navigator.maxTouchPoints; }, function (v) { return v === 0; });
+        await record("navigator.webdriver", "navigator", function () { return navigator.webdriver; }, function (v) { return v === false; });
+        await record("navigator.cookieEnabled", "navigator", function () { return navigator.cookieEnabled; }, function (v) { return v === true; });
+        await record("navigator.pdfViewerEnabled", "navigator", function () { return navigator.pdfViewerEnabled; }, function (v) { return v === true; });
+        await record("navigator.doNotTrack", "navigator", function () { return navigator.doNotTrack; }, function (v) { return v === null || v === "unspecified" || v === "1" || v === "0"; });
+        await record("navigator.onLine", "navigator", function () { return navigator.onLine; }, function (v) { return v === true; });
+        await record("navigator.plugins.length", "navigator", function () { return navigator.plugins.length; }, function (v) { return v === 5; });
+        await record("navigator.mimeTypes.length", "navigator", function () { return navigator.mimeTypes.length; }, function (v) { return v >= 2; });
+        await record("navigator.geolocation.present", "navigator", function () { return Boolean(navigator.geolocation); }, function (v) { return v === true; });
+
+        for (var p = 0; p < navigator.plugins.length; p++) {
+          await record("navigator.plugins." + p + ".name", "navigator.plugins", function (index) { return function () { return navigator.plugins[index].name; }; }(p), function (v) { return includes(v, "PDF"); });
+          await record("navigator.plugins." + p + ".filename", "navigator.plugins", function (index) { return function () { return navigator.plugins[index].filename; }; }(p), function (v) { return v === "internal-pdf-viewer"; });
+          await record("navigator.plugins." + p + ".description", "navigator.plugins", function (index) { return function () { return navigator.plugins[index].description; }; }(p), function (v) { return includes(v, "Portable Document Format"); });
+          await record("navigator.plugins." + p + ".length", "navigator.plugins", function (index) { return function () { return navigator.plugins[index].length; }; }(p), function (v) { return v === 2; });
+        }
+
+        for (var m = 0; m < navigator.mimeTypes.length; m++) {
+          await record("navigator.mimeTypes." + m + ".type", "navigator.mimeTypes", function (index) { return function () { return navigator.mimeTypes[index].type; }; }(m), function (v) { return v === "application/pdf" || v === "text/pdf"; });
+          await record("navigator.mimeTypes." + m + ".suffixes", "navigator.mimeTypes", function (index) { return function () { return navigator.mimeTypes[index].suffixes; }; }(m), function (v) { return v === "pdf"; });
+        }
+
+        await record("navigator.userAgentData.present", "ua-ch", function () { return Boolean(uaData); }, function (v) { return v === true; });
+        await record("navigator.userAgentData.mobile", "ua-ch", function () { return uaData && uaData.mobile; }, function (v) { return v === false; });
+        await record("navigator.userAgentData.platform", "ua-ch", function () { return uaData && uaData.platform; }, function (v) { return v === expected.secChUaPlatform; });
+        await record("navigator.userAgentData.brands.length", "ua-ch", function () { return uaData && uaData.brands.length; }, function (v) { return v >= 3; });
+        for (var b = 0; b < ((uaData && uaData.brands && uaData.brands.length) || 0); b++) {
+          await record("navigator.userAgentData.brands." + b + ".brand", "ua-ch", function (index) { return function () { return uaData.brands[index].brand; }; }(b), function (v) { return typeof v === "string" && v.length > 0; });
+          await record("navigator.userAgentData.brands." + b + ".version", "ua-ch", function (index) { return function () { return uaData.brands[index].version; }; }(b), function (v) { return /^[0-9]+$/.test(String(v)); });
+        }
+        ["uaFullVersion", "architecture", "bitness", "platformVersion", "model", "wow64"].forEach(function (field) {
+          surfaces.push({
+            id: "navigator.userAgentData.highEntropy." + field,
+            category: "ua-ch",
+            value: clean(highEntropy && highEntropy[field]),
+            pass: highEntropy && Object.prototype.hasOwnProperty.call(highEntropy, field),
+            detail: highEntropy && Object.prototype.hasOwnProperty.call(highEntropy, field) ? "" : "missing high entropy field"
+          });
+        });
+
+        var connectionFields = ["effectiveType", "rtt", "downlink", "saveData", "type", "onchange"];
+        for (var cf = 0; cf < connectionFields.length; cf++) {
+          await record("navigator.connection." + connectionFields[cf], "navigator.connection", function (field) { return function () { return navigator.connection && navigator.connection[field]; }; }(connectionFields[cf]), function (v) { return v !== undefined; });
+        }
+
+        var screenProps = ["width", "height", "availWidth", "availHeight", "availLeft", "availTop", "colorDepth", "pixelDepth"];
+        for (var sp = 0; sp < screenProps.length; sp++) {
+          await record("screen." + screenProps[sp], "screen", function (field) { return function () { return screen[field]; }; }(screenProps[sp]), function (v) {
+            if (screenProps[sp] === "width") return v === expected.screen.width;
+            if (screenProps[sp] === "height") return v === expected.screen.height;
+            if (screenProps[sp] === "availWidth") return v === expected.screen.width;
+            if (screenProps[sp] === "availHeight") return v === expected.screen.availHeight;
+            if (screenProps[sp] === "colorDepth" || screenProps[sp] === "pixelDepth") return v === expected.screen.colorDepth;
+            return Number.isFinite(Number(v)) && Number(v) >= 0;
+          });
+        }
+        await record("screen.orientation.type", "screen", function () { return screen.orientation && screen.orientation.type; }, function (v) { return typeof v === "string" && v.length > 0; });
+        await record("screen.orientation.angle", "screen", function () { return screen.orientation && screen.orientation.angle; }, function (v) { return Number(v) === 0; });
+
+        var windowProps = ["innerWidth", "innerHeight", "outerWidth", "outerHeight", "devicePixelRatio", "screenX", "screenY", "scrollX", "scrollY", "pageXOffset", "pageYOffset"];
+        for (var wp = 0; wp < windowProps.length; wp++) {
+          await record("window." + windowProps[wp], "window", function (field) { return function () { return window[field]; }; }(windowProps[wp]), function (v) {
+            if (windowProps[wp] === "innerWidth") return v === expected.screen.width;
+            if (windowProps[wp] === "innerHeight") return expected.screen.height - v >= 30 && expected.screen.height - v <= 200;
+            if (windowProps[wp] === "outerWidth") return v >= innerWidth;
+            if (windowProps[wp] === "devicePixelRatio") return v === expected.screen.dpr;
+            return Number.isFinite(Number(v));
+          });
+        }
+        await record("window.visualViewport.width", "window", function () { return visualViewport && visualViewport.width; }, function (v) { return v === innerWidth; });
+        await record("window.visualViewport.height", "window", function () { return visualViewport && visualViewport.height; }, function (v) { return almost(v, innerHeight, 1); });
+        await record("window.isSecureContext", "window", function () { return isSecureContext; }, function (v) { return v === true; });
+        await record("window.crossOriginIsolated", "window", function () { return crossOriginIsolated; }, function (v) { return v === false; });
+
+        await record("chrome.present", "chrome", function () { return Boolean(window.chrome); }, function (v) { return v === true; });
+        await record("chrome.runtime.present", "chrome", function () { return Boolean(window.chrome && chrome.runtime); }, function (v) { return v === true; });
+        await record("chrome.runtime.connect.throws", "chrome", function () { try { chrome.runtime.connect(); return "no throw"; } catch (err) { return err.name + ":" + err.message; } }, function (v) { return includes(v, "TypeError") && includes(v, "runtime.connect"); });
+        await record("chrome.runtime.getManifest", "chrome", function () { return chrome.runtime.getManifest(); }, function (v) { return typeof v === "object"; });
+        await record("chrome.loadTimes.present", "chrome", function () { return typeof chrome.loadTimes; }, function (v) { return v === "function"; });
+        await record("chrome.loadTimes.connectionInfo", "chrome", function () { return chrome.loadTimes().connectionInfo; }, function (v) { return v === "h2"; });
+        await record("chrome.csi.present", "chrome", function () { return typeof chrome.csi; }, function (v) { return v === "function"; });
+        await record("chrome.csi.pageT", "chrome", function () { return chrome.csi().pageT; }, function (v) { return Number.isFinite(Number(v)); });
+
+        var permissionNames = ["notifications", "geolocation", "camera", "microphone", "clipboard-read", "clipboard-write"];
+        var permissionStateByName = {};
+        for (var pn = 0; pn < permissionNames.length; pn++) {
+          permissionStateByName[permissionNames[pn]] = await record("permissions." + permissionNames[pn], "permissions", function (name) { return async function () { return (await navigator.permissions.query({ name: name })).state; }; }(permissionNames[pn]), function (v) {
+            return v === "prompt";
+          });
+        }
+        await record("notifications.permission", "permissions", function () { return Notification.permission; }, function (v) { return v === "default"; });
+        recordCross(
+          "permissions.notifications.consistent",
+          Notification.permission === "default" && permissionStateByName.notifications === "prompt",
+          "Notification.permission should correspond to a prompt permissions state",
+          { notificationPermission: Notification.permission, permissionsState: permissionStateByName.notifications }
+        );
+
+        localStorage.setItem("probe-local", "ok");
+        sessionStorage.setItem("probe-session", "ok");
+        var estimate = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : {};
+        await record("storage.estimate.quota", "storage", function () { return estimate.quota; }, function (v) { return v === expected.storageQuota; });
+        await record("storage.estimate.usage", "storage", function () { return estimate.usage; }, function (v) { return Number(v) >= 0; });
+        await record("storage.localStorage.available", "storage", function () { return localStorage.getItem("probe-local"); }, function (v) { return v === "ok"; });
+        await record("storage.sessionStorage.available", "storage", function () { return sessionStorage.getItem("probe-session"); }, function (v) { return v === "ok"; });
+        await record("storage.persist", "storage", function () { return navigator.storage.persist(); }, function (v) { return v === false; });
+        await record("storage.persisted", "storage", function () { return navigator.storage.persisted(); }, function (v) { return v === false; });
+
+        var battery = await navigator.getBattery();
+        await record("battery.charging", "battery", function () { return battery.charging; }, function (v) { return v === true; });
+        await record("battery.level", "battery", function () { return battery.level; }, function (v) { return v === 1; });
+        await record("battery.chargingTime", "battery", function () { return battery.chargingTime; }, function (v) { return v === 0; });
+        await record("battery.dischargingTime", "battery", function () { return battery.dischargingTime; }, function (v) { return v === Infinity; });
+        await record("battery.events", "battery", function () { return typeof battery.addEventListener + ":" + typeof battery.removeEventListener; }, function (v) { return v === "function:function"; });
+
+        var layoutMap = await navigator.keyboard.getLayoutMap();
+        for (var code = 65; code <= 90; code++) {
+          var key = "Key" + String.fromCharCode(code);
+          await record("keyboard.layout." + key, "keyboard", function (k) { return function () { return layoutMap.get(k); }; }(key), function (v) { return /^[a-z]$/.test(String(v)); });
+        }
+
+        var voices = speechSynthesis.getVoices();
+        await record("speech.voices.count", "speech", function () { return voices.length; }, function (v) { return v > 0; });
+        await record("speech.voices.default", "speech", function () { return voices.some(function (voice) { return voice.default; }); }, function (v) { return v === true; });
+        await record("speech.voices.enUS", "speech", function () { return voices.some(function (voice) { return voice.lang === "en-US"; }); }, function (v) { return v === true; });
+        await record("speech.voice.platform", "speech", function () { return voices.map(function (voice) { return voice.name; }).join("|"); }, function (v) {
+          if (expected.platform === "Win32") return includes(v, "Microsoft") || includes(v, "Google");
+          if (expected.platform === "MacIntel") return includes(v, "Alex") || includes(v, "Samantha") || includes(v, "Google");
+          return includes(v, "Google");
+        });
+        await record("speech.utterance", "speech", function () { return new SpeechSynthesisUtterance("probe").text; }, function (v) { return v === "probe"; });
+
+        var mediaQueries = {
+          "pointer-fine": "(pointer: fine)",
+          "pointer-coarse": "(pointer: coarse)",
+          "any-pointer-fine": "(any-pointer: fine)",
+          "hover-hover": "(hover: hover)",
+          "hover-none": "(hover: none)",
+          "display-browser": "(display-mode: browser)",
+          "display-standalone": "(display-mode: standalone)",
+          "color-gamut-srgb": "(color-gamut: srgb)",
+          "prefers-light": "(prefers-color-scheme: light)",
+          "prefers-dark": "(prefers-color-scheme: dark)",
+          "reduced-motion-no-preference": "(prefers-reduced-motion: no-preference)",
+          "reduced-motion-reduce": "(prefers-reduced-motion: reduce)",
+          "min-width-800": "(min-width: 800px)",
+          "max-width-100000": "(max-width: 100000px)",
+          "orientation-landscape": "(orientation: landscape)",
+          "resolution": "(-webkit-min-device-pixel-ratio: 1)",
+          "screen": "screen",
+          "print": "print"
+        };
+        var expectedMedia = {
+          "pointer-fine": true, "pointer-coarse": false, "any-pointer-fine": true,
+          "hover-hover": true, "hover-none": false, "display-browser": true,
+          "display-standalone": false, "color-gamut-srgb": true, "prefers-light": true,
+          "prefers-dark": false, "reduced-motion-no-preference": true, "reduced-motion-reduce": false,
+          "min-width-800": true, "max-width-100000": true, "orientation-landscape": true,
+          "resolution": expected.screen.dpr >= 1, "screen": true, "print": false
+        };
+        Object.keys(mediaQueries).forEach(function (name) {
+          surfaces.push({
+            id: "media." + name,
+            category: "media-query",
+            value: matchMedia(mediaQueries[name]).matches,
+            pass: matchMedia(mediaQueries[name]).matches === expectedMedia[name],
+            detail: ""
+          });
+        });
+
+        var cssChecks = [
+          ["has-selector", "selector(:has(a))", undefined, true],
+          ["nesting", "selector(&)", undefined, true],
+          ["container-type", "container-type", "inline-size", true],
+          ["container-name", "container-name", "probe", true],
+          ["oklch-color", "color", "oklch(50% 0.1 120)", true],
+          ["display-grid", "display", "grid", true],
+          ["display-flex", "display", "flex", true],
+          ["position-sticky", "position", "sticky", true],
+          ["gap", "gap", "1rem", true],
+          ["aspect-ratio", "aspect-ratio", "16 / 9", true],
+          ["backdrop-filter", "backdrop-filter", "blur(2px)", true],
+          ["appearance", "appearance", "auto", true],
+          ["webkit-appearance", "-webkit-appearance", "none", true],
+          ["webkit-line-clamp", "-webkit-line-clamp", "2", true],
+          ["moz-appearance", "-moz-appearance", "none", false],
+          ["moz-user-select", "-moz-user-select", "none", false],
+          ["ms-high-contrast", "-ms-high-contrast-adjust", "none", false],
+          ["transform", "transform", "translateX(1px)", true],
+          ["filter", "filter", "blur(1px)", true],
+          ["grid-template", "grid-template-columns", "1fr 1fr", true],
+          ["subgrid", "grid-template-columns", "subgrid", true],
+          ["clip-path", "clip-path", "inset(1px)", true],
+          ["content-visibility", "content-visibility", "auto", true],
+          ["contain", "contain", "layout paint", true],
+          ["scroll-timeline", "scroll-timeline-name", "--probe", true],
+          ["anchor-name", "anchor-name", "--anchor", true],
+          ["text-wrap", "text-wrap", "balance", true],
+          ["font-palette", "font-palette", "normal", true],
+          ["color-mix", "color", "color-mix(in srgb, red, blue)", true],
+          ["light-dark", "color", "light-dark(black, white)", true]
+        ];
+        cssChecks.forEach(function (item) {
+          var actual = item[2] === undefined ? CSS.supports(item[1]) : CSS.supports(item[1], item[2]);
+          surfaces.push({ id: "css.supports." + item[0], category: "css", value: actual, pass: actual === item[3], detail: "" });
+        });
+
+        var canvas = document.querySelector("#fingerprint-canvas");
+        var ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.textBaseline = "top";
+          ctx.font = "14px Arial";
+          ctx.fillStyle = "#f60";
+          ctx.fillRect(125, 1, 62, 20);
+          ctx.fillStyle = "#069";
+          ctx.fillText("Cwm fjordbank glyphs vext quiz", 2, 15);
+          ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
+          ctx.fillText("Cwm fjordbank glyphs vext quiz", 4, 17);
+        }
+        var canvasFingerprint = canvas.toDataURL();
+        var canvasFingerprintAgain = canvas.toDataURL();
+        await record("canvas.fingerprint.dataUrl", "canvas", function () { return canvasFingerprint; }, function (v) { return /^data:image\/png;base64,/.test(String(v)); });
+        await record("canvas.fingerprint.stable", "canvas", function () { return canvasFingerprintAgain; }, function (v) { return v === canvasFingerprint; });
+        await record("canvas.fingerprint.notEmpty", "canvas", function () { return canvasFingerprint.length; }, function (v) { return v > 40; });
+        await record("canvas.context2d.present", "canvas", function () { return Boolean(ctx); }, function (v) { return v === true; });
+
+        var glCanvas = document.querySelector("#webgl-canvas");
+        var gl = glCanvas.getContext("webgl") || glCanvas.getContext("experimental-webgl");
+        var debugInfo = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        await record("webgl.context.present", "webgl", function () { return Boolean(gl); }, function (v) { return v === true; });
+        await record("webgl.debugInfo.present", "webgl", function () { return Boolean(debugInfo); }, function (v) { return v === true; });
+        await record("webgl.unmaskedVendor", "webgl", function () { return gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL); }, function (v) { return v === expected.webgl.vendor; });
+        await record("webgl.unmaskedRenderer", "webgl", function () { return gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL); }, function (v) { return v === expected.webgl.renderer; });
+        var webglParams = [
+          ["VENDOR", 0x1f00], ["RENDERER", 0x1f01], ["VERSION", 0x1f02], ["SHADING_LANGUAGE_VERSION", 0x8b8c],
+          ["MAX_TEXTURE_SIZE", 0x0d33], ["MAX_RENDERBUFFER_SIZE", 0x84e8], ["MAX_VIEWPORT_DIMS", 0x0d3a],
+          ["MAX_VERTEX_ATTRIBS", 0x8869], ["MAX_VERTEX_UNIFORM_VECTORS", 0x8dfb], ["MAX_FRAGMENT_UNIFORM_VECTORS", 0x8dfd],
+          ["MAX_VARYING_VECTORS", 0x8dfc], ["ALIASED_LINE_WIDTH_RANGE", 0x846e], ["ALIASED_POINT_SIZE_RANGE", 0x846d]
+        ];
+        for (var gp = 0; gp < webglParams.length; gp++) {
+          await record("webgl.parameter." + webglParams[gp][0], "webgl", function (param) { return function () { return gl.getParameter(param); }; }(webglParams[gp][1]), function (v) { return v !== null && v !== undefined; });
+        }
+        var webglExtensions = gl.getSupportedExtensions();
+        await record("webgl.extensions.length", "webgl", function () { return webglExtensions.length; }, function (v) { return v === expected.webgl.extensions.length; });
+        for (var ge = 0; ge < expected.webgl.extensions.length; ge++) {
+          await record("webgl.extensions." + expected.webgl.extensions[ge], "webgl", function (ext) { return function () { return webglExtensions.indexOf(ext) !== -1; }; }(expected.webgl.extensions[ge]), function (v) { return v === true; });
+        }
+
+        var audio = new AudioContext();
+        await record("audio.sampleRate", "audio", function () { return audio.sampleRate; }, function (v) { return v === 44100; });
+        await record("audio.state", "audio", function () { return audio.state; }, function (v) { return v === "running"; });
+        await record("audio.baseLatency", "audio", function () { return audio.baseLatency; }, function (v) { return Number(v) > 0 && Number(v) < 0.1; });
+        await record("audio.outputLatency", "audio", function () { return audio.outputLatency; }, function (v) { return Number(v) >= 0; });
+        await record("audio.destination.maxChannelCount", "audio", function () { return audio.destination.maxChannelCount; }, function (v) { return v === 2; });
+        await record("audio.analyser.frequencyBinCount", "audio", function () { return audio.createAnalyser().frequencyBinCount; }, function (v) { return v === 1024; });
+        var offline = new OfflineAudioContext(1, 5000, 44100);
+        var rendered = await offline.startRendering();
+        await record("audio.offline.length", "audio", function () { return rendered.length; }, function (v) { return v === 5000; });
+        await record("audio.offline.sampleRate", "audio", function () { return rendered.sampleRate; }, function (v) { return v === 44100; });
+
+        var timing = performance.timing;
+        var timingFields = ["navigationStart", "fetchStart", "domainLookupStart", "domainLookupEnd", "connectStart", "connectEnd", "secureConnectionStart", "requestStart", "responseStart", "responseEnd", "domLoading", "domInteractive", "domContentLoadedEventStart", "domContentLoadedEventEnd", "domComplete", "loadEventStart", "loadEventEnd"];
+        for (var tf = 0; tf < timingFields.length; tf++) {
+          await record("performance.timing." + timingFields[tf], "performance", function (field) { return function () { return timing[field]; }; }(timingFields[tf]), function (v) { return Number.isFinite(Number(v)) && Number(v) >= 0; });
+        }
+        var navEntry = performance.getEntriesByType("navigation")[0];
+        await record("performance.navigation.entry", "performance", function () { return navEntry && navEntry.entryType; }, function (v) { return v === "navigation"; });
+        await record("performance.navigation.nextHopProtocol", "performance", function () { return navEntry && navEntry.nextHopProtocol; }, function (v) { return v === "h2"; });
+        await record("performance.navigation.decodedBodySize", "performance", function () { return navEntry && navEntry.decodedBodySize; }, function (v) { return Number(v) > 1000; });
+        await record("performance.now", "performance", function () { return performance.now(); }, function (v) { return Number(v) >= 0; });
+
+        var stack;
+        function stackProbe() {
+          return new Error("fixture stack").stack;
+        }
+        stack = stackProbe();
+        await record("error.stack.present", "error", function () { return stack; }, function (v) { return includes(v, "Error: fixture stack"); });
+        await record("error.stack.v8At", "error", function () { return stack; }, function (v) { return /\n\s+at\s/.test(String(v)); });
+        await record("error.captureStackTrace", "error", function () { return typeof Error.captureStackTrace; }, function (v) { return v === "function"; });
+        await record("error.stackTraceLimit", "error", function () { return Error.stackTraceLimit; }, function (v) { return v === 10; });
+        await record("error.prepareStackTrace", "error", function () { return Error.prepareStackTrace; }, function (v) { return v === undefined; });
+
+        var targetRect = document.querySelector("#probe-target").getBoundingClientRect();
+        recordCross("body.width.approxInnerWidth", Math.abs(document.body.getBoundingClientRect().width - innerWidth) < 20, "body width must match innerWidth", { bodyWidth: document.body.getBoundingClientRect().width, innerWidth: innerWidth });
+        recordCross("screen.chromeSize.plausible", screen.height - innerHeight >= 30 && screen.height - innerHeight <= 200, "screen.height - innerHeight must be 30-200", screen.height - innerHeight);
+        recordCross("screen.availHeight.lessThanHeight", screen.availHeight < screen.height, "availHeight must be less than height", { availHeight: screen.availHeight, height: screen.height });
+        recordCross("window.outerWidth.gteInnerWidth", outerWidth >= innerWidth, "outerWidth must be >= innerWidth", { outerWidth: outerWidth, innerWidth: innerWidth });
+        recordCross("window.outerHeight.gteInnerHeight", outerHeight >= innerHeight, "outerHeight must be >= innerHeight", { outerHeight: outerHeight, innerHeight: innerHeight });
+        recordCross("document.scrollHeight.contentDependent", document.documentElement.scrollHeight !== 5000 && document.documentElement.scrollHeight >= targetRect.bottom, "scrollHeight must be content-dependent", document.documentElement.scrollHeight);
+        recordCross("elementFromPoint.returnsElement", Boolean(document.elementFromPoint(targetRect.left + 5, targetRect.top + 5)), "elementFromPoint must return an element", document.elementFromPoint(targetRect.left + 5, targetRect.top + 5) && document.elementFromPoint(targetRect.left + 5, targetRect.top + 5).tagName);
+        recordCross("navigator.languages.acceptLanguage", deepEqual(navigator.languages, expected.languages), "navigator.languages must match Accept-Language profile", { languages: navigator.languages, acceptLanguage: expected.acceptLanguage });
+        recordCross("performance.monotonic", timing.navigationStart < timing.responseEnd && timing.responseEnd < timing.domLoading && timing.domLoading < timing.domComplete && timing.domComplete < timing.loadEventEnd, "timing phases must increase", timing);
+        recordCross("webgl.renderer.matchesGpu", includes(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL), expected.webgl.renderer.split(",")[0].replace("ANGLE (", "")) || gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) === expected.webgl.renderer, "renderer must match profile GPU", gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL));
+
+        var rafIntervals = await new Promise(function (resolve) {
+          var intervals = [];
+          var previous = null;
+          function tick(ts) {
+            if (previous !== null) intervals.push(ts - previous);
+            previous = ts;
+            if (intervals.length >= 20) resolve(intervals);
+            else requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+        var rafMean = rafIntervals.reduce(function (sum, value) { return sum + value; }, 0) / rafIntervals.length;
+        await record("behavior.raf.mean", "behavior", function () { return rafMean; }, function (v) { return v >= 15 && v <= 18; });
+        await record("behavior.raf.min", "behavior", function () { return Math.min.apply(Math, rafIntervals); }, function (v) { return v >= 14 && v <= 18; });
+        await record("behavior.raf.max", "behavior", function () { return Math.max.apply(Math, rafIntervals); }, function (v) { return v >= 15 && v <= 20; });
+        var trustedEvent = new MouseEvent("click", { bubbles: true });
+        await record("behavior.syntheticEvent.isTrusted", "behavior", function () { return trustedEvent.isTrusted; }, function (v) { return v === false; });
+        var input = document.createElement("input");
+        document.body.appendChild(input);
+        var keypressSeen = false;
+        input.addEventListener("keypress", function () { keypressSeen = true; });
+        input.dispatchEvent(new KeyboardEvent("keypress", { key: "a", code: "KeyA", bubbles: true }));
+        await record("behavior.keypress.printable", "behavior", function () { return keypressSeen; }, function (v) { return v === true; });
+
+        var failures = surfaces.filter(function (surface) { return !surface.pass; });
+        var report = {
+          status: failures.length === 0 ? "pass" : "fail",
+          surfaceCount: surfaces.length,
+          surfaces: surfaces,
+          crossChecks: crossChecks,
+          failures: failures,
+          riskScore: failures.length,
+          notDetected: failures.length === 0
+        };
+        document.querySelector("#probe-output").textContent = JSON.stringify(report, null, 2);
+        document.body.setAttribute("data-probe-status", report.status);
+        return report;
+      }
+
+      window.runFingerprintProbe = runFingerprintProbe;
+      document.querySelector("#run-probe").addEventListener("click", function () {
+        runFingerprintProbe({ languages: Array.from(navigator.languages), screen: { width: screen.width, height: screen.height, availHeight: screen.availHeight, dpr: devicePixelRatio, colorDepth: screen.colorDepth }, webgl: { vendor: "", renderer: "", extensions: [] } });
+      });
+    })();
+  </script>
+</body>
+</html>

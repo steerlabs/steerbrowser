@@ -1,0 +1,171 @@
+{
+  "task": {
+    "id": "24-medium-article",
+    "title": "Medium: open a featured tag page, enumerate article headlines",
+    "description": "Heavy SPA. Medium uses React + lazy-loaded sections."
+  },
+  "startedAt": "2026-05-14T05:39:59.880Z",
+  "durationMs": 2381,
+  "status": "pass",
+  "finalUrl": "https://medium.com/tag/programming",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://medium.com/tag/programming",
+      "status": "pass",
+      "durationMs": 2370,
+      "details": {
+        "finalUrl": "https://medium.com/tag/programming",
+        "title": "The most insightful stories about Programming - Medium",
+        "textLength": 2848,
+        "interactables": 151,
+        "links": 115,
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Document Cloudflare challenge state vs hydrated content",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "cfChallenge": false,
+          "bodyLen": 116671,
+          "title": "The most insightful stories about Programming - Medium"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "If hydrated, enumerate article anchors with /@user/path-name format",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 10,
+          "sample": [
+            "/@rico-fritzsche?source=topic_portal---recommended_stories---programming---0-107...",
+            "/@joeriad?source=topic_portal---recommended_stories---programming---1-107-------...",
+            "/@amandaiglesiasmoreno?source=topic_portal---recommended_stories---programming--..."
+          ]
+        }
+      }
+    }
+  ],
+  "captures": {
+    "cf_state": {
+      "cfChallenge": false,
+      "bodyLen": 116671,
+      "title": "The most insightful stories about Programming - Medium"
+    },
+    "article_links": [
+      "/@rico-fritzsche?source=topic_portal---recommended_stories---programming---0-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@joeriad?source=topic_portal---recommended_stories---programming---1-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@amandaiglesiasmoreno?source=topic_portal---recommended_stories---programming---2-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@attilavago?source=topic_portal---recommended_stories---programming---3-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@vplevris?source=topic_portal---recommended_stories---programming---4-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@vplevris/the-number-that-reads-itself-b98e67666c3b?source=topic_portal---recommended_stories---programming---4-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@sausheong?source=topic_portal---recommended_stories---programming---5-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@sausheong/better-ai-without-a-better-model-7165733410a5?source=topic_portal---recommended_stories---programming---5-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@canartuc?source=topic_portal---recommended_stories---programming---6-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------",
+      "/@canartuc/more-than-5-million-users-trust-24-unpaid-volunteers-with-their-operating-system-3e4bf88b785d?source=topic_portal---recommended_stories---programming---6-107--------------------fe2ee419_fb00_42c9_bce8_219190fd2a1b--------------"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "\n    :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n   :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  %@@@@@@@@@#-:::::::%@@@@@@@@@@@@@@-::::::=#@@@@@@@@@+\n  %@@@@@@@@@@@:.    .:@@@@@@@@@@@@@+..    -@@@@@@@@@@@+\n  %@@@@@@@@@@@:...   .-@@@@@@@@@@@#.-.    =@@@@@@@@@@@+\n  %@@@@@@@@@@@:=-..   .*@@@@@@@@@@:=+.    =@@@@@@@@@@%+\n  %@@@@@@@@@@@:=@:..   .%@@@@@@@@::@+.    =@@@@@@*:.:-:\n  %@@@@@@@@@@@:=@@..    .@@@@@@@=.@@*.    =@@@@=...%@@+\n  %@@@@@@@@@@@:=@@#..   .:@@@@@*.%@@*.    =@@@:...*@@@+\n  %@@@@@@@@@@@:=@@@+.    .=@@@%.*@@@*.    =@@=....@@@@+\n  %@@@@@@@@@@@:=@@@@-..   .*@@:=@@@@*.   .=@@.. ..++++-\n  %@@@@@@@@@@@:=@@@@@:..   .%-:@@@@@*.   .=@#.   -@@@@+\n  %@@@@@@@@@@@:=@@@@@%..     .@@@@@@*.   .=@#.. ..%@@@+\n  %@@@@@@@@@@@:=@@@@@@*..   .%@@@@@@*.   .=@@:.  .:@@@+\n  %@@@@@@@@@@@:=@@@@@@@=.. .*@@@@@@@*.   .=@@+... ..+@+\n  %@@@@@@@@@@@:=@@@@@@@@:..-@@@@@@@@*.   .=@@@=..   ...\n  %@@@@@@@@@@#.:%@@@@@@@@.:@@@@@@@@@-.....:%@@@*:.... \n  %@@@@@@@@@*****#@@@@@@@%@@@@@@@@#+++++++++*@@@@%+-:::\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n     :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n"
+        },
+        {
+          "level": "log",
+          "message": "We're hiring! https://medium.com/jobs-at-medium/work-at-medium-959d1a85284e"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://medium.com/tag/programming",
+        "status": 200,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "\n    :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n   :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  %@@@@@@@@@#-:::::::%@@@@@@@@@@@@@@-::::::=#@@@@@@@@@+\n  %@@@@@@@@@@@:.    .:@@@@@@@@@@@@@+..    -@@@@@@@@@@@+\n  %@@@@@@@@@@@:...   .-@@@@@@@@@@@#.-.    =@@@@@@@@@@@+\n  %@@@@@@@@@@@:=-..   .*@@@@@@@@@@:=+.    =@@@@@@@@@@%+\n  %@@@@@@@@@@@:=@:..   .%@@@@@@@@::@+.    =@@@@@@*:.:-:\n  %@@@@@@@@@@@:=@@..    .@@@@@@@=.@@*.    =@@@@=...%@@+\n  %@@@@@@@@@@@:=@@#..   .:@@@@@*.%@@*.    =@@@:...*@@@+\n  %@@@@@@@@@@@:=@@@+.    .=@@@%.*@@@*.    =@@=....@@@@+\n  %@@@@@@@@@@@:=@@@@-..   .*@@:=@@@@*.   .=@@.. ..++++-\n  %@@@@@@@@@@@:=@@@@@:..   .%-:@@@@@*.   .=@#.   -@@@@+\n  %@@@@@@@@@@@:=@@@@@%..     .@@@@@@*.   .=@#.. ..%@@@+\n  %@@@@@@@@@@@:=@@@@@@*..   .%@@@@@@*.   .=@@:.  .:@@@+\n  %@@@@@@@@@@@:=@@@@@@@=.. .*@@@@@@@*.   .=@@+... ..+@+\n  %@@@@@@@@@@@:=@@@@@@@@:..-@@@@@@@@*.   .=@@@=..   ...\n  %@@@@@@@@@@#.:%@@@@@@@@.:@@@@@@@@@-.....:%@@@*:.... \n  %@@@@@@@@@*****#@@@@@@@%@@@@@@@@#+++++++++*@@@@%+-:::\n  #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+\n  *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=\n     :#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*:\n"
+        },
+        {
+          "level": "log",
+          "message": "We're hiring! https://medium.com/jobs-at-medium/work-at-medium-959d1a85284e"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://medium.com/tag/programming",
+        "status": 200,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

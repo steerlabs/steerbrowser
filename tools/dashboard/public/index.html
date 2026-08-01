@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Steer Browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c10'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%235aa9ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%235aa9ff'/%3E%3Cpath d='M16 6.5v7M7.8 20.8l5.8-3.2M24.2 20.8l-5.8-3.2' stroke='%235aa9ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="reconnectBanner" class="reconnect" role="status" hidden>Connecting to server&hellip;</div>
+
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="brand" aria-label="Steer Browser by opensteer">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="7" fill="#0a0c10"/>
+        <circle cx="16" cy="16" r="9.5" fill="none" stroke="#5aa9ff" stroke-width="2"/>
+        <circle cx="16" cy="16" r="2.6" fill="#5aa9ff"/>
+        <path d="M16 6.5v7M7.8 20.8l5.8-3.2M24.2 20.8l-5.8-3.2" stroke="#5aa9ff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Steer <b>Browser</b></span>
+        <span class="brand-by">by opensteer</span>
+      </span>
+    </div>
+
+    <div id="statusPill" class="status-pill st-connecting" role="status" title="Not connected to the engine yet">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="statusLabel">Connecting</span>
+      <span id="statusLatency" class="latency" hidden></span>
+    </div>
+
+    <div class="chips" aria-label="Engine stats">
+      <div class="chip" id="chipLive" title="Live sessions"><strong>0</strong>&nbsp;live</div>
+      <div class="chip" id="chipAttention" title="Sessions whose next agent action is not 'continue'"><strong>0</strong>&nbsp;attention</div>
+      <div class="chip" id="chipChallenges" title="Sessions with an active anti-bot challenge"><strong>0</strong>&nbsp;challenges</div>
+    </div>
+
+    <button id="engineUrl" class="urlchip" type="button" title="Copy engine URL">
+      <span id="engineUrlText">&mdash;</span>
+      <span class="ic" data-icon="copy" aria-hidden="true"></span>
+    </button>
+
+    <span class="tb-spacer" aria-hidden="true"></span>
+
+    <span id="launchWrap" class="launch-wrap">
+      <form id="launchForm" class="launchpad">
+        <input id="launchInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://example.com" aria-label="URL for a new session">
+        <button id="launchBtn" class="btn btn-primary" type="submit">Open session</button>
+      </form>
+    </span>
+    <span id="launchMsg" class="launch-msg" role="status" hidden></span>
+
+    <time id="clock" class="clock" aria-label="Local time">--:--:--</time>
+  </header>
+
+  <main class="main">
+
+    <section class="board" id="board" aria-label="Sessions">
+
+      <div id="boardLoading" class="board-loading">
+        <div class="ghost-card"><div class="shimmer"></div></div>
+        <div class="ghost-card"><div class="shimmer"></div></div>
+        <p class="dim">Waiting for the server&hellip; start it with <code>node tools/dashboard/server.mjs</code></p>
+      </div>
+
+      <div id="offlineHero" class="hero" hidden>
+        <div class="hero-inner">
+          <h2 id="heroTitle">Engine offline</h2>
+          <p id="heroDesc" class="dim">No steer engine is answering.</p>
+          <div class="cmd-block" aria-label="Start commands">
+            <div class="cmd-row">
+              <code>npm run native:run</code>
+              <button class="icon-btn" type="button" data-copy="npm run native:run" aria-label="Copy command npm run native:run"><span class="ic" data-icon="copy"></span></button>
+            </div>
+            <div class="cmd-row">
+              <code>node tools/dashboard/server.mjs --launch</code>
+              <button class="icon-btn" type="button" data-copy="node tools/dashboard/server.mjs --launch" aria-label="Copy command node tools/dashboard/server.mjs --launch"><span class="ic" data-icon="copy"></span></button>
+            </div>
+          </div>
+          <button id="heroLaunchBtn" class="btn btn-primary" type="button">Launch engine from here</button>
+          <div id="heroHint" class="hero-hint" hidden></div>
+          <p id="heroNote" class="dim hero-note" hidden></p>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-inner">
+          <h2>The engine is idle.</h2>
+          <p class="dim">Open a page to start steering. Sessions appear here as live cards.</p>
+          <form id="emptyForm" class="empty-launch">
+            <input id="emptyInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://example.com" aria-label="URL for a new session">
+            <button class="btn btn-primary" type="submit">Open session</button>
+          </form>
+          <div class="suggests" aria-label="Suggestions">
+            <button class="suggest" type="button" data-url="example.com">example.com</button>
+            <button class="suggest" type="button" data-url="news.ycombinator.com">news.ycombinator.com</button>
+            <button class="suggest" type="button" data-url="wikipedia.org">wikipedia.org</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="grid" hidden></div>
+    </section>
+
+    <aside class="rail" aria-label="Telemetry">
+
+      <section class="panel" id="pulsePanel">
+        <header class="panel-head">
+          <h2>Pulse</h2>
+          <div class="pulse-now"><strong id="pulseNow">0</strong><span class="dim">live sessions</span></div>
+        </header>
+        <div class="panel-body">
+          <canvas id="pulseCanvas" class="spark" height="64" aria-label="Live sessions over time"></canvas>
+          <div class="bars-block">
+            <h3 class="bars-title">Agent actions</h3>
+            <div id="actionBars" class="bars"></div>
+          </div>
+          <div class="bars-block" id="challengeBarsWrap" hidden>
+            <h3 class="bars-title">Challenges</h3>
+            <div id="challengeBars" class="bars"></div>
+          </div>
+          <p id="lifecycleLine" class="lifecycle dim" hidden></p>
+        </div>
+      </section>
+
+      <section class="panel" id="activityPanel">
+        <header class="panel-head">
+          <h2>Activity</h2>
+        </header>
+        <div class="panel-body">
+          <p id="activityEmpty" class="dim panel-empty">No activity yet.</p>
+          <ol id="activityList" class="act-list" aria-label="Activity feed"></ol>
+          <div id="activitySummary" class="visually-hidden" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="logPanel" hidden>
+        <header class="panel-head">
+          <h2>Engine log</h2>
+          <button id="logFollow" class="icon-btn" type="button" aria-label="Stick to bottom" aria-pressed="true" title="Stick to bottom">
+            <span class="ic" data-icon="follow"></span>
+          </button>
+        </header>
+        <div id="logScroll" class="log-scroll" tabindex="0" aria-label="Engine log tail">
+          <div id="logList" class="log-list"></div>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-keys">
+      <kbd>/</kbd> focus launch <span class="sep">&middot;</span>
+      <kbd>Esc</kbd> close drawer <span class="sep">&middot;</span>
+      <kbd>r</kbd> refresh drawer tab
+    </div>
+    <div class="dim">Steer Browser &mdash; local session monitor</div>
+  </footer>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Session details" hidden>
+  <div class="dr-head">
+    <div class="dr-row">
+      <code id="drSid" class="sid">--------</code>
+      <span id="drAction" class="badge b-gray">unknown</span>
+      <span id="drChallenge" class="badge b-challenge" hidden></span>
+      <span class="tb-spacer"></span>
+      <a id="drRaw" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open raw live view in a new tab">
+        <span class="ic" data-icon="external"></span>
+      </a>
+      <button id="drClose" class="icon-btn" type="button" aria-label="Close session drawer">
+        <span class="ic" data-icon="x"></span>
+      </button>
+    </div>
+    <div class="dr-url-row">
+      <span id="drUrl" class="dr-url" title="">&mdash;</span>
+      <button id="drCopyUrl" class="icon-btn" type="button" aria-label="Copy session URL"><span class="ic" data-icon="copy"></span></button>
+    </div>
+    <div class="dr-times dim">
+      <span>created <span id="drCreated">&mdash;</span></span>
+      <span class="sep">&middot;</span>
+      <span>active <span id="drActive">&mdash;</span></span>
+    </div>
+    <div id="drEnded" class="dr-ended" hidden>Session ended &mdash; actions disabled.</div>
+  </div>
+
+  <div class="dr-hero" id="drHero">
+    <img id="drView" alt="Live session view" draggable="false">
+    <div id="drShimmer" class="shimmer"></div>
+    <span id="drChalChip" class="overlay-chip oc-danger" hidden></span>
+    <span id="drStreamChip" class="overlay-chip" hidden></span>
+  </div>
+
+  <div class="dr-actions">
+    <form id="drNavForm" class="dr-nav">
+      <input id="drNavInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="Navigate to URL" aria-label="Navigate this session to URL">
+      <button id="drGo" class="btn" type="submit">Go</button>
+    </form>
+    <button id="drBack" class="icon-btn" type="button" aria-label="History back"><span class="ic" data-icon="chevronL"></span></button>
+    <button id="drFwd" class="icon-btn" type="button" aria-label="History forward"><span class="ic" data-icon="chevronR"></span></button>
+    <button id="drShot" class="icon-btn" type="button" aria-label="Download screenshot" title="Screenshot"><span class="ic" data-icon="camera"></span></button>
+    <button id="drDestroy" class="btn btn-danger" type="button">Destroy</button>
+  </div>
+
+  <div class="dr-tabs" role="tablist" aria-label="Session detail tabs">
+    <button id="tabBtnAgent" class="dr-tab" type="button" role="tab" aria-selected="true" aria-controls="panelAgent">Agent</button>
+    <button id="tabBtnNetwork" class="dr-tab" type="button" role="tab" aria-selected="false" aria-controls="panelNetwork">Network</button>
+    <button id="tabBtnConsole" class="dr-tab" type="button" role="tab" aria-selected="false" aria-controls="panelConsole">Console</button>
+    <span class="tb-spacer"></span>
+    <button id="drRefresh" class="icon-btn" type="button" aria-label="Refresh active tab" title="Refresh (r)"><span class="ic" data-icon="refresh"></span></button>
+  </div>
+
+  <div class="dr-panels">
+    <div id="panelAgent" role="tabpanel" aria-labelledby="tabBtnAgent" tabindex="0"></div>
+    <div id="panelNetwork" role="tabpanel" aria-labelledby="tabBtnNetwork" tabindex="0" hidden></div>
+    <div id="panelConsole" role="tabpanel" aria-labelledby="tabBtnConsole" tabindex="0" hidden></div>
+  </div>
+</aside>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Row selection</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
+  tr.selected td { background: #eef6ff; }
+</style>
+</head>
+<body>
+<h1>Select rows</h1>
+
+<p><span id="sel-count">0 selected</span> | <span id="sel-names">none</span></p>
+<table>
+  <thead>
+    <tr><th><input type="checkbox" id="all"></th><th>Member</th></tr>
+  </thead>
+  <tbody id="tbody">
+    <tr><td><input type="checkbox" class="row-cb" id="r1" data-name="Alice"></td><td>Alice</td></tr>
+    <tr><td><input type="checkbox" class="row-cb" id="r2" data-name="Bob"></td><td>Bob</td></tr>
+    <tr><td><input type="checkbox" class="row-cb" id="r3" data-name="Charlie"></td><td>Charlie</td></tr>
+    <tr><td><input type="checkbox" class="row-cb" id="r4" data-name="Dana"></td><td>Dana</td></tr>
+    <tr><td><input type="checkbox" class="row-cb" id="r5" data-name="Evan"></td><td>Evan</td></tr>
+    <tr><td><input type="checkbox" class="row-cb" id="r6" data-name="Fern"></td><td>Fern</td></tr>
+  </tbody>
+</table>
+
+<script>
+  const all = document.getElementById("all");
+  const cbs = [...document.querySelectorAll(".row-cb")];
+  function refresh() {
+    const picked = cbs.filter((c) => c.checked);
+    for (const c of cbs) c.closest("tr").classList.toggle("selected", c.checked);
+    document.getElementById("sel-count").textContent = `${picked.length} selected`;
+    document.getElementById("sel-names").textContent =
+      picked.length ? picked.map((c) => c.dataset.name).join(",") : "none";
+    all.checked = picked.length === cbs.length;
+    all.indeterminate = picked.length > 0 && picked.length < cbs.length;
+  }
+  for (const c of cbs) c.addEventListener("change", refresh);
+  all.addEventListener("change", () => {
+    for (const c of cbs) c.checked = all.checked;
+    refresh();
+  });
+</script>
+</body>
+</html>

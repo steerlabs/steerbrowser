@@ -1,0 +1,388 @@
+{
+  "task": {
+    "id": "01-amazon-product-research",
+    "title": "Amazon: search 'usb-c hub', click first product, extract title/price/rating",
+    "description": "Realistic shopping research workflow that requires search → list-page extraction → click into product detail page → DOM inspection."
+  },
+  "startedAt": "2026-05-10T03:27:48.522Z",
+  "durationMs": 26399,
+  "status": "fail",
+  "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.amazon.com/s?k=usb-c+hub",
+      "status": "pass",
+      "durationMs": 24260,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+        "title": "Amazon.com : usb-c hub",
+        "textLength": 39958,
+        "interactables": 1112,
+        "links": 592,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture top 3 result titles from search page",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": {
+          "length": 3,
+          "sample": [
+            "Hiearcool USB C Hub for MacBook – 7-in-1 USBC Adapter with 4K HDMI, 100W PD, USB...",
+            "UGREEN Revodok 6 in 1 USB C Hub Gigabit Ethernet Adapter with 4K HDMI, 100W PD C...",
+            "Anker USB C Hub, 7in1 Multi-Port USB Adapter for Laptop/Mac, 4K@60Hz USB C to HD..."
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve href of first product link",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": "https://www.amazon.com/sspa/click?ie=UTF8&spc=MTo1NTEzNDM5NjU4NzE4OTM5OjE3NzgzODM2Njg6c3BfYXRmOjIwMDA0MTUzNjEyNzQ0MTo6MDo6&url=%2FHiearcool-MacBook-Multiport-Compatible-Nintendo%2Fdp%2FB07WPTG7NX%2Fref%3Dsr_1_1_sspa%3Fdi...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click first product link",
+      "status": "pass",
+      "durationMs": 2093,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=usb-c+hub",
+        "interactables": 1112,
+        "textLength": 39958,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Extract product title on detail page",
+      "status": "fail",
+      "durationMs": 5,
+      "errorMessage": "expectation 'non-empty-string' failed",
+      "details": {
+        "preview": null,
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract price text",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "$24.99",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Extract rating text",
+      "status": "fail",
+      "durationMs": 6,
+      "errorMessage": "expectation 'non-empty-string' failed",
+      "details": {
+        "preview": null,
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "search_results": [
+      "Hiearcool USB C Hub for MacBook – 7-in-1 USBC Adapter with 4K HDMI, 100W PD, USB 3.0 5Gbps Ports, SD/TF Card Reader – USB-C Dongle for Office, Meetings, Travel & Home Setup-Space Grey",
+      "UGREEN Revodok 6 in 1 USB C Hub Gigabit Ethernet Adapter with 4K HDMI, 100W PD Charging, USB A Data Ports Compatible with MacBook Neo/Pro/Air M1, M2, M3, M4,M5,iPad, iPhone 16 Pro/Pro Max, Steam Deck",
+      "Anker USB C Hub, 7in1 Multi-Port USB Adapter for Laptop/Mac, 4K@60Hz USB C to HDMI Splitter, 85W Max PD, 2 USB 3.0 & 1 USBC Data Ports, SD/TF Card Reader, for Type C Devices (Charger Not Included)"
+    ],
+    "first_product_url": "https://www.amazon.com/sspa/click?ie=UTF8&spc=MTo1NTEzNDM5NjU4NzE4OTM5OjE3NzgzODM2Njg6c3BfYXRmOjIwMDA0MTUzNjEyNzQ0MTo6MDo6&url=%2FHiearcool-MacBook-Multiport-Compatible-Nintendo%2Fdp%2FB07WPTG7NX%2Fref%3Dsr_1_1_sspa%3Fdib%3DeyJ2IjoiMSJ9.g8QxrJrJFAWuxAM-693rpFmXGfh9KYo_7JbSbn7aMudc3ZMwuqDfCy-g9hpDo1rHEj175-PsceZgyJXoNgvZX5ihWokw5avlb6fE_E7GMLjKf7oMtUGXyiW3jzgXTmlNc9nQybOjZFr21hF-ootHjE9StFX0IlxerslTbBMSdGGJHwqvC8Mi2W1NLEMC94MzLy0V4RKvxtCF6f3ufS5R1nVT3uBB1kw7x73xQ_V6AaU.FFc15yr6zj9Ofw-J3ssG8oSuVyD_oqumF9zSGb5vew0%26dib_tag%3Dse%26keywords%3Dusb-c%2Bhub%26qid%3D1778383668%26sr%3D8-1-spons%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9hdGY%26psc%3D1",
+    "product_title": null,
+    "product_price": "$24.99",
+    "product_rating": null
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669}"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216} {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216}"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "Uncaught Error: execution terminated"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-146",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669}"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216} {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216}"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "Uncaught Error: execution terminated"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-146",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-77:1:27\"],\"t\":5668}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669} {\"m\":\"MIX C004 \",\"name\":\"Error\",\"csm\":\"v5 ueLogError stack\",\"logLevel\":\"WARN\",\"attribution\":\"[cel_widget_id=\\\"sb-themed-collection-v2-desktop_loom-desktop-inline-slot_19\\\"]\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"f\":\"https://www.amazon.com/s?k=usb-c+hub#inline-script-5\",\"l\":\"36\",\"s\":[\"Error:\",\"at b.mix_csa (https://www.amazon.com/s?k=usb-c+hub#inline-script-5:36:53)\",\"at https://www.amazon.com/s?k=usb-c+hub#inline-script-80:1:27\"],\"t\":5669}"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: failed to read response body for https://m.media-amazon.com/images/I/61co2qchmML._RC|712V3OhA1BL.js,01vHH50q3hL.js,216tCaaiamL.js,01fhd9jDTiL.js,01c3R5cAW+L.js_.js?AUIClients/SiteWideActionExecutorAssets\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\n    at fetchWithResourceType (<steer-bootstrap>:28773:13)\n    at async loadExternalScript (<steer-bootstrap>:14720:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":10706}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216} {\"m\":\"Missing or Invalid HTML doctype. Please refer to http://w?AUI/LogMessages#HDOCTYPE for more details.\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"WARN\",\"attribution\":\"AmazonUIBaseJS@analytics\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":11216}"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:54:12)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:86:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: rx.ex64 is not a function\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:40:12)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:67:3)\n    at https://www.amazon.com/s?k=usb-c+hub#inline-script-5:13:98\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:12:44)\n    at eval (https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset, <anonymous>:18:2)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:14728:16)"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/41zhkvN-TOL.js?AUIClients/BotCXMetricsCollectionJSAsset#1387102-T1\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        },
+        {
+          "level": "error",
+          "message": "Error logged with the Track&Report JS errors API(http://tiny/1covqr6l8/wamazindeClieUserJava): {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417} {\"m\":\"Asset failed to load: https://m.media-amazon.com/images/I/31QQnN9HM+L.js?AUIClients/BotDetectionJSSignalCollectionAsset\",\"csm\":\"v5 ueLogError callee\",\"logLevel\":\"ERROR\",\"pageURL\":\"https://www.amazon.com/s?k=usb-c+hub\",\"s\":[],\"t\":18417}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-62",
+          "message": "Uncaught Error: execution terminated"
+        },
+        {
+          "url": "https://www.amazon.com/s?k=usb-c+hub#inline-script-146",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

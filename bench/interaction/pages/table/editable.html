@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editable cells</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
+  td.editable { cursor: pointer; }
+  td input { width: 8rem; }
+</style>
+</head>
+<body>
+<h1>Double-click a quantity to edit</h1>
+
+<p>Status: <span id="edit-status">idle</span></p>
+<table>
+  <thead><tr><th>SKU</th><th>Quantity</th></tr></thead>
+  <tbody>
+    <tr><td>SKU-100</td><td class="editable" id="qty-1">10</td></tr>
+    <tr><td>SKU-200</td><td class="editable" id="qty-2">25</td></tr>
+    <tr><td>SKU-300</td><td class="editable" id="qty-3">7</td></tr>
+  </tbody>
+</table>
+
+<script>
+  document.querySelectorAll("td.editable").forEach((td) => {
+    td.addEventListener("dblclick", () => {
+      if (td.querySelector("input")) return;
+      const old = td.textContent;
+      td.textContent = "";
+      const input = document.createElement("input");
+      input.id = td.id + "-input";
+      input.value = old;
+      td.appendChild(input);
+      input.focus();
+      document.getElementById("edit-status").textContent = "editing:" + td.id;
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          td.textContent = input.value;
+          document.getElementById("edit-status").textContent = `saved:${td.id}=${input.value}`;
+        } else if (e.key === "Escape") {
+          td.textContent = old;
+          document.getElementById("edit-status").textContent = "cancelled";
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

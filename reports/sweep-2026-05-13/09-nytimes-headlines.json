@@ -1,0 +1,393 @@
+{
+  "task": {
+    "id": "09-nytimes-headlines",
+    "title": "NYTimes home: enumerate headlines, click into top article, read first paragraph",
+    "description": "News content site with PJAX-style routing."
+  },
+  "startedAt": "2026-05-14T05:37:26.283Z",
+  "durationMs": 24694,
+  "status": "pass",
+  "finalUrl": "https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.nytimes.com/",
+      "status": "pass",
+      "durationMs": 9039,
+      "details": {
+        "finalUrl": "https://www.nytimes.com/",
+        "title": "The New York Times - Breaking News, US News, World News and Videos",
+        "textLength": 9207,
+        "interactables": 194,
+        "links": 146,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page title contains NYTimes",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Collect first 8 headline anchors with hrefs",
+      "status": "pass",
+      "durationMs": 18,
+      "details": {
+        "preview": {
+          "length": 8,
+          "sample": [
+            {
+              "href": "https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china",
+              "text": "China’s Xi Warns Trump on Taiwan at Beijing Summit"
+            },
+            {
+              "href": "https://www.nytimes.com/2026/05/13/world/asia/xi-trump-china-us-taiwan-iran.html",
+              "text": "Why Xi Doesn’t Need a Deal With Trump"
+            },
+            {
+              "href": "https://www.nytimes.com/2026/05/13/us/politics/china-visits-nixon-to-trump.html",
+              "text": "The China Gambit: From Nixon to Trump"
+            }
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click the first dated-article anchor",
+      "status": "pass",
+      "durationMs": 15166,
+      "details": {
+        "finalUrl": "https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china",
+        "interactables": 154,
+        "textLength": 18917,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "URL now contains dated article path",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Scroll into the article body",
+      "status": "pass",
+      "durationMs": 321,
+      "details": {
+        "finalUrl": "https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china",
+        "interactables": 154,
+        "textLength": 18917,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Extract article H1 + first paragraph",
+      "status": "pass",
+      "durationMs": 121,
+      "details": {
+        "preview": {
+          "headline": "Live Updates: China’s Xi Warns Trump on Taiwan at Beijing Summit",
+          "first_paragraph": "Beijing1:28 p.m. May 14"
+        }
+      }
+    }
+  ],
+  "captures": {
+    "headlines": [
+      {
+        "href": "https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china",
+        "text": "China’s Xi Warns Trump on Taiwan at Beijing Summit"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/13/world/asia/xi-trump-china-us-taiwan-iran.html",
+        "text": "Why Xi Doesn’t Need a Deal With Trump"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/13/us/politics/china-visits-nixon-to-trump.html",
+        "text": "The China Gambit: From Nixon to Trump"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/13/world/asia/trump-xi-summit-people-culture.html",
+        "text": "As Their Leaders Meet, American and Chinese People Are Drifting Apart"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/11/world/middleeast/economic-woes-trump-iran-truce.html",
+        "text": "U.S.-Iran Talks"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/09/world/middleeast/israel-strikes-lebanon-ceasefire.html",
+        "text": "Cease-Fire in Lebanon"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/09/world/middleeast/strait-hormuz-ships-blockade-us-iran.html",
+        "text": "Strait of Hormuz"
+      },
+      {
+        "href": "https://www.nytimes.com/2026/05/13/us/politics/gen-caine-trump-iran-war.html",
+        "text": "Gen. Caine’s Silence on Iran War Leaves Questions About Military Strategy"
+      }
+    ],
+    "article_lead": {
+      "headline": "Live Updates: China’s Xi Warns Trump on Taiwan at Beijing Summit",
+      "first_paragraph": "Beijing1:28 p.m. May 14"
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "Error: Fides Wrapper: No valid GPP string value was found. GPP CMP will not be loaded.\n    at p (https://www.nytimes.com/:2:1830)\n    at r (https://www.nytimes.com/:2:873)\n    at https://www.nytimes.com/:2:2126\n    at https://www.nytimes.com/:2:2344"
+        },
+        {
+          "level": "warn",
+          "message": "limitedAds is not set, defaulting to false"
+        },
+        {
+          "level": "warn",
+          "message": "userinfo data unavailable"
+        },
+        {
+          "level": "warn",
+          "message": "<WeatherModules> was created with unknown prop 'useFallbackModules'"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/pool-0.2.46-SMe7ghvI.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/pool-0.2.46-SMe7ghvI.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/video-feed-0.2.46-B7WXkZgX.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/video-feed-0.2.46-B7WXkZgX.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js:1:161"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js:1:1"
+        }
+      ],
+      "pendingResources": [
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://static01.nyt.com/projects/weather/weather-bots/home-screen-module/homepage.json",
+          "startedAt": 1778737048248,
+          "startedPerf": 1206.4,
+          "elapsedMs": 7074
+        },
+        {
+          "id": 9,
+          "type": "Fetch",
+          "url": "https://gum.criteo.com/sid/json?origin=prebid&topUrl=https%3A%2F%2Fwww.nytimes.com%2F&domain=www.nytimes.com&bundle=hPW1WV9MVm1jcFY3UUs4d09QSmlJUjVxUk5oUDlibUdsRnkzeTJUYlNwd2JHMFQ3bzFweDZ2SGFDV0lFb055dHRHOEtpUmJBMktRbjM4YVFkenJxNVZZMTk3U1ZESVlPeEZJeHNQTDRLZ1pNVkxaQ3JucEpsQkRiOEhNamxTVkpCcHdickJVM2VCR01zc2pnajU5N1hHMDFzeXclM0QlM0Q&cw=1&lsw=1&gpp_sid=",
+          "startedAt": 1778737052439,
+          "startedPerf": 5397.4,
+          "elapsedMs": 2883
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 7,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 6,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "Error: Fides Wrapper: No valid GPP string value was found. GPP CMP will not be loaded.\n    at p (https://www.nytimes.com/:2:1830)\n    at r (https://www.nytimes.com/:2:873)\n    at https://www.nytimes.com/:2:2126\n    at https://www.nytimes.com/:2:2344"
+        },
+        {
+          "level": "warn",
+          "message": "limitedAds is not set, defaulting to false"
+        },
+        {
+          "level": "warn",
+          "message": "userinfo data unavailable"
+        },
+        {
+          "level": "warn",
+          "message": "<WeatherModules> was created with unknown prop 'useFallbackModules'"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/pool-0.2.46-SMe7ghvI.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/pool-0.2.46-SMe7ghvI.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/video-feed-0.2.46-B7WXkZgX.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/video-feed-0.2.46-B7WXkZgX.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js:1:161"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js:1:1"
+        }
+      ],
+      "pendingResources": [
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://static01.nyt.com/projects/weather/weather-bots/home-screen-module/homepage.json",
+          "startedAt": 1778737048248,
+          "startedPerf": 1206.4,
+          "elapsedMs": 7079
+        },
+        {
+          "id": 9,
+          "type": "Fetch",
+          "url": "https://gum.criteo.com/sid/json?origin=prebid&topUrl=https%3A%2F%2Fwww.nytimes.com%2F&domain=www.nytimes.com&bundle=hPW1WV9MVm1jcFY3UUs4d09QSmlJUjVxUk5oUDlibUdsRnkzeTJUYlNwd2JHMFQ3bzFweDZ2SGFDV0lFb055dHRHOEtpUmJBMktRbjM4YVFkenJxNVZZMTk3U1ZESVlPeEZJeHNQTDRLZ1pNVkxaQ3JucEpsQkRiOEhNamxTVkpCcHdickJVM2VCR01zc2pnajU5N1hHMDFzeXclM0QlM0Q&cw=1&lsw=1&gpp_sid=",
+          "startedAt": 1778737052439,
+          "startedPerf": 5397.4,
+          "elapsedMs": 2888
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 7,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 6,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "Error: Fides Wrapper: No valid GPP string value was found. GPP CMP will not be loaded.\n    at p (https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china:2:1830)\n    at r (https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china:2:873)\n    at https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china:2:2126\n    at https://www.nytimes.com/live/2026/05/13/world/trump-xi-summit-china:2:2344"
+        },
+        {
+          "level": "warn",
+          "message": "limitedAds is not set, defaulting to false"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/player-sMrgdKm3.js:1:161"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/cover-0.2.46-eIyWpkVZ.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/poster-0.2.46-BD0KgO-6.js:1:1"
+        },
+        {
+          "url": "https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js",
+          "message": "Uncaught SyntaxError: Cannot use import statement outside a module\n    at https://static01.nyt.com/video-static/betamax/overlay-controls-0.2.46-B66aOABk.js:1:1"
+        },
+        {
+          "url": "https://www.nytimes.com/vi-assets/static-assets/main-eabe1bb74fa8cf3ab8c8.js",
+          "message": "Uncaught Error: execution terminated"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 5,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

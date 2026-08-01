@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filterable table</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  table { border-collapse: collapse; margin-top: 0.75rem; }
+  th, td { border: 1px solid #999; padding: 0.4rem 0.8rem; }
+</style>
+</head>
+<body>
+<h1>Filter rows</h1>
+
+<input id="filter" type="text" placeholder="Filter produce…">
+<p><span id="count">8</span> visible</p>
+<table>
+  <thead><tr><th>Item</th><th>Kind</th></tr></thead>
+  <tbody id="tbody">
+    <tr><td>apple</td><td>fruit</td></tr>
+    <tr><td>apricot</td><td>fruit</td></tr>
+    <tr><td>banana</td><td>fruit</td></tr>
+    <tr><td>grape</td><td>fruit</td></tr>
+    <tr><td>carrot</td><td>vegetable</td></tr>
+    <tr><td>celery</td><td>vegetable</td></tr>
+    <tr><td>pepper</td><td>vegetable</td></tr>
+    <tr><td>squash</td><td>vegetable</td></tr>
+  </tbody>
+</table>
+<p id="empty" hidden>No matches</p>
+
+<script>
+  const input = document.getElementById("filter");
+  const rows = [...document.querySelectorAll("#tbody tr")];
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const tr of rows) {
+      const hit = tr.cells[0].textContent.toLowerCase().includes(q);
+      tr.hidden = !hit;
+      if (hit) shown += 1;
+    }
+    document.getElementById("count").textContent = String(shown);
+    document.getElementById("empty").hidden = shown !== 0;
+  });
+</script>
+</body>
+</html>

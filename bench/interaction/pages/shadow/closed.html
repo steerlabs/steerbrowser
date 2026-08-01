@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Closed shadow roots</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  x-secret { display: inline-block; }
+  x-pin { display: inline-block; margin-left: 2rem; }
+</style>
+</head>
+<body>
+<h1>Closed shadow roots</h1>
+<p>The internals are unreachable from outside; components reflect state to host attributes.</p>
+
+<x-secret id="secret" count="0"></x-secret>
+<x-pin id="pin"></x-pin>
+
+<script>
+  customElements.define("x-secret", class extends HTMLElement {
+    constructor() {
+      super();
+      // Closed root: this.shadowRoot must stay null for outsiders.
+      const r = this.attachShadow({ mode: "closed" });
+      r.innerHTML = `<button style="width:160px;height:70px;cursor:pointer">secret +1</button>`;
+      r.querySelector("button").addEventListener("click", () => {
+        this.setAttribute("count", String(Number(this.getAttribute("count") || 0) + 1));
+      });
+    }
+  });
+
+  customElements.define("x-pin", class extends HTMLElement {
+    constructor() {
+      super();
+      // delegatesFocus: focusing/clicking the host lands focus on the input.
+      const r = this.attachShadow({ mode: "closed", delegatesFocus: true });
+      r.innerHTML = `<input style="width:160px;height:40px" placeholder="pin (closed shadow)">`;
+      const input = r.querySelector("input");
+      input.addEventListener("input", () => {
+        this.setAttribute("value", input.value);
+      });
+    }
+  });
+</script>
+</body>
+</html>

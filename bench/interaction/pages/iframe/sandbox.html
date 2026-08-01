@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sandboxed iframe</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  iframe { border: 1px solid #999; display: block; }
+</style>
+</head>
+<body>
+<h1>Opaque-origin (sandboxed) iframe</h1>
+<p>Message log: <span id="sout">none</span></p>
+<!-- allow-scripts WITHOUT allow-same-origin -> opaque origin: parent cannot
+     reach the child's DOM; the child talks back only via postMessage. -->
+<iframe id="sframe" sandbox="allow-scripts" src="sandbox-child.html" width="320" height="160"></iframe>
+<script>
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.type === "sandbox-clicked") {
+      document.getElementById("sout").textContent = "sandbox-clicked:" + e.data.n;
+    }
+  });
+</script>
+</body>
+</html>

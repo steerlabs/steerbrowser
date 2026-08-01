@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Line Graph</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    canvas{border:1px solid #d8deea;border-radius:12px;background:#fff}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Line Graph</h1>
+      <canvas id="line-chart" width="360" height="180"></canvas>
+      <p id="line-status" class="status" data-label="">none</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const canvas = document.querySelector('#line-chart');
+    const ctx = canvas.getContext('2d');
+    const points = [{ x: 40, y: 140, label: 'Jan' }, { x: 120, y: 92, label: 'Feb' }, { x: 200, y: 102, label: 'Mar' }, { x: 280, y: 60, label: 'Apr' }];
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+    ctx.strokeStyle = '#0b5fff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    canvas.addEventListener('pointermove', (event) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const point = points.reduce((best, item) => Math.abs(item.x - x) < Math.abs(best.x - x) ? item : best, points[0]);
+      document.querySelector('#line-status').dataset.label = point.label;
+      document.querySelector('#line-status').textContent = point.label;
+    });
+  })();
+  </script>
+</body>
+</html>

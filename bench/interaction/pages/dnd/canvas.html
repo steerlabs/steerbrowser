@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas drag interactions</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; user-select: none; }
+  .cwrap { position: relative; width: 500px; margin-bottom: 26px; }
+  canvas { border: 1px solid #999; display: block; }
+  .mark { position: absolute; width: 12px; height: 12px; background: #f59e0b; border: 1px solid #92400e; }
+  #pad-start { left: 60px; top: 120px; }
+  #pad-end { left: 400px; top: 120px; }
+  #grab { left: 64px; top: 64px; }
+  #dropspot { left: 374px; top: 154px; }
+</style>
+</head>
+<body>
+<h1>Canvas widgets</h1>
+
+<!-- A: free-draw pad. Press inside the canvas, move, release: a stroke is
+     painted. The two small amber markers are grab/release anchors that sit
+     ON TOP of the canvas; all pointer handling is on document so it does not
+     matter which element the events target. -->
+<div class="cwrap">
+  <canvas id="pad" width="500" height="260"></canvas>
+  <div class="mark" id="pad-start"></div>
+  <div class="mark" id="pad-end"></div>
+</div>
+
+<!-- B: drag the blue square object across the canvas (mouse events +
+     hit-test). #grab sits over the square's center, #dropspot at the
+     destination. Position state lives in window.__SQ. -->
+<div class="cwrap">
+  <canvas id="board" width="500" height="260"></canvas>
+  <div class="mark" id="grab"></div>
+  <div class="mark" id="dropspot"></div>
+</div>
+
+<script>
+  const inside = (x, y, r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+
+  // A: free draw (pointer events)
+  const pad = document.getElementById("pad");
+  const padCtx = pad.getContext && pad.getContext("2d");
+  let drawing = false;
+  document.addEventListener("pointerdown", (e) => {
+    const r = pad.getBoundingClientRect();
+    if (!inside(e.clientX, e.clientY, r) || !padCtx) return;
+    drawing = true;
+    padCtx.strokeStyle = "#dc2626";
+    padCtx.lineWidth = 4;
+    padCtx.beginPath();
+    padCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const r = pad.getBoundingClientRect();
+    padCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+    padCtx.stroke();
+  });
+  document.addEventListener("pointerup", () => { drawing = false; });
+
+  // B: draggable square object (mouse events)
+  const board = document.getElementById("board");
+  const boardCtx = board.getContext && board.getContext("2d");
+  window.__SQ = { x: 40, y: 40, w: 60, h: 60 };
+  const redraw = () => {
+    if (!boardCtx) return;
+    boardCtx.clearRect(0, 0, board.width, board.height);
+    boardCtx.fillStyle = "#2563eb";
+    boardCtx.fillRect(__SQ.x, __SQ.y, __SQ.w, __SQ.h);
+  };
+  redraw();
+  let sqDrag = null;
+  document.addEventListener("mousedown", (e) => {
+    const r = board.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    if (!inside(e.clientX, e.clientY, r)) return;
+    if (x >= __SQ.x && x <= __SQ.x + __SQ.w && y >= __SQ.y && y <= __SQ.y + __SQ.h) {
+      sqDrag = { dx: x - __SQ.x, dy: y - __SQ.y };
+    }
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (!sqDrag) return;
+    const r = board.getBoundingClientRect();
+    __SQ.x = Math.max(0, Math.min(440, e.clientX - r.left - sqDrag.dx));
+    __SQ.y = Math.max(0, Math.min(200, e.clientY - r.top - sqDrag.dy));
+    redraw();
+  });
+  document.addEventListener("mouseup", () => { sqDrag = null; });
+</script>
+</body>
+</html>

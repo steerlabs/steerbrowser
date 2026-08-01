@@ -1,0 +1,175 @@
+{
+  "task": {
+    "id": "05b-stackoverflow-detailed",
+    "title": "StackOverflow: open a known answered question and inspect answer DOM",
+    "description": "Open a stable, well-answered SO question directly so we can root-cause whether the answers selector / DOM is missing because of hydration or because we used the wrong selectors."
+  },
+  "startedAt": "2026-05-10T03:17:22.146Z",
+  "durationMs": 13519,
+  "status": "pass",
+  "finalUrl": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://stackoverflow.com/questions/19669835/which-equals-operator-vs-should-be-used-in-javascript-comparisons",
+      "status": "pass",
+      "durationMs": 13484,
+      "details": {
+        "finalUrl": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835",
+        "title": "How can I edit a file in Linux and add line breaks? - Stack Overflow",
+        "textLength": 9607,
+        "interactables": 190,
+        "links": 157,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page DOM shape: question/answer markers",
+      "status": "pass",
+      "durationMs": 26,
+      "details": {
+        "preview": {
+          "textLen": 9441,
+          "hasQuestionBody": true,
+          "answerNodes": 2,
+          "postLayouts": 4
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Try multiple answer selectors",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": {
+          "div.answer": 2,
+          ".answer": 2,
+          ".js-answer": 2,
+          "[data-answerid]": 2,
+          "div[id^=\"answer-\"]": 2,
+          "#answers .answer": 2,
+          ".answers-list .answer": 0
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Capture vote counts and accepted-answer marker",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": {
+          "acceptedNodes": 3,
+          "voteCells": 3
+        },
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "dom_shape": {
+      "textLen": 9441,
+      "hasQuestionBody": true,
+      "answerNodes": 2,
+      "postLayouts": 4
+    },
+    "selector_counts": {
+      "div.answer": 2,
+      ".answer": 2,
+      ".js-answer": 2,
+      "[data-answerid]": 2,
+      "div[id^=\"answer-\"]": 2,
+      "#answers .answer": 2,
+      ".answers-list .answer": 0
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8",
+          "message": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at readModuleArgs (https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:5:25)\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:10:47\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:16:7"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-16",
+          "message": "TypeError: Cannot read properties of undefined (reading 'site')\n    at Object.StackExchange.init (https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:2362)\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-16:1:15"
+        },
+        {
+          "url": "https://stackoverflow.com/Content/Js/sprinkles/you-can-comment-banner.en.js?v=bdec5d37ae84",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 19,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 3,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8",
+          "message": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at readModuleArgs (https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:5:25)\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:10:47\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-8:16:7"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-16",
+          "message": "TypeError: Cannot read properties of undefined (reading 'site')\n    at Object.StackExchange.init (https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:2362)\n    at https://stackoverflow.com/questions/19668379/how-can-i-edit-a-file-in-linux-and-add-line-breaks/19669835#19669835#inline-script-16:1:15"
+        },
+        {
+          "url": "https://stackoverflow.com/Content/Js/sprinkles/you-can-comment-banner.en.js?v=bdec5d37ae84",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 19,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 3,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML5 sortable list (index based)</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #sort-list { list-style: none; margin: 0; padding: 0; width: 220px; }
+  #sort-list li { padding: 10px 12px; margin: 6px 0; background: #e0e7ff; border: 1px solid #818cf8; cursor: grab; user-select: none; }
+</style>
+</head>
+<body>
+<h1>Sortable list (HTML5 dnd, index-based insertion)</h1>
+<!-- Reorder rule is INDEX based (drag down => insert after target, drag up =>
+     insert before target) so the outcome is identical no matter where inside
+     the target the pointer lands. -->
+<ul id="sort-list">
+  <li id="item-1" data-k="1" draggable="true">Alpha</li>
+  <li id="item-2" data-k="2" draggable="true">Bravo</li>
+  <li id="item-3" data-k="3" draggable="true">Charlie</li>
+  <li id="item-4" data-k="4" draggable="true">Delta</li>
+</ul>
+<div>order: <output id="sort-order">1,2,3,4</output></div>
+
+<script>
+  const list = document.getElementById("sort-list");
+  let dragged = null;
+  const items = () => [...list.querySelectorAll("li")];
+  const syncOrder = () => {
+    document.getElementById("sort-order").textContent = items().map((li) => li.dataset.k).join(",");
+  };
+  list.addEventListener("dragstart", (e) => {
+    dragged = e.target.closest("li");
+    e.dataTransfer.setData("text/plain", dragged.id);
+  });
+  list.addEventListener("dragover", (e) => e.preventDefault());
+  list.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const target = e.target.closest("li");
+    if (!dragged || !target || target === dragged) return;
+    const from = items().indexOf(dragged);
+    const to = items().indexOf(target);
+    list.insertBefore(dragged, from < to ? target.nextSibling : target);
+    dragged = null;
+    syncOrder();
+  });
+</script>
+</body>
+</html>

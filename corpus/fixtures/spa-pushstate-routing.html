@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture SPA PushState Routing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .tabs{display:flex;gap:10px;margin-bottom:18px}.tabs button{padding:10px 14px;border:0;border-radius:999px;background:#dbe7ff}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>SPA PushState Routing</h1>
+      <div class="tabs">
+        <button id="tab-overview" type="button">Overview</button>
+        <button id="tab-profile" type="button">Profile</button>
+      </div>
+      <article id="pushstate-view" class="card" data-route="overview">Overview dashboard panel.</article>
+      <p id="pushstate-status" class="status" data-route="overview">overview</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const routes = {
+      '/overview': 'Overview dashboard panel.',
+      '/profile': 'Profile panel rendered from pushState.'
+    };
+    function render(pathname) {
+      const key = pathname === '/profile' ? '/profile' : '/overview';
+      document.querySelector('#pushstate-view').textContent = routes[key];
+      document.querySelector('#pushstate-view').dataset.route = key.slice(1);
+      document.querySelector('#pushstate-status').dataset.route = key.slice(1);
+      document.querySelector('#pushstate-status').textContent = key.slice(1);
+    }
+    document.querySelector('#tab-overview').addEventListener('click', () => { history.pushState({ route: 'overview' }, '', '/overview'); render('/overview'); });
+    document.querySelector('#tab-profile').addEventListener('click', () => { history.pushState({ route: 'profile' }, '', '/profile'); render('/profile'); });
+    window.addEventListener('popstate', () => render(location.pathname));
+    render(location.pathname);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "id": "23-wiktionary",
+  "title": "Wiktionary: look up 'serendipity', read etymology + click into a related word",
+  "description": "Server-rendered MediaWiki sibling site. Cross-article navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://en.wiktionary.org/wiki/serendipity" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm Wiktionary page for serendipity",
+      "expression": "const h = document.querySelector('h1#firstHeading, h1.firstHeading, h1'); return h ? /serendipity/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract etymology text if present",
+      "expression": "const ety = document.querySelector('#Etymology, #Etymology_1'); if (!ety) return null; const next = ety.parentElement && ety.parentElement.nextElementSibling; return next ? (next.textContent || '').trim().slice(0, 320) : null;",
+      "capture": "etymology"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find a definition list entry",
+      "expression": "const li = document.querySelector('ol li, dl dd'); return li ? (li.textContent || '').trim().slice(0, 240) : null;",
+      "capture": "definition_excerpt"
+    },
+    {
+      "op": "act",
+      "description": "Scroll down a bit",
+      "action": { "type": "scroll", "y": 600 },
+      "postWaitMs": 200
+    },
+    {
+      "op": "evaluate",
+      "description": "Find an internal wikilink in the etymology / related word",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /^\\/wiki\\/[a-z]/i.test(h) && !/^\\/wiki\\/[A-Z]/.test(h) && !/Wiktionary:|Help:|Special:|File:|Appendix:|Category:/.test(h)); return Array.from(new Set(a)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "internal_wikilinks"
+    }
+  ]
+}

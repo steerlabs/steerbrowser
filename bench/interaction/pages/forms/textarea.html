@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Textarea</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  textarea { width: 100%; min-height: 6rem; font: inherit; }
+  pre { background: #f4f4f4; padding: 0.75rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Textarea</h1>
+
+<label for="notes">Notes</label>
+<textarea id="notes" placeholder="write notes"></textarea>
+<pre id="notes-echo"></pre>
+<span id="notes-lines">0</span>
+
+<label for="bio">Bio (max 20)</label>
+<textarea id="bio" maxlength="20" placeholder="short bio"></textarea>
+<pre id="bio-echo"></pre>
+<span id="bio-len">0</span>
+
+<script>
+  const notes = document.getElementById("notes");
+  notes.addEventListener("input", () => {
+    document.getElementById("notes-echo").textContent = notes.value;
+    document.getElementById("notes-lines").textContent = String(
+      notes.value === "" ? 0 : notes.value.split("\n").length
+    );
+  });
+
+  const bio = document.getElementById("bio");
+  bio.addEventListener("input", () => {
+    document.getElementById("bio-echo").textContent = bio.value;
+    document.getElementById("bio-len").textContent = String(bio.value.length);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture SPA Link Intercept</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>SPA Link Intercept</h1>
+      <p><a id="intercept-link" href="/reports/quarterly">Open quarterly report</a></p>
+      <article id="intercept-view" class="card" data-page="landing">Landing view.</article>
+      <p id="intercept-status" class="status" data-intercepted="false">landing</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const link = document.querySelector('#intercept-link');
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      history.pushState({ page: 'quarterly' }, '', '/reports/quarterly');
+      document.querySelector('#intercept-view').textContent = 'Quarterly report view opened through click interception.';
+      document.querySelector('#intercept-view').dataset.page = 'quarterly';
+      document.querySelector('#intercept-status').dataset.intercepted = 'true';
+      document.querySelector('#intercept-status').textContent = 'quarterly';
+    });
+  })();
+  </script>
+</body>
+</html>

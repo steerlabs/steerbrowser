@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Tooltip</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .tooltip{display:none;position:absolute;padding:8px 10px;background:#0f172a;color:#fff;border-radius:8px}.tooltip.visible{display:block}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel" style="position:relative;min-height:180px">
+      <h1>Tooltip</h1>
+      <button id="tooltip-target" type="button" style="margin-top:24px">Hover me</button>
+      <div id="tooltip-box" class="tooltip">Helpful tooltip</div>
+    </section>
+  </main>
+  <script>
+(() => {
+    const target = document.querySelector('#tooltip-target');
+    const tooltip = document.querySelector('#tooltip-box');
+    target.addEventListener('pointerover', () => {
+      tooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      tooltip.style.left = rect.left + 'px';
+      tooltip.style.top = (rect.bottom + 8) + 'px';
+      tooltip.dataset.visible = 'true';
+    });
+  })();
+  </script>
+</body>
+</html>

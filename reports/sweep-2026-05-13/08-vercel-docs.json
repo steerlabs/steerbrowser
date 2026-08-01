@@ -1,0 +1,215 @@
+{
+  "task": {
+    "id": "08-vercel-docs",
+    "title": "Vercel docs: navigate, follow a sidebar link to deployments page",
+    "description": "Heavy Next.js SPA. Tests SSR + hydration + client-side routing."
+  },
+  "startedAt": "2026-05-14T05:37:20.081Z",
+  "durationMs": 5906,
+  "status": "pass",
+  "finalUrl": "https://vercel.com/docs/getting-started-with-vercel",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://vercel.com/docs",
+      "status": "pass",
+      "durationMs": 1230,
+      "details": {
+        "finalUrl": "https://vercel.com/docs",
+        "title": "Vercel Documentation",
+        "textLength": 7508,
+        "interactables": 240,
+        "links": 194,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page has a Vercel docs marker",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Find any internal docs anchor in the sidebar",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/docs/getting-started-with-vercel",
+            "/docs/fundamentals",
+            "/docs/frameworks"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click into the first sidebar docs link",
+      "status": "pass",
+      "durationMs": 4634,
+      "details": {
+        "finalUrl": "https://vercel.com/docs/getting-started-with-vercel",
+        "interactables": 265,
+        "textLength": 8355,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "URL changed to a deeper docs route",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Pull H1 of the new page",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": "Getting started with Vercel",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "sidebar_links": [
+      "/docs/getting-started-with-vercel",
+      "/docs/fundamentals",
+      "/docs/frameworks",
+      "/docs/incremental-migration",
+      "/docs/production-checklist"
+    ],
+    "new_page_h1": "Getting started with Vercel"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "%c\n▲\n\n _____ _              _                    _   _             __\n|_   _| |__   ___    / \\   __ _  ___ _ __ | |_(_) ___       / /\n  | | | '_ \\ / _ \\  / _ \\ / _` |/ _ \\ '_ \\| __| |/ __|     / /\n  | | | | | |  __/ / ___ \\ (_| |  __/ | | | |_| | (__     /_/\n  |_| |_| |_|\\___|/_/   \\_\\__, |\\___|_| |_|\\__|_|\\___|    (_)\n                           |___/\n ___        __               _                   _                 _\n|_ _|_ __  / _|_ __ __ _ ___| |_ _ __ _   _  ___| |_ _   _ _ __ ___\n | || '_ \\| |_| '__/ _` / __| __| '__| | | |/ __| __| | | | '__/ _ \\\n | || | | |  _| | | (_| \\__ \\ |_| |  | |_| | (__| |_| |_| | | |  __/\n|___|_| |_|_| |_|  \\__,_|___/\\__|_|   \\__,_|\\___|\\__|\\__,_|_|  \\___|\n  \n\nHello!\n\n- Open Source https://vercel.com/oss\n- Careers https://vercel.com/careers\n- Status https://vercel-status.com\n\n font-family: \"Geist Mono\", monospace; white-space: pre; line-height: 1;"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: InvariantError: Invariant: Expected document.currentScript to be a <script> element. Received null instead. This is a bug in Next.js.\n    at o (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:767)\n    at a (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:1681)\n    at module evaluation (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:109:19191)\n    at W (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:7752)\n    at https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9268\n    at Object.registerChunk (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9285)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "%c\n▲\n\n _____ _              _                    _   _             __\n|_   _| |__   ___    / \\   __ _  ___ _ __ | |_(_) ___       / /\n  | | | '_ \\ / _ \\  / _ \\ / _` |/ _ \\ '_ \\| __| |/ __|     / /\n  | | | | | |  __/ / ___ \\ (_| |  __/ | | | |_| | (__     /_/\n  |_| |_| |_|\\___|/_/   \\_\\__, |\\___|_| |_|\\__|_|\\___|    (_)\n                           |___/\n ___        __               _                   _                 _\n|_ _|_ __  / _|_ __ __ _ ___| |_ _ __ _   _  ___| |_ _   _ _ __ ___\n | || '_ \\| |_| '__/ _` / __| __| '__| | | |/ __| __| | | | '__/ _ \\\n | || | | |  _| | | (_| \\__ \\ |_| |  | |_| | (__| |_| |_| | | |  __/\n|___|_| |_|_| |_|  \\__,_|___/\\__|_|   \\__,_|\\___|\\__|\\__,_|_|  \\___|\n  \n\nHello!\n\n- Open Source https://vercel.com/oss\n- Careers https://vercel.com/careers\n- Status https://vercel-status.com\n\n font-family: \"Geist Mono\", monospace; white-space: pre; line-height: 1;"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: InvariantError: Invariant: Expected document.currentScript to be a <script> element. Received null instead. This is a bug in Next.js.\n    at o (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:767)\n    at a (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:1681)\n    at module evaluation (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:109:19191)\n    at W (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:7752)\n    at https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9268\n    at Object.registerChunk (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9285)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "%c\n▲\n\n__  __                                     _            __\n\\ \\/ /___  __  __   _________ _____       (_)_  _______/ /_\n \\  / __ \\/ / / /  / ___/ __ `/ __ \\     / / / / / ___/ __/\n / / /_/ / /_/ /  / /__/ /_/ / / / /    / / /_/ (__  ) /_\n/_/\\____/\\__,_/   \\___/\\__,_/_/ /_/  __/ /\\__,_/____/\\__/\n         __    _          __  __    /___/\n   _____/ /_  (_)___     / /_/ /_  (_)___  ____ ______\n  / ___/ __ \\/ / __ \\   / __/ __ \\/ / __ \\/ __ `/ ___/\n (__  ) / / / / /_/ /  / /_/ / / / / / / / /_/ (__  )\n/____/_/ /_/_/ .___/   \\__/_/ /_/_/_/ /_/\\__, /____/\n            /_/                         /____/\n  \n\nHello!\n\n- Open Source https://vercel.com/oss\n- Careers https://vercel.com/careers\n- Status https://vercel-status.com\n\n font-family: \"Geist Mono\", monospace; white-space: pre; line-height: 1;"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: InvariantError: Invariant: Expected document.currentScript to be a <script> element. Received null instead. This is a bug in Next.js.\n    at o (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:767)\n    at a (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:1681)\n    at module evaluation (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/1irpjz_oaboty.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:109:19191)\n    at W (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:7752)\n    at https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9268\n    at Object.registerChunk (https://vercel.com/vc-ap-vercel-docs/_next/static/chunks/turbopack-1cy3-yj-qwfjc.js?dpl=dpl_GbU2TppToYxLZoTZnaX3HfH7StGA:2:9285)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

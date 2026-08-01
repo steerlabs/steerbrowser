@@ -1,0 +1,41 @@
+name: Corpus Live Sample
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  live-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1.7.3
+        with:
+          chrome-version: stable
+      - run: npm ci
+      - name: Run live corpus sample
+        run: npx tsx tools/corpus-runner.ts --live-only --limit 50 --report-label ci-live
+        timeout-minutes: 20
+      - name: Generate dashboard
+        run: npx tsx tools/corpus-dashboard.ts
+      - name: Upload reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: corpus-live-report
+          path: |
+            corpus/reports/*.json
+            corpus/dashboard.json
+            corpus/dashboard.html

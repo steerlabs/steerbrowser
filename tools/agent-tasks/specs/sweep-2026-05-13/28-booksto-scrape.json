@@ -1,0 +1,42 @@
+{
+  "id": "28-booksto-scrape",
+  "title": "books.toscrape.com: browse catalog, click into a book, capture price and stock",
+  "description": "Static-HTML training catalog. Tests product-detail navigation and metadata extraction.",
+  "steps": [
+    { "op": "navigate", "url": "https://books.toscrape.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Enumerate the first 5 book titles + prices",
+      "expression": "const books = Array.from(document.querySelectorAll('article.product_pod')).slice(0, 5).map(b => { const t = b.querySelector('h3 a'); const p = b.querySelector('.price_color'); return { title: t ? (t.getAttribute('title') || t.textContent || '').trim() : null, price: p ? (p.textContent || '').trim() : null, href: t ? t.getAttribute('href') : null }; }); return books;",
+      "expect": "non-empty-array",
+      "capture": "catalog"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find the href to the first book detail",
+      "expression": "const a = document.querySelector('article.product_pod h3 a'); return a ? a.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "first_book_href"
+    },
+    {
+      "op": "act",
+      "description": "Click into the first book",
+      "action": { "type": "click", "selector": "article.product_pod h3 a" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL contains /catalogue/",
+      "expression": "return /\\/catalogue\\//.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract product details (title, price, stock, description)",
+      "expression": "const t = document.querySelector('.product_main h1'); const p = document.querySelector('.product_main .price_color'); const s = document.querySelector('.product_main .instock'); const d = document.querySelector('#product_description ~ p'); return { title: t ? (t.textContent || '').trim() : null, price: p ? (p.textContent || '').trim() : null, stock: s ? (s.textContent || '').trim() : null, description: d ? (d.textContent || '').trim().slice(0, 200) : null };",
+      "capture": "product"
+    }
+  ]
+}

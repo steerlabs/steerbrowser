@@ -1,0 +1,13 @@
+[package]
+name = "steer-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+steer-css = { path = "../steer-css" }
+steer-dom = { path = "../steer-dom" }
+steer-font = { path = "../steer-font" }

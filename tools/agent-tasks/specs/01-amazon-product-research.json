@@ -1,0 +1,51 @@
+{
+  "id": "01-amazon-product-research",
+  "title": "Amazon: search 'usb-c hub', click first product, extract title/price/rating",
+  "description": "Realistic shopping research workflow that requires search → list-page extraction → click into product detail page → DOM inspection.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.amazon.com/s?k=usb-c+hub", "timeout": 30000, "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture top 3 result titles from search page",
+      "expression": "return Array.from(document.querySelectorAll('div.s-main-slot div[data-component-type=\"s-search-result\"] h2 span')).slice(0,3).map(n => (n.textContent || '').trim()).filter(Boolean);",
+      "expect": "non-empty-array",
+      "capture": "search_results"
+    },
+    {
+      "op": "evaluate",
+      "description": "Resolve href of first product link",
+      "expression": "const a = document.querySelector('div.s-main-slot div[data-component-type=\"s-search-result\"] a.a-link-normal.s-no-outline, div.s-main-slot div[data-component-type=\"s-search-result\"] h2 a'); return a ? a.href : null;",
+      "expect": "non-empty-string",
+      "capture": "first_product_url"
+    },
+    {
+      "op": "act",
+      "description": "Click first product link",
+      "action": { "type": "click", "selector": "div.s-main-slot div[data-component-type=\"s-search-result\"] h2 a" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Extract product title on detail page",
+      "expression": "const t = document.querySelector('#productTitle'); return t ? (t.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "product_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract price text",
+      "expression": "const p = document.querySelector('span.a-price > span.a-offscreen, #corePriceDisplay_desktop_feature_div span.a-offscreen, #priceblock_ourprice, #price_inside_buybox'); return p ? (p.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "product_price"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract rating text",
+      "expression": "const r = document.querySelector('#acrPopover, span[data-hook=\"rating-out-of-text\"], i.a-icon-star span.a-icon-alt'); return r ? (r.textContent || r.getAttribute('title') || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "product_rating"
+    }
+  ]
+}

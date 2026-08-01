@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Responsive Grid</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid .card{min-height:100px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Responsive Grid</h1>
+      <div id="responsive-grid" class="grid">
+        <div class="card">Alpha</div><div class="card">Bravo</div><div class="card">Charlie</div><div class="card">Delta</div><div class="card">Echo</div><div class="card">Foxtrot</div>
+      </div>
+      <p id="grid-status" class="status">ready</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    function measure() {
+      const cards = [...document.querySelectorAll('#responsive-grid .card')].map((card) => card.getBoundingClientRect());
+      const firstRowTop = cards[0].top;
+      const columns = cards.filter((rect) => Math.abs(rect.top - firstRowTop) < 1).length;
+      document.querySelector('#grid-status').dataset.columns = String(columns);
+    }
+    measure();
+    window.addEventListener('resize', measure);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[package]
+name = "steer-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+node-addon = ["dep:napi", "dep:napi-derive"]
+
+[dependencies]
+anyhow.workspace = true
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+naga = { version = "24", features = ["glsl-in"] }
+napi = { version = "2.16", default-features = false, features = ["napi8"], optional = true }
+napi-derive = { version = "2.16", optional = true }
+once_cell = "1.21"
+png = "0.17"
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+steer-audio = { path = "../steer-audio" }
+steer-canvas2d = { path = "../steer-canvas2d" }
+steer-font = { path = "../steer-font" }
+steer-layout = { path = "../steer-layout" }
+steer-paint = { path = "../steer-paint" }
+
+[build-dependencies]
+napi-build = "2.1"
+
+[dev-dependencies]
+steer-css = { path = "../steer-css" }
+steer-dom = { path = "../steer-dom" }

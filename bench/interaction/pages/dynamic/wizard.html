@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-step wizard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  fieldset { max-width: 420px; margin-bottom: 12px; }
+  .err { color: #b91c1c; min-height: 1.2em; }
+  label { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Checkout wizard</h1>
+
+<fieldset id="step1">
+  <legend>Step 1: Account</legend>
+  <label>Name <input id="name" type="text"></label>
+  <label>Email <input id="email" type="email"></label>
+  <p class="err" id="err1"></p>
+  <button id="next1" type="button">Next</button>
+</fieldset>
+
+<fieldset id="step2" hidden>
+  <legend>Step 2: Plan</legend>
+  <label><input id="plan-basic" type="radio" name="plan" value="BASIC"> Basic</label>
+  <label><input id="plan-pro" type="radio" name="plan" value="PRO"> Pro</label>
+  <p class="err" id="err2"></p>
+  <button id="next2" type="button">Next</button>
+</fieldset>
+
+<fieldset id="step3" hidden>
+  <legend>Step 3: Review</legend>
+  <p id="review"></p>
+  <button id="submit" type="button">Place order</button>
+</fieldset>
+
+<p id="summary"></p>
+
+<script>
+  const state = { name: "", email: "", plan: "" };
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+  const step3 = document.getElementById("step3");
+
+  document.getElementById("next1").addEventListener("click", () => {
+    state.name = document.getElementById("name").value.trim();
+    state.email = document.getElementById("email").value.trim();
+    if (!state.name || !state.email) {
+      document.getElementById("err1").textContent = "Name and email are required";
+      return;
+    }
+    document.getElementById("err1").textContent = "";
+    step1.hidden = true;
+    step2.hidden = false;
+  });
+
+  document.getElementById("next2").addEventListener("click", () => {
+    const picked = document.querySelector('input[name="plan"]:checked');
+    if (!picked) {
+      document.getElementById("err2").textContent = "Pick a plan";
+      return;
+    }
+    state.plan = picked.value;
+    document.getElementById("err2").textContent = "";
+    step2.hidden = true;
+    step3.hidden = false;
+    document.getElementById("review").textContent =
+      state.name + " / " + state.email + " / " + state.plan;
+  });
+
+  document.getElementById("submit").addEventListener("click", () => {
+    const btn = document.getElementById("submit");
+    btn.disabled = true;
+    document.getElementById("summary").textContent = "Processing...";
+    // Simulated order-placement request.
+    setTimeout(() => {
+      document.getElementById("summary").textContent =
+        "Order complete: " + state.name + " (" + state.email + ") - plan " + state.plan;
+    }, 500);
+  });
+</script>
+</body>
+</html>

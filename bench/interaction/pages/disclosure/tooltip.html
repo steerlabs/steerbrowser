@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tooltip & Popover</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 40px; }
+  .wrap { position: relative; display: inline-block; margin-right: 32px; }
+  #tip-trigger, #pop-trigger { padding: 8px 14px; cursor: pointer; }
+  #tooltip {
+    display: none; position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%); background: #222; color: #fff;
+    padding: 6px 10px; border-radius: 4px; font-size: 13px; white-space: nowrap;
+    z-index: 5;
+  }
+  #tooltip.visible { display: block; }
+  #popover {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    background: #fff; border: 1px solid #ccc; padding: 12px 14px;
+    border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); min-width: 200px; z-index: 5;
+  }
+  #popover.open { display: block; }
+  #tip-state, #pop-state { margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Tooltip & Popover</h1>
+<div class="wrap">
+  <button type="button" id="tip-trigger" aria-describedby="tooltip">Hover me</button>
+  <div id="tooltip" role="tooltip">Helpful tip text</div>
+</div>
+<div class="wrap">
+  <button type="button" id="pop-trigger" aria-expanded="false" aria-haspopup="dialog">Open popover</button>
+  <div id="popover" role="dialog" aria-label="More info">
+    <p id="pop-body">Popover body content</p>
+    <button type="button" id="pop-close">Close</button>
+  </div>
+</div>
+<p id="tip-state">tooltip=hidden</p>
+<p id="pop-state">popover=closed</p>
+<script>
+  const tip = document.getElementById("tooltip");
+  const tipTrigger = document.getElementById("tip-trigger");
+  const tipState = document.getElementById("tip-state");
+  const pop = document.getElementById("popover");
+  const popTrigger = document.getElementById("pop-trigger");
+  const popState = document.getElementById("pop-state");
+
+  function showTip() {
+    tip.classList.add("visible");
+    tipState.textContent = "tooltip=visible";
+  }
+  function hideTip() {
+    tip.classList.remove("visible");
+    tipState.textContent = "tooltip=hidden";
+  }
+  tipTrigger.addEventListener("mouseenter", showTip);
+  tipTrigger.addEventListener("mouseleave", hideTip);
+  tipTrigger.addEventListener("focus", showTip);
+  tipTrigger.addEventListener("blur", hideTip);
+
+  function setPop(open) {
+    pop.classList.toggle("open", open);
+    popTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+    popState.textContent = open ? "popover=open" : "popover=closed";
+  }
+  popTrigger.addEventListener("click", () => setPop(popTrigger.getAttribute("aria-expanded") !== "true"));
+  document.getElementById("pop-close").addEventListener("click", () => setPop(false));
+</script>
+</body>
+</html>

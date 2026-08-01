@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "suite": "wpt",
+  "revision": "bad12620fb9173a9378f99c4e5a6b2d43d599df1",
+  "requiredAreas": [
+    "timers",
+    "dom",
+    "events",
+    "forms",
+    "fetch",
+    "history",
+    "storage",
+    "csp",
+    "modules"
+  ],
+  "tests": [
+    {
+      "path": "html/webappapis/timers/negative-settimeout.any.js",
+      "area": "timers",
+      "kind": "any",
+      "dependencies": []
+    },
+    {
+      "path": "dom/events/Event-dispatch-order.html",
+      "area": "dom",
+      "kind": "html",
+      "dependencies": []
+    },
+    {
+      "path": "dom/events/Event-defaultPrevented.html",
+      "area": "events",
+      "kind": "html",
+      "dependencies": []
+    },
+    {
+      "path": "html/semantics/forms/the-input-element/input-checkvalidity.html",
+      "area": "forms",
+      "kind": "html",
+      "dependencies": []
+    },
+    {
+      "path": "fetch/api/basic/historical.any.js",
+      "area": "fetch",
+      "kind": "any",
+      "dependencies": []
+    },
+    {
+      "path": "fetch/api/basic/request-head.any.js",
+      "area": "fetch",
+      "kind": "any",
+      "dependencies": []
+    },
+    {
+      "path": "html/browsers/history/the-history-interface/history_pushstate.html",
+      "area": "history",
+      "kind": "html",
+      "dependencies": []
+    },
+    {
+      "path": "webstorage/storage_getitem.window.js",
+      "area": "storage",
+      "kind": "window",
+      "dependencies": []
+    },
+    {
+      "path": "content-security-policy/script-src/scripthash-basic-blocked-error-event.html",
+      "area": "csp",
+      "kind": "html",
+      "timeoutMs": 7000,
+      "dependencies": [
+        "content-security-policy/script-src/support/inline-script-should-be-blocked.js"
+      ]
+    },
+    {
+      "path": "html/semantics/scripting-1/the-script-element/module/imports.html",
+      "area": "modules",
+      "kind": "html",
+      "dependencies": [
+        "html/semantics/scripting-1/the-script-element/module/imports-a.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-b.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-inc-a.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-inc-b.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-inc-ab.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-self.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-self-inner.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-cycle.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-cycle-a.js",
+        "html/semantics/scripting-1/the-script-element/module/imports-cycle-b.js"
+      ]
+    }
+  ]
+}

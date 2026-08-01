@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Accordion</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .accordion button{display:block;width:100%;margin:0 0 8px;padding:12px}.accordion .panel{display:none}.accordion .panel.open{display:block}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel accordion">
+      <h1>Accordion</h1>
+      <button id="accordion-toggle-1" type="button" aria-expanded="false">Billing</button>
+      <div id="accordion-panel-1" class="panel card">Billing settings content.</div>
+      <button id="accordion-toggle-2" type="button" aria-expanded="false">Notifications</button>
+      <div id="accordion-panel-2" class="panel card">Notification schedule content.</div>
+    </section>
+  </main>
+  <script>
+(() => {
+    for (const button of document.querySelectorAll('button[id^="accordion-toggle"]')) {
+      button.addEventListener('click', () => {
+        const index = button.id.split('-').pop();
+        const panel = document.querySelector('#accordion-panel-' + index);
+        const open = !panel.classList.contains('open');
+        panel.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

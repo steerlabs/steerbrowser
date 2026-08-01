@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pagination</title>
+<style>
+  body { font-family: system-ui, sans-serif; }
+  #items li { padding: 4px 0; }
+  .pager { display: flex; gap: 6px; margin-top: 16px; align-items: center; }
+  .pager button { padding: 6px 10px; cursor: pointer; }
+  .pager button[aria-current="page"] { font-weight: 700; background: #333; color: #fff; }
+  #page-label { margin-left: 8px; }
+</style>
+</head>
+<body>
+<h1>Item List</h1>
+<ul id="items"></ul>
+<nav class="pager" aria-label="Pagination">
+  <button type="button" id="page-prev">Prev</button>
+  <button type="button" id="page-1" data-page="1" aria-current="page">1</button>
+  <button type="button" id="page-2" data-page="2">2</button>
+  <button type="button" id="page-3" data-page="3">3</button>
+  <button type="button" id="page-next">Next</button>
+  <span id="page-label">page 1</span>
+</nav>
+<script>
+  const ALL = [
+    "Alpha", "Bravo", "Charlie", "Delta", "Echo",
+    "Foxtrot", "Golf", "Hotel", "India", "Juliet",
+    "Kilo", "Lima", "Mike", "November", "Oscar",
+  ];
+  const PER = 5;
+  let page = 1;
+  const max = Math.ceil(ALL.length / PER);
+  const list = document.getElementById("items");
+  const label = document.getElementById("page-label");
+
+  function render() {
+    const start = (page - 1) * PER;
+    const chunk = ALL.slice(start, start + PER);
+    list.innerHTML = chunk.map((n) => `<li>${n}</li>`).join("");
+    label.textContent = `page ${page}`;
+    document.querySelectorAll(".pager [data-page]").forEach((btn) => {
+      const p = Number(btn.dataset.page);
+      if (p === page) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    document.getElementById("page-prev").disabled = page <= 1;
+    document.getElementById("page-next").disabled = page >= max;
+  }
+  document.getElementById("page-prev").addEventListener("click", () => { if (page > 1) { page--; render(); } });
+  document.getElementById("page-next").addEventListener("click", () => { if (page < max) { page++; render(); } });
+  document.querySelectorAll(".pager [data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => { page = Number(btn.dataset.page); render(); });
+  });
+  render();
+</script>
+</body>
+</html>

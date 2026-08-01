@@ -1,0 +1,184 @@
+{
+  "task": {
+    "id": "04-hackernews-comments-extract",
+    "title": "Hacker News: open front page, click first story comments, extract top 3 comment text",
+    "description": "Real DOM-heavy news site. Tests pagination/anchor links and inline comment extraction."
+  },
+  "startedAt": "2026-05-10T03:27:48.523Z",
+  "durationMs": 2523,
+  "status": "pass",
+  "finalUrl": "https://news.ycombinator.com/item?id=48080587",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://news.ycombinator.com/",
+      "status": "pass",
+      "durationMs": 552,
+      "details": {
+        "finalUrl": "https://news.ycombinator.com/",
+        "title": "Hacker News",
+        "textLength": 3803,
+        "interactables": 230,
+        "links": 229,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture the first story title",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Show HN: Building a web server in assembly to give my life (a lack of) meaning",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve the comments link href for the first story",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "item?id=48080587",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click the comments link of first story",
+      "status": "pass",
+      "durationMs": 1955,
+      "details": {
+        "finalUrl": "https://news.ycombinator.com/item?id=48080587",
+        "interactables": 84,
+        "textLength": 2404,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Confirm we landed on comments page",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract first 3 comment bodies (HN uses div.commtext)",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": {
+          "length": 3,
+          "sample": [
+            "Gave me a warm feeling to know that someone would actually still bother to do th...",
+            "I'm wanting to read this repository as a learning tool, so it'd also be nice to ...",
+            "Thanks, I appreciate it a lot! I tried to comment my code pretty heavily (~3000 ..."
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    }
+  ],
+  "captures": {
+    "front_story_title": "Show HN: Building a web server in assembly to give my life (a lack of) meaning",
+    "comments_href": "item?id=48080587",
+    "comments": [
+      "Gave me a warm feeling to know that someone would actually still bother to do this by hand. I'm not the only one!",
+      "I'm wanting to read this repository as a learning tool, so it'd also be nice to include docs—even AI-generated docs, but obvious I'd prefer docs with your own design notes and decisions—about the arch",
+      "Thanks, I appreciate it a lot! I tried to comment my code pretty heavily (~3000 lines of code, ~1000 lines of comments all together), since this was a learning project for myself in the first place. H"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

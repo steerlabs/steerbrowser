@@ -1,0 +1,9 @@
+[advisories]
+ignore = [
+  # Upstream has no patched release. Steer's RSA-OAEP private operations use
+  # decrypt_blinded and its RSA signing operations use sign_with_rng; keys are
+  # origin-scoped, in-memory Web Crypto material. Remove this exception as soon
+  # as RustCrypto publishes a constant-time replacement.
+  "RUSTSEC-2023-0071",
+]
+informational_warnings = ["unmaintained", "unsound"]

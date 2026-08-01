@@ -1,0 +1,18 @@
+{
+  "label": "timing/raf-cadence.json",
+  "value": {
+    "frameCount": 0,
+    "intervals": [],
+    "maxIntervalMs": 0,
+    "meanIntervalMs": 0,
+    "minIntervalMs": 0,
+    "monotonic": true,
+    "stdDevMs": 0,
+    "uniqueDeltaBuckets": 0
+  },
+  "meta": {
+    "capturedAt": "2026-04-16T18:59:45.938Z",
+    "platform": "darwin",
+    "notes": "Chrome 146 requestAnimationFrame cadence over 60 frames."
+  }
+}

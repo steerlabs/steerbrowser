@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choice: checkboxes</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  fieldset { margin: 12px 0; padding: 8px 12px; }
+  label { display: block; padding: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Checkboxes</h1>
+
+<!-- single checkbox, starts unchecked -->
+<label><input id="news" type="checkbox"> Newsletter</label>
+<span>news: <output id="news-state">off</output></span>
+<script>
+  document.getElementById("news").addEventListener("change", (e) => {
+    document.getElementById("news-state").textContent = e.target.checked ? "on" : "off";
+  });
+</script>
+
+<!-- single checkbox, starts CHECKED (for uncheck) -->
+<label><input id="promo" type="checkbox" checked> Promotional email</label>
+<span>promo: <output id="promo-state">on</output></span>
+<script>
+  document.getElementById("promo").addEventListener("change", (e) => {
+    document.getElementById("promo-state").textContent = e.target.checked ? "on" : "off";
+  });
+</script>
+
+<!-- checkbox toggled via raw click on the input -->
+<label><input id="tos" type="checkbox"> Terms of service</label>
+<span>tos: <output id="tos-state">off</output></span>
+<script>
+  document.getElementById("tos").addEventListener("change", (e) => {
+    document.getElementById("tos-state").textContent = e.target.checked ? "on" : "off";
+  });
+</script>
+
+<!-- checkbox toggled by clicking its associated <label for> -->
+<input id="terms" type="checkbox">
+<label id="terms-label" for="terms">Accept the privacy terms</label>
+<span>terms: <output id="terms-state">off</output></span>
+<script>
+  document.getElementById("terms").addEventListener("change", (e) => {
+    document.getElementById("terms-state").textContent = e.target.checked ? "on" : "off";
+  });
+</script>
+
+<!-- checkbox GROUP with live summary -->
+<fieldset id="fruits">
+  <legend>Fruit</legend>
+  <label><input class="fruit" id="fruit-apple"  type="checkbox" value="apple">  Apple</label>
+  <label><input class="fruit" id="fruit-banana" type="checkbox" value="banana"> Banana</label>
+  <label><input class="fruit" id="fruit-mango"  type="checkbox" value="mango">  Mango</label>
+  <label><input class="fruit" id="fruit-kiwi"   type="checkbox" value="kiwi">   Kiwi</label>
+</fieldset>
+<span>picked: <output id="fruit-summary">none</output> (<output id="fruit-count">0</output>)</span>
+<script>
+  (() => {
+    const boxes = Array.from(document.querySelectorAll("#fruits .fruit"));
+    const sync = () => {
+      const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+      document.getElementById("fruit-summary").textContent = picked.length ? picked.join(",") : "none";
+      document.getElementById("fruit-count").textContent = String(picked.length);
+    };
+    boxes.forEach((b) => b.addEventListener("change", sync));
+  })();
+</script>
+
+<!-- "select all" master checkbox driving a group -->
+<fieldset id="toys">
+  <legend>Toys</legend>
+  <label><input id="toy-all" type="checkbox"> <strong>All toys</strong></label>
+  <label><input class="toy" id="toy-bear" type="checkbox" value="bear"> Bear</label>
+  <label><input class="toy" id="toy-car"  type="checkbox" value="car">  Car</label>
+  <label><input class="toy" id="toy-kite" type="checkbox" value="kite"> Kite</label>
+  <label><input class="toy" id="toy-yoyo" type="checkbox" value="yoyo"> Yo-yo</label>
+</fieldset>
+<span>toys checked: <output id="toy-count">0</output>, master: <output id="toy-master">off</output></span>
+<script>
+  (() => {
+    const master = document.getElementById("toy-all");
+    const toys = Array.from(document.querySelectorAll("#toys .toy"));
+    const sync = (fromMaster) => {
+      if (fromMaster) toys.forEach((t) => { t.checked = master.checked; });
+      const n = toys.filter((t) => t.checked).length;
+      master.checked = n === toys.length;
+      master.indeterminate = n > 0 && n < toys.length;
+      document.getElementById("toy-count").textContent = String(n);
+      document.getElementById("toy-master").textContent =
+        master.indeterminate ? "mixed" : (master.checked ? "on" : "off");
+    };
+    master.addEventListener("change", () => sync(true));
+    toys.forEach((t) => t.addEventListener("change", () => sync(false)));
+  })();
+</script>
+
+</body>
+</html>

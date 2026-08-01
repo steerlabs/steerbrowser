@@ -1,0 +1,126 @@
+# Set of representative public hosts to probe the native TLS/H2 stack.
+# Buckets:
+#   A. Old TLS 1.2-only servers (root cause of "server selected Tls12").
+#   B. Cloudflare-fronted (often closed our handshake last sweep).
+#   C. Big CDN edges that aggressively fingerprint clients.
+#   D. Modern TLS 1.3 vanilla servers (baseline that should pass).
+#   E. SPA hosts referenced in our agent-task sweep.
+
+# === D. baseline modern HTTPS ===
+https://example.com/
+https://example.org/
+https://example.net/
+https://www.iana.org/
+https://www.rfc-editor.org/
+https://duckduckgo.com/
+https://html.duckduckgo.com/
+https://www.bing.com/
+
+# === A. older / TLS 1.2 stragglers ===
+https://httpbin.org/ip
+https://httpbin.org/headers
+https://news.ycombinator.com/
+https://lobste.rs/
+
+# === B. Cloudflare-fronted (common front for modern sites) ===
+https://www.cloudflare.com/
+https://blog.cloudflare.com/
+https://www.npmjs.com/
+https://crates.io/
+https://discord.com/
+https://www.theverge.com/
+https://www.theatlantic.com/
+
+# === C. big-CDN aggressive fingerprinting ===
+https://en.wikipedia.org/wiki/Photosynthesis
+https://www.wikipedia.org/
+https://github.com/
+https://api.github.com/
+https://www.python.org/
+https://docs.python.org/3/
+https://pypi.org/
+https://rubygems.org/
+https://stackoverflow.com/
+https://hn.algolia.com/
+https://www.reuters.com/
+https://www.bbc.com/news
+https://www.cnn.com/
+https://www.nytimes.com/
+https://www.ft.com/
+https://www.theguardian.com/
+https://www.economist.com/
+https://www.bloomberg.com/
+https://www.wsj.com/
+https://www.washingtonpost.com/
+
+# === E. SPA hosts from the agent-task sweep ===
+https://archive.org/
+https://www.imdb.com/title/tt0111161/
+https://react.dev/
+https://nextjs.org/
+https://tailwindcss.com/docs/installation
+https://docs.deno.com/
+https://docs.rs/regex
+https://www.rust-lang.org/
+https://golang.org/
+https://nodejs.org/en
+https://www.djangoproject.com/
+https://flask.palletsprojects.com/
+
+# === broader Web 100: e-commerce, services, social, dev ===
+https://www.amazon.com/
+https://www.ebay.com/
+https://www.etsy.com/
+https://www.aliexpress.com/
+https://www.target.com/
+https://www.walmart.com/
+https://www.bestbuy.com/
+https://www.costco.com/
+https://www.homedepot.com/
+https://www.lowes.com/
+
+https://twitter.com/
+https://www.linkedin.com/
+https://www.reddit.com/
+https://www.facebook.com/
+https://www.instagram.com/
+https://www.youtube.com/
+https://www.tiktok.com/
+https://www.pinterest.com/
+https://www.tumblr.com/
+https://medium.com/
+
+https://www.airbnb.com/
+https://www.booking.com/
+https://www.expedia.com/
+https://www.tripadvisor.com/
+https://www.yelp.com/
+https://www.imdb.com/
+https://www.rottentomatoes.com/
+https://www.netflix.com/
+https://www.spotify.com/
+
+https://www.cloudflare.com/learning/
+https://www.akamai.com/
+https://www.fastly.com/
+https://www.digitalocean.com/
+https://aws.amazon.com/
+https://cloud.google.com/
+https://azure.microsoft.com/
+
+https://developer.mozilla.org/en-US/docs/Web/HTML
+https://web.dev/
+https://caniuse.com/
+https://html.spec.whatwg.org/
+https://www.whatwg.org/
+https://www.w3.org/
+https://www.w3schools.com/
+
+https://www.djangoproject.com/
+https://laravel.com/
+https://rubyonrails.org/
+https://expressjs.com/
+https://fastapi.tiangolo.com/
+https://docs.python.org/
+https://kubernetes.io/
+https://docs.docker.com/

@@ -1,0 +1,11 @@
+[package]
+name = "steer-css"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+rayon = { workspace = true }
+steer-dom = { path = "../steer-dom" }

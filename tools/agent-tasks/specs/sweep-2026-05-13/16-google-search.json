@@ -1,0 +1,21 @@
+{
+  "id": "16-google-search",
+  "title": "Google: search 'how does photosynthesis work', enumerate top results",
+  "description": "Search-engine landing + SERP rendering.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.google.com/search?q=how+does+photosynthesis+work&hl=en&gl=us", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Document Google's response: real SERP vs enable-JS redirect",
+      "expression": "const url = window.location.href || ''; const t = (document.body && document.body.textContent || '').toLowerCase(); return { url, redirectedToEnableJs: /enablejs/.test(url), hasSerpMarker: /photosynthesis/.test(t), textlen: t.length };",
+      "capture": "google_response"
+    },
+    {
+      "op": "evaluate",
+      "description": "Try to find any organic result link",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || x.href || '').filter(h => /^https?:\\/\\//.test(h) && !/google\\.com|gstatic|googleusercontent/.test(h)); return Array.from(new Set(a)).slice(0, 5);",
+      "capture": "external_anchors"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "task": {
+    "id": "03-mdn-deep-link-and-extract",
+    "title": "MDN: read Array.prototype.reduce, click 'See also', capture next page section",
+    "description": "Documentation reading workflow with mid-document anchor click that triggers SPA-style navigation."
+  },
+  "startedAt": "2026-05-10T02:30:42.538Z",
+  "durationMs": 2895,
+  "status": "pass",
+  "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "status": "pass",
+      "durationMs": 574,
+      "details": {
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+        "title": "Array.prototype.reduce() - JavaScript | MDN",
+        "textLength": 18380,
+        "interactables": 309,
+        "links": 284,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm we're on the reduce reference page",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Extract syntax block",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "const array = [1, 2, 3, 4];\n\n// 0 + 1 + 2 + 3 + 4\nconst initialValue = 0;\nconst sumWithInitial = array.reduce(\n  (accumulator, currentValue) => accumulator + currentValue,\n  initialValue,\n);\n\nconsole.log(sumWithInitial);...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Find anchors in 'See also' section pointing to other Array methods",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+            "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
+            "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Click first Array.map link",
+      "status": "pass",
+      "durationMs": 2301,
+      "details": {
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "interactables": 296,
+        "textLength": 11907,
+        "action": "click"
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Confirm landed on map page",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "syntax_block": "const array = [1, 2, 3, 4];\n\n// 0 + 1 + 2 + 3 + 4\nconst initialValue = 0;\nconst sumWithInitial = array.reduce(\n  (accumulator, currentValue) => accumulator + currentValue,\n  initialValue,\n);\n\nconsole.log(sumWithInitial);\n// Expected output: 10",
+    "see_also_links": [
+      "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
+      "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+      "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce#inline-script-1",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce#inline-script-7",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js:1:19676"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/index.88050de47c563cea.js:2:1"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 3,
+          "failed": 4,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce#inline-script-1",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce#inline-script-7",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js:1:19676"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/index.88050de47c563cea.js:2:1"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 3,
+          "failed": 4,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#inline-script-1",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://transcend-cdn.com/cm/d556c3a1-e57c-4bdf-a490-390a1aebf6dd/airgap.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#inline-script-7",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/runtime.b0746d894b1ea8cc.js:1:19676"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/1111.53dba753dc3eb961.js:2:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/8903.f870aafb338b203a.js:1:1"
+        },
+        {
+          "url": "https://developer.mozilla.org/static/client/index.88050de47c563cea.js",
+          "message": "Uncaught SyntaxError: Unexpected token 'export'\n    at https://developer.mozilla.org/static/client/index.88050de47c563cea.js:2:1"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 3,
+          "failed": 4,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

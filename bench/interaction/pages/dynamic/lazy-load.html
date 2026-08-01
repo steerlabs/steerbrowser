@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lazy-loaded images and content</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  header { position: fixed; top: 0; right: 0; background: #fff; padding: 4px 10px; border: 1px solid #ccc; z-index: 2; font-size: 14px; }
+  #spacer1 { height: 2560px; background: linear-gradient(#fafafa, #eee); }
+  #imgwrap { height: 560px; }
+  #imgwrap img { display: block; width: 200px; height: 150px; margin: 0 0 20px 16px; background: #ddd; }
+  #spacer2 { height: 1680px; background: linear-gradient(#eee, #fafafa); }
+  #lazy-section { min-height: 200px; padding: 16px; }
+  #tail { height: 600px; }
+</style>
+</head>
+<body>
+<header>images loaded: <span id="lazy-count">0</span></header>
+<div id="spacer1">Scroll down for the gallery.</div>
+<div id="imgwrap">
+  <h2 style="height:40px;margin:0 0 20px 16px">Gallery</h2>
+  <div id="lazy-imgs">
+    <img alt="one" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+    <img alt="two" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+    <img alt="three" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+  </div>
+</div>
+<div id="spacer2">Keep scrolling for the report.</div>
+<section id="lazy-section"><em>Report not loaded yet.</em></section>
+<div id="tail"></div>
+<script>
+  let loaded = 0;
+  const imgObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target;
+      if (img.getAttribute("src")) continue;
+      img.src = img.dataset.src;
+      loaded += 1;
+      document.getElementById("lazy-count").textContent = String(loaded);
+      imgObserver.unobserve(img);
+    }
+  });
+  for (const img of document.querySelectorAll("#lazy-imgs img")) imgObserver.observe(img);
+
+  const section = document.getElementById("lazy-section");
+  let sectionRequested = false;
+  const sectionObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || sectionRequested) continue;
+      sectionRequested = true;
+      // Simulated network fetch for the section body.
+      setTimeout(() => {
+        section.innerHTML = "<h2>Lazy content loaded</h2><p>Quarterly report fetched after scroll.</p>";
+        sectionObserver.unobserve(section);
+      }, 200);
+    }
+  });
+  sectionObserver.observe(section);
+</script>
+</body>
+</html>

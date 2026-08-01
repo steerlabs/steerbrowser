@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadow slots</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Slotted light-DOM content</h1>
+
+<x-card id="card">
+  <!-- Light-DOM children, projected through the shadow slot. -->
+  <button id="slot-btn" slot="action" style="padding:0.5rem 1rem">Slotted action</button>
+  <span id="slot-note" slot="action">note</span>
+</x-card>
+
+<script>
+  customElements.define("x-card", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <div style="border:1px solid #999;padding:0.75rem">
+          <slot name="action"></slot>
+          <p>Status: <span id="slot-status">idle</span></p>
+        </div>`;
+      // A click on slotted light-DOM content must propagate through the slot
+      // into the shadow tree (flattened-tree event path).
+      r.querySelector("slot").addEventListener("click", () => {
+        r.getElementById("slot-status").textContent = "clicked-via-slot";
+      });
+    }
+  });
+</script>
+</body>
+</html>

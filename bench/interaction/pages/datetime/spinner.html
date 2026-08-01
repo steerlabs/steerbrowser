@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Number spinners</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  .row { margin-bottom: 1.25rem; }
+</style>
+</head>
+<body>
+<h1>Number spinners with min/max</h1>
+
+<div class="row">
+  <label for="qty">Quantity (0–10, step 2)</label>
+  <input id="qty" type="number" min="0" max="10" step="2" value="4">
+  <span id="qty-echo">4</span>
+</div>
+
+<div class="row">
+  <label for="price">Price (custom buttons, step 0.5)</label>
+  <button id="minus" type="button">−</button>
+  <input id="price" type="number" min="0" max="20" step="0.5" value="5">
+  <button id="plus" type="button">+</button>
+  <span id="price-echo">5</span>
+</div>
+
+<div class="row">
+  <label for="grams">Grams (0–100)</label>
+  <input id="grams" type="number" min="0" max="100">
+  <span id="grams-state">empty</span>
+</div>
+
+<script>
+  const qty = document.getElementById("qty");
+  const syncQty = () => { document.getElementById("qty-echo").textContent = qty.value; };
+  qty.addEventListener("input", syncQty);
+  qty.addEventListener("change", syncQty);
+
+  const price = document.getElementById("price");
+  const syncPrice = () => { document.getElementById("price-echo").textContent = price.value; };
+  price.addEventListener("input", syncPrice);
+  document.getElementById("plus").addEventListener("click", () => { price.stepUp(); syncPrice(); });
+  document.getElementById("minus").addEventListener("click", () => { price.stepDown(); syncPrice(); });
+
+  const grams = document.getElementById("grams");
+  const syncGrams = () => {
+    const s = document.getElementById("grams-state");
+    if (grams.value === "") s.textContent = grams.validity.badInput ? "bad-input" : "empty";
+    else if (grams.validity.rangeOverflow) s.textContent = "too-high";
+    else if (grams.validity.rangeUnderflow) s.textContent = "too-low";
+    else s.textContent = "ok:" + grams.value;
+  };
+  grams.addEventListener("input", syncGrams);
+  grams.addEventListener("change", syncGrams);
+</script>
+</body>
+</html>

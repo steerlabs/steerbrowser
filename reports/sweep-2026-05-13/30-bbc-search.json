@@ -1,0 +1,144 @@
+{
+  "task": {
+    "id": "30-bbc-search",
+    "title": "BBC: navigate to search page, fill query, submit",
+    "description": "Cross-page form interaction on a real news site."
+  },
+  "startedAt": "2026-05-14T05:40:52.859Z",
+  "durationMs": 30767,
+  "status": "pass",
+  "finalUrl": "https://www.bbc.com/search?q=climate+change",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.bbc.com/search?q=climate+change",
+      "status": "pass",
+      "durationMs": 30749,
+      "details": {
+        "finalUrl": "https://www.bbc.com/search?q=climate+change",
+        "title": "BBC",
+        "textLength": 2829,
+        "interactables": 148,
+        "links": 0,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "URL is on /search with our query",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Result anchors enumerated",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/news/articles/cn5p7qqw1z1o",
+            "/news/articles/cq57vxjvdy4o",
+            "/news/articles/cn0wpq7dwwwo"
+          ]
+        }
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Heading visible",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": null
+      }
+    }
+  ],
+  "captures": {
+    "search_results": [
+      "/news/articles/cn5p7qqw1z1o",
+      "/news/articles/cq57vxjvdy4o",
+      "/news/articles/cn0wpq7dwwwo",
+      "/news/videos/cde5586gyjro",
+      "/news/videos/cjep2yqyv47o"
+    ],
+    "h1": null
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "ReferenceError: DocumentType is not defined\n    at Module.eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:131867)\n    at o (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:496)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2569)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2580)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        },
+        {
+          "level": "error",
+          "message": " requirejs error: Load timeout for modules: echo-2.6.0-avi\nhttp://requirejs.org/docs/errors.html#timeout "
+        },
+        {
+          "level": "error",
+          "message": " Something went wrong: echoClient is not available. "
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

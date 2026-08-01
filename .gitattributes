@@ -1,0 +1,3 @@
+# Generated from upstream dependency license texts, some of which intentionally
+# preserve CRLF line endings and trailing spaces. Reproducibility is checked in CI.
+native/THIRD_PARTY_LICENSES.html -whitespace

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SteerBrowser Corpus Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --panel: rgba(255,255,255,0.82);
+      --ink: #1d2c24;
+      --muted: #55665f;
+      --border: rgba(29,44,36,0.14);
+      --good: #1d7a46;
+      --warn: #b87911;
+      --bad: #b13d2f;
+      --accent: #164f7a;
+      --shadow: 0 18px 40px rgba(29, 44, 36, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(22,79,122,0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(177,61,47,0.14), transparent 26%),
+        linear-gradient(180deg, #fbf8f0 0%, var(--bg) 100%);
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    h1, h2, h3, th {
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.8rem);
+      line-height: 0.96;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hero {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1.3fr 0.7fr;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      padding: 20px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hero-metric {
+      display: flex;
+      align-items: end;
+      gap: 18px;
+      margin: 18px 0 10px;
+    }
+    .hero-metric strong {
+      font-size: clamp(3rem, 8vw, 5.8rem);
+      line-height: 0.9;
+    }
+    .hero-metric span {
+      font-size: 1.35rem;
+      color: var(--good);
+    }
+    .meta-grid, .summary-grid, .diff-grid, .chart-wrap, .clusters, .body-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .meta-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      margin-top: 18px;
+    }
+    .meta {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(22,79,122,0.06);
+    }
+    .meta strong {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--ink);
+    }
+    .summary-grid {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .summary-item {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--border);
+    }
+    .summary-item strong {
+      display: block;
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+    }
+    .body-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(29,44,36,0.08);
+    }
+    tr.good td:last-child { color: var(--good); }
+    tr.warn td:last-child { color: var(--warn); }
+    tr.bad td:last-child { color: var(--bad); }
+    .clusters {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .cluster-card .cluster-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+    .cluster-card .count {
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .pill {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22,79,122,0.1);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sites {
+      font-size: 0.92rem;
+    }
+    .diff-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .diff {
+      margin-bottom: 10px;
+    }
+    .diff span {
+      display: block;
+      color: var(--muted);
+    }
+    .regression strong { color: var(--bad); }
+    .improvement strong { color: var(--good); }
+    .priority {
+      display: inline-block;
+      min-width: 2.5ch;
+      margin-right: 10px;
+      color: var(--accent);
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+    }
+    .failure {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.58);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .failure summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto minmax(180px, 260px) 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .failure summary::-webkit-details-marker {
+      display: none;
+    }
+    .failure-body {
+      padding: 0 16px 16px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-family: "Avenir Next Condensed", "Franklin Gothic Medium", sans-serif;
+      letter-spacing: 0.08em;
+    }
+    .status.fail, .status.error { background: rgba(177,61,47,0.12); color: var(--bad); }
+    .status.blocked { background: rgba(184,121,17,0.15); color: var(--warn); }
+    .status.timeout { background: rgba(22,79,122,0.12); color: var(--accent); }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    code {
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      background: rgba(29,44,36,0.06);
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+    @media (max-width: 900px) {
+      .hero, .body-grid, .diff-grid {
+        grid-template-columns: 1fr;
+      }
+      .failure summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <article class="card">
+        <div class="eyebrow">SteerBrowser Compatibility</div>
+        <h1>2/5</h1>
+        <p>Selected report: 2026-04-14.json</p>
+        <div class="hero-metric">
+          <strong>40.0%</strong>
+          <span>↑ +40.0 pts</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta"><strong>2026-04-14</strong><span>Latest run</span></div>
+          <div class="meta"><strong>2026-04-14</strong><span>Compared to</span></div>
+          <div class="meta"><strong>0</strong><span>Regressions</span></div>
+          <div class="meta"><strong>0</strong><span>Improvements</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Run Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-item"><strong>2</strong><span>Pass</span></div>
+          <div class="summary-item"><strong>0</strong><span>Fail</span></div>
+          <div class="summary-item"><strong>0</strong><span>Blocked</span></div>
+          <div class="summary-item"><strong>3</strong><span>Timeout</span></div>
+          <div class="summary-item"><strong>0</strong><span>Error</span></div>
+          <div class="summary-item"><strong>4</strong><span>Categories</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="body-grid">
+      <article class="card">
+        <h2>Category Health</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Total</th>
+              <th>Pass</th>
+              <th>Fail</th>
+              <th>Blocked</th>
+              <th>Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr class="good">
+            <td>developer-tools</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0</td>
+            <td>0</td>
+            <td>100.0%</td>
+          </tr>
+        
+          <tr class="bad">
+            <td>food-restaurant</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0.0%</td>
+          </tr>
+        
+          <tr class="bad">
+            <td>health</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0.0%</td>
+          </tr>
+        
+          <tr class="bad">
+            <td>maps-geo</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0.0%</td>
+          </tr>
+        </tbody>
+        </table>
+      </article>
+      <article class="card chart-wrap">
+        <h2>Trend</h2>
+        <svg viewBox="0 0 640 220" role="img" aria-label="Corpus pass rate trend">
+    <rect width="640" height="220" rx="18" fill="rgba(255,255,255,0.45)" />
+    <line x1="28" y1="186" x2="620" y2="186" stroke="rgba(29,44,36,0.2)" stroke-width="1" />
+    
+      <rect x="37.0" y="77.2" width="130.0" height="108.8" rx="10" fill="#b13d2f" />
+      <text x="102.0" y="71.2" text-anchor="middle" font-size="11" fill="#55665f">64.0%</text>
+      <text x="102.0" y="210" text-anchor="middle" font-size="11" fill="#55665f">04-11</text>
+    
+      <rect x="185.0" y="36.4" width="130.0" height="149.6" rx="10" fill="#b87911" />
+      <text x="250.0" y="30.4" text-anchor="middle" font-size="11" fill="#55665f">88.0%</text>
+      <text x="250.0" y="210" text-anchor="middle" font-size="11" fill="#55665f">04-12</text>
+    
+      <rect x="333.0" y="186.0" width="130.0" height="0.0" rx="10" fill="#b13d2f" />
+      <text x="398.0" y="180.0" text-anchor="middle" font-size="11" fill="#55665f">0.0%</text>
+      <text x="398.0" y="210" text-anchor="middle" font-size="11" fill="#55665f">04-13</text>
+    
+      <rect x="481.0" y="16.0" width="130.0" height="170.0" rx="10" fill="#1d7a46" />
+      <text x="546.0" y="10.0" text-anchor="middle" font-size="11" fill="#55665f">100.0%</text>
+      <text x="546.0" y="210" text-anchor="middle" font-size="11" fill="#55665f">04-14</text>
+    
+  </svg>
+      </article>
+    </section>
+
+    <section style="margin-top: 20px;">
+      <h2>Failure Clusters</h2>
+      <div class="clusters">
+        <article class="card cluster-card">
+          <div class="cluster-head">
+            <div>
+              <h3>timeout</h3>
+              <p>renderer/engine.ts:SCRIPT_VM_TIMEOUT_MS</p>
+            </div>
+            <div class="count">3</div>
+          </div>
+          
+          <p class="sites">cesium-hello-20world-html, medlineplus-medlineplus-gov, opentable-term-san-20francisco</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="body-grid">
+      <article class="card">
+        <h2>Diff</h2>
+        <div class="diff-grid">
+          <div>
+            <h3>Regressions</h3>
+            <ul><li class="empty">No regressions detected.</li></ul>
+          </div>
+          <div>
+            <h3>Improvements</h3>
+            <ul><li class="empty">No improvements detected.</li></ul>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Suggested Actions</h2>
+        <ul>
+        <li>
+          <span class="priority">P1</span>
+          <strong>Raise SCRIPT_VM_TIMEOUT_MS for slow pages in renderer/engine.ts</strong>
+          <span>Would fix 3 sites.</span>
+          <span>cesium-hello-20world-html, medlineplus-medlineplus-gov, opentable-term-san-20francisco</span>
+        </li>
+      </ul>
+      </article>
+    </section>
+
+    <section style="margin-top: 20px;">
+      <h2>Failure Details</h2>
+      
+        <details class="failure">
+          <summary>
+            <span class="status timeout">timeout</span>
+            <span class="id">cesium-hello-20world-html</span>
+            <span class="reason">Timed out after 30000ms</span>
+          </summary>
+          <div class="failure-body">
+            <p><strong>Category:</strong> maps-geo / map-view</p>
+            <p><strong>URL:</strong> https://sandcastle.cesium.com/?src=Hello%20World.html</p>
+            <p><strong>Signals:</strong> text=0, interactables=0, links=0, forms=0, buttons=0</p>
+            <p><strong>Anti-bot:</strong> none</p>
+            
+            <p><strong>Diff label:</strong> ongoing</p>
+          </div>
+        </details>
+      
+        <details class="failure">
+          <summary>
+            <span class="status timeout">timeout</span>
+            <span class="id">medlineplus-medlineplus-gov</span>
+            <span class="reason">Timed out after 30000ms</span>
+          </summary>
+          <div class="failure-body">
+            <p><strong>Category:</strong> health / health-reference</p>
+            <p><strong>URL:</strong> https://medlineplus.gov/</p>
+            <p><strong>Signals:</strong> text=0, interactables=0, links=0, forms=0, buttons=0</p>
+            <p><strong>Anti-bot:</strong> none</p>
+            
+            <p><strong>Diff label:</strong> ongoing</p>
+          </div>
+        </details>
+      
+        <details class="failure">
+          <summary>
+            <span class="status timeout">timeout</span>
+            <span class="id">opentable-term-san-20francisco</span>
+            <span class="reason">Timed out after 30000ms</span>
+          </summary>
+          <div class="failure-body">
+            <p><strong>Category:</strong> food-restaurant / menu-search</p>
+            <p><strong>URL:</strong> https://www.opentable.com/s?term=san%20francisco</p>
+            <p><strong>Signals:</strong> text=0, interactables=0, links=0, forms=0, buttons=0</p>
+            <p><strong>Anti-bot:</strong> none</p>
+            
+            <p><strong>Diff label:</strong> ongoing</p>
+          </div>
+        </details>
+      
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,220 @@
+# Wide native-transport probe: 200+ real-world hosts.
+# Categories cover anti-bot CDNs, TLS 1.2-only stragglers,
+# modern TLS 1.3 baselines, CDN edges, social, e-commerce, news,
+# search, video, payment, dev tooling.
+
+# === reference: HTTP/3-era TLS 1.3 ===
+https://example.com/
+https://example.org/
+https://example.net/
+https://www.iana.org/
+https://www.rfc-editor.org/
+https://www.gnu.org/
+https://www.kernel.org/
+https://www.openssl.org/
+https://www.gstatic.com/
+
+# === TLS 1.2 stragglers ===
+https://httpbin.org/ip
+https://httpbin.org/headers
+https://httpbin.org/redirect-to?url=https%3A%2F%2Fexample.org%2F
+https://news.ycombinator.com/
+https://lobste.rs/
+https://www.gandi.net/
+
+# === CDNs: Cloudflare ===
+https://www.cloudflare.com/
+https://blog.cloudflare.com/
+https://developers.cloudflare.com/
+https://workers.cloudflare.com/
+https://1.1.1.1/
+https://discord.com/
+https://www.npmjs.com/
+https://crates.io/
+https://www.theverge.com/
+https://www.theatlantic.com/
+
+# === CDNs: Akamai (very aggressive fingerprinter) ===
+https://www.akamai.com/
+https://www.adobe.com/
+https://www.apple.com/
+https://www.microsoft.com/
+https://www.intel.com/
+https://www.airbnb.com/
+https://www.disney.com/
+https://www.salesforce.com/
+
+# === CDNs: Fastly ===
+https://www.fastly.com/
+https://www.nytimes.com/
+https://www.shopify.com/
+https://www.kickstarter.com/
+https://www.washingtonpost.com/
+
+# === CDNs: Google GFE (post-ALPS fix) ===
+https://www.google.com/
+https://www.youtube.com/
+https://maps.google.com/
+https://accounts.google.com/
+https://drive.google.com/
+https://docs.google.com/
+https://cloud.google.com/
+https://policies.google.com/
+
+# === Wikipedia + Mozilla ===
+https://en.wikipedia.org/wiki/HTTPS
+https://www.wikipedia.org/
+https://commons.wikimedia.org/
+https://developer.mozilla.org/en-US/docs/Web/HTTP
+https://hg.mozilla.org/
+https://addons.mozilla.org/
+
+# === Source-control ===
+https://github.com/
+https://api.github.com/
+https://gitlab.com/
+https://bitbucket.org/
+https://codeberg.org/
+https://sourceforge.net/
+https://savannah.gnu.org/
+
+# === Dev tooling / docs ===
+https://docs.rs/regex
+https://www.rust-lang.org/
+https://golang.org/
+https://nodejs.org/en
+https://docs.python.org/3/
+https://docs.deno.com/
+https://react.dev/
+https://nextjs.org/
+https://tailwindcss.com/docs/installation
+https://www.djangoproject.com/
+https://laravel.com/
+https://rubyonrails.org/
+https://expressjs.com/
+https://fastapi.tiangolo.com/
+https://kubernetes.io/
+https://docs.docker.com/
+https://www.terraform.io/
+https://helm.sh/
+https://flask.palletsprojects.com/
+https://wasi.dev/
+https://webassembly.org/
+
+# === E-commerce ===
+https://www.amazon.com/
+https://www.ebay.com/
+https://www.etsy.com/
+https://www.aliexpress.com/
+https://www.target.com/
+https://www.walmart.com/
+https://www.bestbuy.com/
+https://www.costco.com/
+https://www.homedepot.com/
+https://www.lowes.com/
+https://www.macys.com/
+https://www.zara.com/
+https://www.uniqlo.com/
+https://www.ikea.com/
+https://www.nike.com/
+https://www.adidas.com/
+
+# === Social / video / messaging ===
+https://twitter.com/
+https://x.com/
+https://www.linkedin.com/
+https://www.reddit.com/
+https://www.facebook.com/
+https://www.instagram.com/
+https://www.tiktok.com/
+https://www.pinterest.com/
+https://www.tumblr.com/
+https://medium.com/
+https://www.snapchat.com/
+https://www.twitch.tv/
+https://www.vimeo.com/
+
+# === Travel ===
+https://www.booking.com/
+https://www.expedia.com/
+https://www.tripadvisor.com/
+https://www.yelp.com/
+https://www.airbnb.com/
+https://www.uber.com/
+https://www.lyft.com/
+
+# === Media ===
+https://www.imdb.com/
+https://www.rottentomatoes.com/
+https://www.netflix.com/
+https://www.spotify.com/
+https://www.bandcamp.com/
+https://www.soundcloud.com/
+https://news.bbc.co.uk/
+https://www.bbc.com/
+https://www.cnn.com/
+https://www.reuters.com/
+https://www.bloomberg.com/
+https://www.wsj.com/
+https://www.ft.com/
+https://www.theguardian.com/
+https://www.economist.com/
+
+# === Search ===
+https://duckduckgo.com/
+https://html.duckduckgo.com/
+https://www.bing.com/
+https://www.qwant.com/
+https://www.startpage.com/
+https://www.ecosia.org/
+https://hn.algolia.com/
+
+# === Cloud providers ===
+https://aws.amazon.com/
+https://cloud.google.com/
+https://azure.microsoft.com/
+https://www.digitalocean.com/
+https://www.linode.com/
+https://www.vultr.com/
+https://www.fastly.com/
+https://www.cloudflare.com/
+
+# === Payment / finance ===
+https://stripe.com/
+https://www.paypal.com/
+https://www.coinbase.com/
+https://www.chase.com/
+https://www.bankofamerica.com/
+https://www.wellsfargo.com/
+
+# === Sites that historically failed JA3/JA4 fingerprinting ===
+https://www.cisco.com/
+https://www.oracle.com/
+https://www.ibm.com/
+https://www.dell.com/
+https://www.hp.com/
+https://www.lenovo.com/
+
+# === HTTP/3-only or QUIC-preferred ===
+https://quic.nginx.org/
+https://www.google.com/intl/en/about/
+
+# === Random international sites for IP geo robustness ===
+https://www.yahoo.co.jp/
+https://www.baidu.com/
+https://www.qq.com/
+https://www.bilibili.com/
+https://www.lemonde.fr/
+https://www.bbc.co.uk/news
+https://www.spiegel.de/
+https://www.repubblica.it/
+https://www.elpais.com/
+https://www.lemonde.fr/
+
+# === Misc heavy SPAs ===
+https://www.figma.com/
+https://app.slack.com/
+https://www.notion.so/
+https://www.dropbox.com/
+https://web.telegram.org/
+https://www.zoom.us/

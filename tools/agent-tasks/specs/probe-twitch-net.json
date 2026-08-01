@@ -1,0 +1,18 @@
+{
+  "id": "probe-twitch-net",
+  "title": "See twitch fetch/network log",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "wait", "ms": 4000 },
+    {
+      "op": "evaluate",
+      "capture": "fetched",
+      "expression": "(()=>{ const out = {}; const perfEntries = (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).map(e=>({name:e.name, duration:Math.round(e.duration), initiator:e.initiatorType})); out.resourceEntries = perfEntries.length; out.gqlEntries = perfEntries.filter(e=>e.name.includes('gql.twitch')||e.name.includes('graphql')).slice(0,10); out.recentEntries = perfEntries.slice(-10); return out; })()"
+    },
+    {
+      "op": "evaluate",
+      "capture": "errs",
+      "expression": "(()=>{ const out = []; for (const k of Object.keys(window)) { try { const v = window[k]; if (v && typeof v === 'object' && v.message && v.stack) out.push({key:k, msg:String(v.message).slice(0,200)}); } catch{} } return { errors: out, hasOnError: !!window.onerror, hasUnhandledRejection: !!window.onunhandledrejection }; })()"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML5 dnd edge cases</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  .row { display: flex; gap: 24px; margin-bottom: 28px; align-items: flex-start; }
+  .chip { display: inline-block; padding: 8px 14px; background: #dbeafe; border: 1px solid #60a5fa; cursor: grab; user-select: none; }
+  .zone { width: 180px; min-height: 70px; border: 2px dashed #888; padding: 8px; user-select: none; }
+  /* outer zone tall, inner zone pinned to the top so the outer's own center
+     is NOT covered by the inner zone */
+  #outer-zone { position: relative; width: 300px; height: 200px; border: 2px dashed #16a34a; padding: 0; }
+  #inner-zone { position: absolute; left: 0; top: 0; width: 120px; height: 60px; border: 2px solid #dc2626; margin: 0; min-height: 0; }
+</style>
+</head>
+<body>
+<h1>HTML5 dnd edge cases</h1>
+
+<!-- widget 1: record first occurrence of each dnd event type -->
+<div class="row">
+  <span class="chip" id="log-item" draggable="true">log item</span>
+  <div class="zone" id="log-zone">event log zone</div>
+  <div>events: <output id="event-log">none</output></div>
+</div>
+
+<!-- widget 2: nested drop zones; inner stops propagation -->
+<div class="row">
+  <span class="chip" id="nest-chip" draggable="true">nest chip</span>
+  <div id="outer-zone">
+    <div id="inner-zone">inner</div>
+    outer
+  </div>
+  <div>landed: <output id="nest-status">none</output></div>
+</div>
+
+<!-- widget 3: a NON-draggable chip; a real browser never starts a drag,
+     so the guard zone must stay untouched -->
+<div class="row">
+  <span class="chip" id="inert-chip">inert chip (not draggable)</span>
+  <div class="zone" id="guard-zone">guard zone</div>
+  <div>guard: <output id="guard-status">none</output></div>
+</div>
+
+<script>
+  // widget 1
+  const seen = [];
+  const record = (type) => {
+    if (!seen.includes(type)) {
+      seen.push(type);
+      document.getElementById("event-log").textContent = seen.join(",");
+    }
+  };
+  const logItem = document.getElementById("log-item");
+  const logZone = document.getElementById("log-zone");
+  logItem.addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", "x");
+    record("dragstart");
+  });
+  logItem.addEventListener("dragend", () => record("dragend"));
+  logZone.addEventListener("dragenter", (e) => { e.preventDefault(); record("dragenter"); });
+  logZone.addEventListener("dragover", (e) => { e.preventDefault(); record("dragover"); });
+  logZone.addEventListener("drop", (e) => { e.preventDefault(); record("drop"); });
+
+  // widget 2
+  document.getElementById("nest-chip").addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", "nest");
+  });
+  const outer = document.getElementById("outer-zone");
+  const inner = document.getElementById("inner-zone");
+  outer.addEventListener("dragover", (e) => e.preventDefault());
+  outer.addEventListener("drop", (e) => {
+    e.preventDefault();
+    document.getElementById("nest-status").textContent = "outer";
+  });
+  inner.addEventListener("dragover", (e) => e.preventDefault());
+  inner.addEventListener("drop", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById("nest-status").textContent = "inner";
+  });
+
+  // widget 3
+  const guard = document.getElementById("guard-zone");
+  guard.addEventListener("dragover", (e) => e.preventDefault());
+  guard.addEventListener("drop", (e) => {
+    e.preventDefault();
+    document.getElementById("guard-status").textContent = "dropped";
+  });
+</script>
+</body>
+</html>

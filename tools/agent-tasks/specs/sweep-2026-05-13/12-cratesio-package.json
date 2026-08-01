@@ -1,0 +1,27 @@
+{
+  "id": "12-cratesio-package",
+  "title": "crates.io: open serde package page, extract metadata",
+  "description": "Tests an SPA-style package registry. crates.io is React/Ember based.",
+  "steps": [
+    { "op": "navigate", "url": "https://crates.io/crates/serde" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title indicates crates.io",
+      "expression": "return /crates\\.io/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Whether the SPA hydrated (body length, ember bootstrap)",
+      "expression": "return { textlen: (document.body && document.body.textContent || '').length, hasEmber: typeof window.Ember !== 'undefined', anchors: document.querySelectorAll('a[href]').length };",
+      "capture": "spa_state"
+    },
+    {
+      "op": "evaluate",
+      "description": "Document the bootstrap result: serde rendered vs SPA placeholder visible",
+      "expression": "const body = (document.body && document.body.textContent || '').toLowerCase(); return { rendered: /serde/.test(body), placeholder: /not able to load/.test(body) || /please make sure your network connection/.test(body) };",
+      "capture": "bootstrap_result"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "05-stackoverflow-question-flow",
+  "title": "StackOverflow: open JS tag, click first question, extract accepted answer snippet",
+  "description": "Tag listing → question detail navigation. Verifies multi-page flow and dynamic vote-count rendering.",
+  "steps": [
+    { "op": "navigate", "url": "https://stackoverflow.com/questions/tagged/javascript" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture first question title",
+      "expression": "const a = document.querySelector('.question-summary .question-hyperlink, .s-post-summary .s-link, h3 a.question-hyperlink'); return a ? (a.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "first_question_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Resolve href of first question",
+      "expression": "const a = document.querySelector('.question-summary .question-hyperlink, .s-post-summary .s-link, h3 a.question-hyperlink'); return a ? a.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "first_question_href"
+    },
+    {
+      "op": "act",
+      "description": "Click first question",
+      "action": { "type": "click", "selector": ".s-post-summary .s-link, h3 a.question-hyperlink, .question-summary .question-hyperlink" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture question body snippet",
+      "expression": "const q = document.querySelector('div.s-prose.js-post-body, div.post-text'); return q ? (q.textContent || '').replace(/\\s+/g,' ').trim().slice(0, 300) : null;",
+      "expect": "non-empty-string",
+      "capture": "question_body"
+    },
+    {
+      "op": "evaluate",
+      "description": "Confirm answers section exists",
+      "expression": "return Boolean(document.querySelector('div.answer, div#answers .answer, [data-answerid]'));",
+      "expect": "truthy"
+    }
+  ]
+}

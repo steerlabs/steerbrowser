@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtualized (windowed) list</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; }
+  #vbox { height: 400px; overflow-y: auto; border: 1px solid #888; width: 420px; }
+  #vrows { position: relative; height: 280000px; } /* 10000 rows x 28px */
+  .vrow { position: absolute; left: 0; right: 0; height: 28px; box-sizing: border-box; padding: 4px 10px; border-bottom: 1px solid #f0f0f0; }
+</style>
+</head>
+<body>
+<h1>10,000 rows (windowed)</h1>
+<p id="vstat">rows ?-?</p>
+<div id="vbox">
+  <div id="vrows"></div>
+</div>
+<script>
+  const TOTAL = 10000;
+  const ROW_H = 28;
+  const vbox = document.getElementById("vbox");
+  const vrows = document.getElementById("vrows");
+  function render() {
+    const st = vbox.scrollTop;
+    const start = Math.max(0, Math.floor(st / ROW_H) - 5);
+    const end = Math.min(TOTAL - 1, start + 25);
+    let html = "";
+    for (let i = start; i <= end; i++) {
+      html += '<div class="vrow" data-idx="' + i + '" style="top:' + (i * ROW_H) + 'px">Row ' + i + "</div>";
+    }
+    vrows.innerHTML = html;
+    document.getElementById("vstat").textContent = "rows " + start + "-" + end;
+  }
+  vbox.addEventListener("scroll", render);
+  render();
+</script>
+</body>
+</html>

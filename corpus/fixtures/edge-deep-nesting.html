@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Deep Nesting</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel"><h1>Deep Nesting</h1><div id="nest-root"></div><p id="nest-status" class="status" data-depth="0">0</p></section>
+  </main>
+  <script>
+(() => {
+    let html = '<div class="level" data-depth="1">';
+    for (let i = 2; i <= 50; i += 1) html += '<div class="level" data-depth="' + i + '">';
+    html += '<button id="deep-target" type="button">Deep target</button>';
+    for (let i = 50; i >= 1; i -= 1) html += '</div>';
+    document.querySelector('#nest-root').innerHTML = html;
+    document.querySelector('#deep-target').addEventListener('click', () => {
+      document.querySelector('#nest-status').dataset.depth = '50';
+      document.querySelector('#nest-status').textContent = '50';
+    });
+  })();
+  </script>
+</body>
+</html>

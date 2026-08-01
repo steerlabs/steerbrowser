@@ -1,0 +1,12 @@
+[package]
+name = "steer-dom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+html5ever = "0.38"
+markup5ever_rcdom = "0.38"

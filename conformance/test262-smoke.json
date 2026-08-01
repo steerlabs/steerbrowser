@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "suite": "test262",
+  "revision": "b363f29d3c43c626dc852744ad64a0b48a003693",
+  "requiredAreas": [
+    "promises",
+    "classes",
+    "modules",
+    "errors"
+  ],
+  "tests": [
+    {
+      "path": "test/built-ins/Promise/resolve/resolve-thenable.js",
+      "area": "promises",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/built-ins/Promise/all/S25.4.4.1_A8.2_T1.js",
+      "area": "promises",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/statements/class/scope-name-lex-close.js",
+      "area": "classes",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/statements/class/method-length-dflt.js",
+      "area": "classes",
+      "includes": [
+        "propertyHelper.js"
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/statements/class/private-non-static-setter-static-getter-early-error.js",
+      "area": "classes",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/module-code/parse-export-empty.js",
+      "area": "modules",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/module-code/eval-rqstd-order.js",
+      "area": "modules",
+      "includes": [
+        "fnGlobalObject.js"
+      ],
+      "dependencies": [
+        "test/language/module-code/eval-rqstd-order-1_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-2_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-3_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-4_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-5_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-6_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-7_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-8_FIXTURE.js",
+        "test/language/module-code/eval-rqstd-order-9_FIXTURE.js"
+      ]
+    },
+    {
+      "path": "test/language/module-code/parse-err-return.js",
+      "area": "modules",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/statements/try/optional-catch-binding.js",
+      "area": "errors",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/language/statements/try/cptn-finally-from-catch.js",
+      "area": "errors",
+      "includes": [],
+      "dependencies": []
+    },
+    {
+      "path": "test/built-ins/Error/prototype/toString/invalid-receiver.js",
+      "area": "errors",
+      "includes": [],
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "task": {
+    "id": "11-stackoverflow-q",
+    "title": "Stack Overflow: open canonical 'How do I check if an element is hidden' Q, read answers",
+    "description": "Server-rendered Q&A page. Tests deep-link landing + answer enumeration."
+  },
+  "startedAt": "2026-05-14T05:38:10.943Z",
+  "durationMs": 26842,
+  "status": "pass",
+  "finalUrl": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+      "status": "pass",
+      "durationMs": 26434,
+      "details": {
+        "finalUrl": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+        "title": "javascript - How do I check if an element is hidden in jQuery? - Stack Overflow",
+        "textLength": 37430,
+        "interactables": 917,
+        "links": 499,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 17,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Question title visible (prefer .question-hyperlink, fallback to first non-empty h1)",
+      "status": "pass",
+      "durationMs": 8,
+      "details": {
+        "preview": "How do I check if an element is hidden in jQuery?",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Question body length",
+      "status": "pass",
+      "durationMs": 78,
+      "details": {
+        "preview": 133
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Scroll down past question into answers",
+      "status": "pass",
+      "durationMs": 283,
+      "details": {
+        "finalUrl": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery",
+        "interactables": 917,
+        "textLength": 37430,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Count answers present (simple selector to avoid V8 wedge on heavy DOM)",
+      "status": "pass",
+      "durationMs": 11,
+      "details": {
+        "preview": 30,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Top answer first 200 chars",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "preview": "Since the question refers to a single element, this code might be more suitable:\n// Checks CSS content for display:[none|block], ignores visibility:[true|false]\n$(element).is(\":visible\");\n\n// The same works with hidden\n$...",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "question_title": "How do I check if an element is hidden in jQuery?",
+    "question_body_len": 133,
+    "answer_count": 30,
+    "top_answer_excerpt": "Since the question refers to a single element, this code might be more suitable:\n// Checks CSS content for display:[none|block], ignores visibility:[true|false]\n$(element).is(\":visible\");\n\n// The same works with hidden\n$(element).is(\":hidde"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "prebid-load.js loaded successfully."
+        },
+        {
+          "level": "log",
+          "message": "%craven%c Raven v1.20.0-69wxiu background-color:#000;margin-left:1px;padding:1px 3px;font-size:0.75em;color:#ffffff; font-size:0.9em;"
+        },
+        {
+          "level": "warn",
+          "message": "jQuery.Deferred exception: name is not defined ReferenceError: name is not defined\n    at h.initialize (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:21037)\n    at new h (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:16495)\n    at Object.init (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:48258)\n    at https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery:2:58\n    at c (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:25304)\n    at Object.fireWith [as resolveWith] (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:26053)\n    at Object.s.<computed> [as resolve] (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:28021)\n    at https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:6374\n    at https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:11695\n    at c (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:25304) "
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 14,
+          "type": "Fetch",
+          "url": "https://geo.aditude.io/raven",
+          "startedAt": 1778737116272,
+          "startedPerf": 24904.5,
+          "elapsedMs": 1106
+        },
+        {
+          "id": 15,
+          "type": "script",
+          "url": "https://stackoverflow.com/Content/Js/post-validation.en.js?v=44d59ccfc490",
+          "startedAt": 1778737116274,
+          "startedPerf": 24906.5,
+          "elapsedMs": 1104
+        },
+        {
+          "id": 16,
+          "type": "script",
+          "url": "https://stackoverflow.com/Content/Js/highlightjs-loader.en.js?v=41dd0ff14471",
+          "startedAt": 1778737117277,
+          "startedPerf": 25909.5,
+          "elapsedMs": 101
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 19,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "prebid-load.js loaded successfully."
+        },
+        {
+          "level": "log",
+          "message": "%craven%c Raven v1.20.0-69wxiu background-color:#000;margin-left:1px;padding:1px 3px;font-size:0.75em;color:#ffffff; font-size:0.9em;"
+        },
+        {
+          "level": "warn",
+          "message": "jQuery.Deferred exception: name is not defined ReferenceError: name is not defined\n    at h.initialize (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:21037)\n    at new h (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:16495)\n    at Object.init (https://stackoverflow.com/Content/Js/full-anon.en.js?v=1184f324f5d2, <anonymous>:1:48258)\n    at https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery:2:58\n    at c (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:25304)\n    at Object.fireWith [as resolveWith] (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:26053)\n    at Object.s.<computed> [as resolve] (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:28021)\n    at https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:6374\n    at https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:11695\n    at c (https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js:2:25304) "
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 14,
+          "type": "Fetch",
+          "url": "https://geo.aditude.io/raven",
+          "startedAt": 1778737116272,
+          "startedPerf": 24904.5,
+          "elapsedMs": 1123
+        },
+        {
+          "id": 15,
+          "type": "script",
+          "url": "https://stackoverflow.com/Content/Js/post-validation.en.js?v=44d59ccfc490",
+          "startedAt": 1778737116274,
+          "startedPerf": 24906.5,
+          "elapsedMs": 1121
+        },
+        {
+          "id": 16,
+          "type": "script",
+          "url": "https://stackoverflow.com/Content/Js/highlightjs-loader.en.js?v=41dd0ff14471",
+          "startedAt": 1778737117277,
+          "startedPerf": 25909.5,
+          "elapsedMs": 118
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 19,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

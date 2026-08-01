@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live search filter</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 4px 8px; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+<h1>Pantry search</h1>
+<input id="search" type="search" placeholder="filter produce">
+<p>Fruits (<span id="fruit-count">8</span>)</p>
+<ul id="fruit-list"></ul>
+<p id="no-fruit" hidden>No matching fruit</p>
+<p>Vegetables (<span id="veg-count">8</span> visible)</p>
+<ul id="veg-list"></ul>
+<script>
+  const FRUITS = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape", "Mango", "Peach"];
+  const VEGGIES = ["Carrot", "Celery", "Corn", "Kale", "Leek", "Onion", "Pea", "Potato"];
+  const fruitList = document.getElementById("fruit-list");
+  const vegList = document.getElementById("veg-list");
+  for (const v of VEGGIES) {
+    const li = document.createElement("li");
+    li.textContent = v;
+    vegList.appendChild(li);
+  }
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    // Fruits: re-render the list from scratch (framework style).
+    const matches = FRUITS.filter((f) => f.toLowerCase().includes(q));
+    fruitList.innerHTML = matches.map((f) => "<li>" + f + "</li>").join("");
+    document.getElementById("fruit-count").textContent = String(matches.length);
+    document.getElementById("no-fruit").hidden = matches.length > 0;
+    // Veggies: keep nodes, toggle [hidden].
+    let visible = 0;
+    for (const li of vegList.children) {
+      const show = li.textContent.toLowerCase().includes(q);
+      li.hidden = !show;
+      if (show) visible += 1;
+    }
+    document.getElementById("veg-count").textContent = String(visible);
+  }
+  render("");
+  document.getElementById("search").addEventListener("input", (e) => render(e.target.value));
+</script>
+</body>
+</html>

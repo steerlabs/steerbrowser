@@ -1,0 +1,51 @@
+{
+  "id": "13-amazon-search",
+  "title": "Amazon: search for wireless mouse, enumerate products, scroll, refine search",
+  "description": "Anti-bot heavy. Tests Amazon's SERP rendering, our DOM extraction, and ability to interact with the search box.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.amazon.com/s?k=wireless+mouse", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title or page has 'mouse'",
+      "expression": "return /mouse/i.test(document.title || '') || /wireless\\s+mouse/i.test(document.body && document.body.textContent || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count product cards on SERP (simpler selector to avoid V8 wedge on huge DOM)",
+      "expression": "return document.querySelectorAll('[data-component-type=\"s-search-result\"]').length;",
+      "capture": "card_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pull first 5 product titles",
+      "expression": "const cards = Array.from(document.querySelectorAll('[data-component-type=\"s-search-result\"], div.s-result-item[data-asin]')).slice(0, 5); return cards.map(c => { const t = c.querySelector('h2 a span, h2 span, [data-cy=\"title-recipe\"] h2 span, .a-text-normal'); return t ? (t.textContent || '').trim().slice(0, 160) : null; }).filter(Boolean);",
+      "capture": "product_titles"
+    },
+    {
+      "op": "act",
+      "description": "Scroll down to load more cards",
+      "action": { "type": "scroll", "y": 1500 },
+      "postWaitMs": 300
+    },
+    {
+      "op": "evaluate",
+      "description": "Count cards after scroll",
+      "expression": "return document.querySelectorAll('[data-component-type=\"s-search-result\"]').length;",
+      "capture": "card_count_post_scroll"
+    },
+    {
+      "op": "act",
+      "description": "Refine search: clear and re-fill the box with 'usb keyboard'",
+      "action": { "type": "fill", "selector": "#twotabsearchtextbox, input[name='field-keywords'], input[type='search']", "value": "usb keyboard", "force": true }
+    },
+    {
+      "op": "evaluate",
+      "description": "Confirm input value is now usb keyboard",
+      "expression": "const i = document.querySelector('#twotabsearchtextbox, input[name=\"field-keywords\"], input[type=\"search\"]'); return i ? i.value : null;",
+      "expect": "non-empty-string",
+      "capture": "refined_value"
+    }
+  ]
+}

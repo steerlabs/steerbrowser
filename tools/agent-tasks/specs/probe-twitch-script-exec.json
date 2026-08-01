@@ -1,0 +1,13 @@
+{
+  "id": "probe-twitch-script-exec",
+  "title": "Did Twitch's bundle actually run?",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "wait", "ms": 4000 },
+    {
+      "op": "evaluate",
+      "capture": "info",
+      "expression": "(()=>{ const out = {}; out.windowKeyCount = Object.keys(window).length; out.steerCount = Object.keys(window).filter(k=>k.startsWith('__steer')).length; out.nonSteerKeys = Object.keys(window).filter(k=>!k.startsWith('__steer') && !['document','console','location','navigator','window','self','top','parent','globalThis','undefined','NaN','Infinity','eval','isNaN','isFinite','parseFloat','parseInt','encodeURIComponent','decodeURIComponent','encodeURI','decodeURI'].includes(k)); out.scripts = Array.from(document.scripts).map(s=>({src:s.src.split('/').pop(), len:(s.textContent||'').length, async:s.async, defer:s.defer})).slice(0,20); out.lastScript = Array.from(document.scripts).slice(-1)[0]?.src; return out; })()"
+    }
+  ]
+}

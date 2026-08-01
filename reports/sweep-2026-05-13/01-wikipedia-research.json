@@ -1,0 +1,233 @@
+{
+  "task": {
+    "id": "01-wikipedia-research",
+    "title": "Wikipedia: research the JavaScript article, scroll, follow a related-article link, fill the search box",
+    "description": "Server-rendered MediaWiki content. Tests: navigation, reading the lead, scrolling, internal-link click, then filling the global search input and submitting it."
+  },
+  "startedAt": "2026-05-14T05:36:13.057Z",
+  "durationMs": 5411,
+  "status": "pass",
+  "finalUrl": "https://en.wikipedia.org/wiki/ECMAScript",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://en.wikipedia.org/wiki/JavaScript",
+      "status": "pass",
+      "durationMs": 442,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/JavaScript",
+        "title": "JavaScript - Wikipedia",
+        "textLength": 66010,
+        "interactables": 1798,
+        "links": 1760,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm we're on the JavaScript article",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Lead paragraph length should be substantial",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": 349,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Count section H2 headings in TOC",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": 14
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Scroll halfway down the article",
+      "status": "pass",
+      "durationMs": 231,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/JavaScript",
+        "interactables": 1798,
+        "textLength": 66010,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Find an internal anchor that leads to ECMAScript article",
+      "status": "pass",
+      "durationMs": 10,
+      "details": {
+        "preview": "/wiki/ECMAScript",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Click the ECMAScript link",
+      "status": "pass",
+      "durationMs": 4663,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/ECMAScript",
+        "interactables": 1152,
+        "textLength": 20437,
+        "action": "click"
+      }
+    },
+    {
+      "index": 8,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Landed on ECMAScript article",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 10,
+      "op": "act",
+      "description": "Fill the Wikipedia search input with 'TypeScript'",
+      "status": "pass",
+      "durationMs": 26,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/ECMAScript",
+        "interactables": 1152,
+        "textLength": 20437,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 11,
+      "op": "evaluate",
+      "description": "Verify search input value was set",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "TypeScript",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "lead_length": 349,
+    "h2_count": 14,
+    "ecmascript_href": "/wiki/ECMAScript",
+    "search_value": "TypeScript"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts",
+        "runtime": {
+          "wedgeCount": 1,
+          "lastWedgeAt": 1778736975766,
+          "staleMs": 2665,
+          "recovered": true
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "probe-twitch-react",
+  "title": "Probe Twitch React state",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    {
+      "op": "evaluate",
+      "capture": "snapshot",
+      "expression": "({ rootChildren: (()=>{ const r=document.querySelector('#root,[data-reactroot],#__next'); return r ? r.children.length : -1; })(), rootHTML0to300: (()=>{ const r=document.querySelector('#root,[data-reactroot],#__next'); return r ? (r.outerHTML||'').slice(0,300) : null; })(), bodyChildren: document.body ? document.body.children.length : 0, bodyHTML0to700: document.body ? document.body.outerHTML.slice(0,700) : '', scriptCount: document.querySelectorAll('script').length, scriptsExternal: Array.from(document.querySelectorAll('script[src]')).map(s=>s.src).slice(0,30), hasReact: !!(window.React || window.__REACT_DEVTOOLS_GLOBAL_HOOK__ || window.__APOLLO_CLIENT__), apolloKeys: Object.keys(window).filter(k=>k.toLowerCase().includes('apollo')||k.toLowerCase().includes('twitch')||k.toLowerCase().includes('store')||k.startsWith('__')).slice(0,30), readyState: document.readyState, location: location.href })"
+    }
+  ]
+}

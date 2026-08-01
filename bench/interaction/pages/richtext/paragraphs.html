@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-paragraph editor</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 42rem; }
+  #editor { border: 1px solid #999; min-height: 6rem; padding: 0.75rem; }
+</style>
+</head>
+<body>
+<h1>Multi-paragraph document</h1>
+
+<div id="editor" contenteditable="true"><p id="p1">alpha paragraph</p><p id="p2">beta paragraph</p></div>
+<p>Blocks: <span id="block-count">2</span></p>
+
+<script>
+  const editor = document.getElementById("editor");
+  editor.addEventListener("input", () => {
+    document.getElementById("block-count").textContent =
+      String(editor.querySelectorAll("p, div, h1, h2").length);
+  });
+  editor.addEventListener("keydown", (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === "b") { e.preventDefault(); document.execCommand("bold"); }
+    else if (k === "a") { e.preventDefault(); document.execCommand("selectAll"); }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "when": "2026-07-26T12:03:44.552Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.14.1",
+    "binary": "native/target/release/steer",
+    "binaryBytes": 90874400,
+    "sampleIntervalMs": 25,
+    "deterministicCore": true,
+    "note": "Core URLs are loopback-only. Optional real-site smoke results are not regression metrics."
+  },
+  "fixture": {
+    "url": "http://127.0.0.1:55046/fixture",
+    "staticUrl": "http://127.0.0.1:55046/static",
+    "title": "Steer lifecycle fixture",
+    "markers": {
+      "static": "STEER_LIFECYCLE_STATIC_2D7F",
+      "ssr": "STEER_LIFECYCLE_SSR_7E3A",
+      "script": "STEER_LIFECYCLE_SCRIPT_1B9C",
+      "microtask": "STEER_LIFECYCLE_MICROTASK_4F2D",
+      "control": "STEER_LIFECYCLE_CONTROL_8A6E"
+    },
+    "requestCount": 16
+  },
+  "processLaunch": {
+    "command": "steer --help",
+    "scope": "OS process launch, dynamic loading, and CLI parsing only; browser runtime is not initialized",
+    "iterations": 5,
+    "elapsedMs": {
+      "samples": [
+        1160.26,
+        5.98,
+        5.23,
+        4.77,
+        4.85
+      ],
+      "min": 4.77,
+      "median": 5.23,
+      "p95": 1160.26,
+      "max": 1160.26
+    }
+  },
+  "directStaticOneShot": {
+    "command": "steer fetch <fixture> --format text",
+    "scope": "end-to-end fresh process: Rust-only scriptless navigation, extraction, stdout, and teardown",
+    "iterations": 5,
+    "elapsedMs": {
+      "samples": [
+        11.39,
+        7.11,
+        6.85,
+        6.97,
+        7.12
+      ],
+      "min": 6.85,
+      "median": 7.11,
+      "p95": 11.39,
+      "max": 11.39
+    },
+    "peakRssMb": {
+      "samples": [
+        15.94,
+        15.77,
+        15.88,
+        15.84,
+        15.8
+      ],
+      "min": 15.77,
+      "median": 15.84,
+      "p95": 15.94,
+      "max": 15.94
+    },
+    "peakRssSource": "/usr/bin/time (darwin)",
+    "allCorrect": true,
+    "lifecycle": {
+      "listenerCheckAddress": "127.0.0.1:8788",
+      "portFreeBefore": true,
+      "listenerStayedClosed": true,
+      "portFreeAfterSettling": true,
+      "preExistingMatchingProcesses": [],
+      "unexpectedBackgroundProcesses": [],
+      "noBackgroundProcess": true,
+      "passed": true
+    },
+    "samples": [
+      {
+        "elapsedMs": 11.39,
+        "peakRssMb": 15.94,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer static lifecycle fixture — http://127.0.0.1:55046/static (HTTP 200)\nreal 0.01\nuser 0.00\nsys 0.00\n            16711680  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1345  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 202  involuntary context switches\n            68373114  instructions retired\n            41777197  cycles elapsed\n             7127520  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "staticContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 90
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 7.11,
+        "peakRssMb": 15.77,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer static lifecycle fixture — http://127.0.0.1:55046/static (HTTP 200)\nreal 0.00\nuser 0.00\nsys 0.00\n            16531456  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1333  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 128  involuntary context switches\n            58018804  instructions retired\n            24408357  cycles elapsed\n             6930888  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "staticContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 90
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 6.85,
+        "peakRssMb": 15.88,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer static lifecycle fixture — http://127.0.0.1:55046/static (HTTP 200)\nreal 0.00\nuser 0.00\nsys 0.00\n            16646144  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1334  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 141  involuntary context switches\n            58101838  instructions retired\n            26165581  cycles elapsed\n             7045576  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "staticContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 90
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 6.97,
+        "peakRssMb": 15.84,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer static lifecycle fixture — http://127.0.0.1:55046/static (HTTP 200)\nreal 0.00\nuser 0.00\nsys 0.00\n            16613376  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1331  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 163  involuntary context switches\n            58649820  instructions retired\n            26394216  cycles elapsed\n             7029216  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "staticContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 90
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 7.12,
+        "peakRssMb": 15.8,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer static lifecycle fixture — http://127.0.0.1:55046/static (HTTP 200)\nreal 0.00\nuser 0.00\nsys 0.00\n            16564224  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1331  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 127  involuntary context switches\n            57700775  instructions retired\n            29498328  cycles elapsed\n             6980064  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "staticContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 90
+        },
+        "listenerClosedAfterRun": true
+      }
+    ]
+  },
+  "directOneShot": {
+    "command": "steer fetch <fixture> --format text",
+    "scope": "end-to-end fresh process: native runtime initialization, local navigation, JavaScript, extraction, stdout, and teardown",
+    "iterations": 5,
+    "elapsedMs": {
+      "samples": [
+        40.3,
+        35.92,
+        33.97,
+        34.51,
+        33.4
+      ],
+      "min": 33.4,
+      "median": 34.51,
+      "p95": 40.3,
+      "max": 40.3
+    },
+    "peakRssMb": {
+      "samples": [
+        53.95,
+        54,
+        53.98,
+        53.95,
+        53.91
+      ],
+      "min": 53.91,
+      "median": 53.95,
+      "p95": 54,
+      "max": 54
+    },
+    "peakRssSource": "/usr/bin/time (darwin)",
+    "allCorrect": true,
+    "lifecycle": {
+      "listenerCheckAddress": "127.0.0.1:8788",
+      "portFreeBefore": true,
+      "listenerStayedClosed": true,
+      "portFreeAfterSettling": true,
+      "preExistingMatchingProcesses": [],
+      "unexpectedBackgroundProcesses": [],
+      "noBackgroundProcess": true,
+      "passed": true
+    },
+    "samples": [
+      {
+        "elapsedMs": 40.3,
+        "peakRssMb": 53.95,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer lifecycle fixture — http://127.0.0.1:55046/fixture (HTTP 200)\nreal 0.03\nuser 0.02\nsys 0.01\n            56573952  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3845  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 393  involuntary context switches\n           475646304  instructions retired\n           187049504  cycles elapsed\n            34507728  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 145
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 35.92,
+        "peakRssMb": 54,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer lifecycle fixture — http://127.0.0.1:55046/fixture (HTTP 200)\nreal 0.03\nuser 0.02\nsys 0.00\n            56623104  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3849  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 378  involuntary context switches\n           438366391  instructions retired\n           157719138  cycles elapsed\n            34589672  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 145
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 33.97,
+        "peakRssMb": 53.98,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer lifecycle fixture — http://127.0.0.1:55046/fixture (HTTP 200)\nreal 0.03\nuser 0.02\nsys 0.00\n            56606720  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3845  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 375  involuntary context switches\n           437738698  instructions retired\n           150951774  cycles elapsed\n            34524088  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 145
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 34.51,
+        "peakRssMb": 53.95,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer lifecycle fixture — http://127.0.0.1:55046/fixture (HTTP 200)\nreal 0.03\nuser 0.02\nsys 0.00\n            56573952  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3844  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 363  involuntary context switches\n           438275983  instructions retired\n           150541104  cycles elapsed\n            34540520  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 145
+        },
+        "listenerClosedAfterRun": true
+      },
+      {
+        "elapsedMs": 33.4,
+        "peakRssMb": 53.91,
+        "exitCode": 0,
+        "signal": null,
+        "stderr": "[steer] Steer lifecycle fixture — http://127.0.0.1:55046/fixture (HTTP 200)\nreal 0.03\nuser 0.02\nsys 0.00\n            56524800  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3846  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   9  messages sent\n                   1  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 424  involuntary context switches\n           438747096  instructions retired\n           154171004  cycles elapsed\n            34507776  peak memory footprint\n",
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 145
+        },
+        "listenerClosedAfterRun": true
+      }
+    ]
+  },
+  "serverReadiness": {
+    "command": "steer serve --host 127.0.0.1 --port <ephemeral>",
+    "scope": "fresh server process spawn through a successful /health response; no page has loaded",
+    "iterations": 3,
+    "elapsedMs": {
+      "samples": [
+        74.09,
+        69.1,
+        69.4
+      ],
+      "min": 69.1,
+      "median": 69.4,
+      "p95": 74.09,
+      "max": 74.09
+    },
+    "peakRssMb": {
+      "samples": [
+        64.53,
+        64.44,
+        64.45
+      ],
+      "min": 64.44,
+      "median": 64.45,
+      "p95": 64.53,
+      "max": 64.53
+    },
+    "readyRssMb": {
+      "samples": [
+        64.53,
+        64.44,
+        64.45
+      ],
+      "min": 64.44,
+      "median": 64.45,
+      "p95": 64.53,
+      "max": 64.53
+    }
+  },
+  "coldFirstBrowse": {
+    "elapsedMs": 10.56,
+    "idleRssMb": 64.45,
+    "peakRssMb": 69.53,
+    "peakRssDeltaMb": 5.08,
+    "endRssMb": 69.53,
+    "status": 200,
+    "title": "Steer lifecycle fixture",
+    "finalUrl": "http://127.0.0.1:55046/fixture",
+    "contentLength": 144,
+    "correctness": {
+      "passed": true,
+      "checks": {
+        "httpStatus": true,
+        "finalUrl": true,
+        "title": true,
+        "ssrContent": true,
+        "scriptContent": true,
+        "microtaskContent": true,
+        "interactiveContent": true
+      },
+      "contentLength": 144
+    }
+  },
+  "warmBrowse": {
+    "iterations": 5,
+    "elapsedMs": {
+      "samples": [
+        8.35,
+        7.99,
+        8.19,
+        7.64,
+        7.5
+      ],
+      "min": 7.5,
+      "median": 7.99,
+      "p95": 8.35,
+      "max": 8.35
+    },
+    "peakRssMb": {
+      "samples": [
+        70.73,
+        72.06,
+        72.75,
+        74.05,
+        73.75
+      ],
+      "min": 70.73,
+      "median": 72.75,
+      "p95": 74.05,
+      "max": 74.05
+    },
+    "peakRssDeltaMb": {
+      "samples": [
+        1.2,
+        1.41,
+        0.69,
+        1.44,
+        0.53
+      ],
+      "min": 0.53,
+      "median": 1.2,
+      "p95": 1.44,
+      "max": 1.44
+    },
+    "endRssMb": {
+      "samples": [
+        70.66,
+        72.06,
+        72.61,
+        73.22,
+        73.42
+      ],
+      "min": 70.66,
+      "median": 72.61,
+      "p95": 73.42,
+      "max": 73.42
+    },
+    "allCorrect": true,
+    "samples": [
+      {
+        "elapsedMs": 8.35,
+        "idleRssMb": 69.53,
+        "peakRssMb": 70.73,
+        "peakRssDeltaMb": 1.2,
+        "endRssMb": 70.66,
+        "status": 200,
+        "title": "Steer lifecycle fixture",
+        "finalUrl": "http://127.0.0.1:55046/fixture",
+        "contentLength": 144,
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "httpStatus": true,
+            "finalUrl": true,
+            "title": true,
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 144
+        }
+      },
+      {
+        "elapsedMs": 7.99,
+        "idleRssMb": 70.66,
+        "peakRssMb": 72.06,
+        "peakRssDeltaMb": 1.41,
+        "endRssMb": 72.06,
+        "status": 200,
+        "title": "Steer lifecycle fixture",
+        "finalUrl": "http://127.0.0.1:55046/fixture",
+        "contentLength": 144,
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "httpStatus": true,
+            "finalUrl": true,
+            "title": true,
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 144
+        }
+      },
+      {
+        "elapsedMs": 8.19,
+        "idleRssMb": 72.06,
+        "peakRssMb": 72.75,
+        "peakRssDeltaMb": 0.69,
+        "endRssMb": 72.61,
+        "status": 200,
+        "title": "Steer lifecycle fixture",
+        "finalUrl": "http://127.0.0.1:55046/fixture",
+        "contentLength": 144,
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "httpStatus": true,
+            "finalUrl": true,
+            "title": true,
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 144
+        }
+      },
+      {
+        "elapsedMs": 7.64,
+        "idleRssMb": 72.61,
+        "peakRssMb": 74.05,
+        "peakRssDeltaMb": 1.44,
+        "endRssMb": 73.22,
+        "status": 200,
+        "title": "Steer lifecycle fixture",
+        "finalUrl": "http://127.0.0.1:55046/fixture",
+        "contentLength": 144,
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "httpStatus": true,
+            "finalUrl": true,
+            "title": true,
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 144
+        }
+      },
+      {
+        "elapsedMs": 7.5,
+        "idleRssMb": 73.22,
+        "peakRssMb": 73.75,
+        "peakRssDeltaMb": 0.53,
+        "endRssMb": 73.42,
+        "status": 200,
+        "title": "Steer lifecycle fixture",
+        "finalUrl": "http://127.0.0.1:55046/fixture",
+        "contentLength": 144,
+        "correctness": {
+          "passed": true,
+          "checks": {
+            "httpStatus": true,
+            "finalUrl": true,
+            "title": true,
+            "ssrContent": true,
+            "scriptContent": true,
+            "microtaskContent": true,
+            "interactiveContent": true
+          },
+          "contentLength": 144
+        }
+      }
+    ]
+  },
+  "realSiteSmoke": [],
+  "passed": true
+}

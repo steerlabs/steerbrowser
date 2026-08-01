@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Controlled Input</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  input { width: 100%; max-width: 24rem; font: inherit; padding: 0.35rem; }
+  #state, #echo { margin-top: 0.5rem; }
+  code { background: #f0f0f0; padding: 0.1rem 0.3rem; }
+</style>
+</head>
+<body>
+<h1>React-style controlled input</h1>
+<p>
+  Value is driven by JS state and only updates on real
+  <code>input</code> events. Setting <code>.value</code> without dispatching
+  events leaves the displayed value stuck.
+</p>
+
+<label for="controlled">Username</label>
+<input id="controlled" type="text" placeholder="username" value="">
+
+<div>State: <span id="state"></span></div>
+<div>Echo: <span id="echo"></span></div>
+<div>Upper: <span id="upper"></span></div>
+
+<script>
+  // Mimics a controlled React input: the DOM value is forced from state on
+  // every render. Without a synthetic input event updating state, a naive
+  // value assignment is overwritten / ignored by the next render tick.
+  let state = { value: "" };
+
+  function render() {
+    const el = document.getElementById("controlled");
+    // Force the property from state (React-style).
+    if (el.value !== state.value) el.value = state.value;
+    document.getElementById("state").textContent = state.value;
+    document.getElementById("echo").textContent = "Hello " + state.value;
+    document.getElementById("upper").textContent = state.value.toUpperCase();
+  }
+
+  const el = document.getElementById("controlled");
+  el.addEventListener("input", (e) => {
+    state = { value: e.target.value };
+    render();
+  });
+
+  // Periodically re-assert controlled value from state (like React re-render).
+  setInterval(render, 50);
+  render();
+</script>
+</body>
+</html>

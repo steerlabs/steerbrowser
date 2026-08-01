@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>plv2 capture</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; width: 360px; padding: 12px; font-size: 12px; }
+    h3 { margin: 0 0 8px; font-size: 13px; }
+    .row { margin: 6px 0; }
+    button { padding: 6px 10px; margin-right: 4px; cursor: pointer; }
+    textarea { width: 100%; height: 120px; font-family: Monaco, monospace; font-size: 10px; }
+    .hint { color: #666; font-size: 11px; }
+    .count { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>DataDome plv2 capture</h3>
+  <div class="row">Stored records: <span id="count" class="count">—</span></div>
+  <div class="row">
+    <button id="refresh">Refresh</button>
+    <button id="copy">Copy newest JSON</button>
+    <button id="clear">Clear all</button>
+  </div>
+  <div class="hint">
+    1. Load extension unpacked (chrome://extensions → Developer mode → Load unpacked).<br>
+    2. Navigate to yelp pizza search in your real Chrome. Wait for DataDome to run.<br>
+    3. Click this popup → "Copy newest JSON" → paste into /tmp/chrome-plv2-capture.json.
+  </div>
+  <div class="row">
+    <textarea id="preview" readonly placeholder="Capture preview will appear here..."></textarea>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,1056 @@
+{
+  "task": {
+    "id": "02b-github-issues-deep-inspect",
+    "title": "GitHub: load /vercel/next.js/issues directly, capture rendered titles",
+    "description": "Bypass the in-app PJAX click and full-load /issues to disentangle whether GitHub's PJAX nav or the issues page itself is the failure point."
+  },
+  "startedAt": "2026-05-10T02:33:09.484Z",
+  "durationMs": 1169,
+  "status": "pass",
+  "finalUrl": "https://github.com/vercel/next.js/issues",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://github.com/vercel/next.js/issues",
+      "status": "pass",
+      "durationMs": 1122,
+      "details": {
+        "finalUrl": "https://github.com/vercel/next.js/issues",
+        "title": "Issues · vercel/next.js · GitHub",
+        "textLength": 6199,
+        "interactables": 196,
+        "links": 153,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page text length and key DOM markers",
+      "status": "pass",
+      "durationMs": 31,
+      "details": {
+        "preview": {
+          "textLen": 5869,
+          "hasIssuesContainer": false,
+          "rowsClassic": 0,
+          "rowsModern": 0
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Scrape titles using BOTH classic and modern markup",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "classic": [],
+          "modern": []
+        },
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Anchor any anchor whose href is /vercel/next.js/issues/<num>",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/vercel/next.js/issues/93700",
+            "/vercel/next.js/issues/93604",
+            "/vercel/next.js/issues/93583"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    }
+  ],
+  "captures": {
+    "issues_dom_shape": {
+      "textLen": 5869,
+      "hasIssuesContainer": false,
+      "rowsClassic": 0,
+      "rowsModern": 0
+    },
+    "title_pairs": {
+      "classic": [],
+      "modern": []
+    },
+    "issue_links": [
+      "/vercel/next.js/issues/93700",
+      "/vercel/next.js/issues/93604",
+      "/vercel/next.js/issues/93583",
+      "/vercel/next.js/issues/93556",
+      "/vercel/next.js/issues/93515"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://github.githubassets.com/assets/high-contrast-cookie-218067197ba03c91.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/wp-runtime-a47dc0411ec7d2be.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/fetch-utilities-3140609b5732710f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/28839-7adfdde5afeb1a03.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/85924-ac5602ef611dc506.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/34646-4c7883eb242d5210.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/environment-8e8857b66d545299.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/runtime-helpers-cb4dfbc9d23f30be.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/2966-d68f2b4558d86113.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/96232-540ff5f81016a9ca.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41013-647932573fc130af.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/51210-45dfb7dd106f6b96.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/81058-fc9ccbdd06141af8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/81683-382ccc88e034ea1d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46740-5a373320e5ef9c01.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/82097-b1ab4d7cbdda0f4a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/67466-79abcbf599986a00.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/github-elements-928ee121cbc88eff.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/element-registry-9700d6f59e3c7632.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/react-core-b2929a643e0ecc05.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/react-lib-1353f2cef82bcdc0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/79039-69acf717ffc901a4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/61110-073153e0413daf3a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/2887-91b9c645d570616a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/26533-f22c29ae5e9b1ed2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/86483-c3a819d46503a3da.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49521-3b553cd29062db6a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/60481-24b13ea726837f7b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46287-3a1f3269a02b8060.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/33805-da9f821452a32f15.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/89627-40275597692dc855.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/79087-4f706db8aa2ec0fb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71410-874f65a04c129aeb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/99328-a2c6b180d25cb160.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/behaviors-d9f0cee1f9e3eb0f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/4244-97fb660009234136.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/notifications-global-442a23b66c306470.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/37445-64aa04d971b7ae48.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/structured-issues-85581d9190a485ea.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/primer-react-0eccd57ee759dfd8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/octicons-react-60e727d7a1b6f52c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/89602-a5f6b5137a0e6e26.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/23680-ebc1658f92b3666a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/68751-830b37204cdf7847.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/47062-d1fa0b73fede728f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/437-b61696b87744e40b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/7463-30e02617b93e1c07.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15272-0fca7ba11b03440f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41167-9d7086519f9ef4b7.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/32769-abc9916acf2cd4f1.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/73449-84f6039b29854149.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/70247-e8566061f7697493.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/25164-bca425945d2e8f99.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/28819-537db0fbb4d636b3.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/62094-a0c781f8be696b93.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46903-da8c953d62c506b6.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/60939-74e045d52567f304.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/54206-8dbbe0dd1dff1dd2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/36505-9798da05fe2143ec.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/38304-3db3c8d9971760fe.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/40145-c24dfcf77e95e834.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46148-264173ef30e2e838.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/40058-9247dfd4ab747b08.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/48860-cd0847f2fbc1a654.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49417-79e7e54f64bfeb3f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/63991-90c8c13c6389bc01.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/59852-cfe1350d4189acbb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/66488-8d864de262e167ca.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/3624-db5771d166a8390b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/17298-06d702eaf0eed47c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/66231-67143789e9a4cfef.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71001-fc3d5916447041f8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/35644-78e198f2374e1303.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15917-5ed92c63adef85bf.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/33684-bbaee6839ab84dd8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46040-b110177b08ec9e86.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/73024-6967426a72b29bae.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49029-eaa2781f5deee0c7.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/96755-d09718cd443d357b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/86436-390bd6a2b37d3440.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/24787-78351bb0a4a4df0d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/4916-e48946e12dfe055d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/62874-c609668083a55564.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/44880-2ffa90c8c95b757c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/97685-9b8528d791d60e5d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/29139-70f8ebf3a87e9e50.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71482-58497068f8214f70.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/56074-a7337aab3acb6ef0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/6174-12bbf69c176564b4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/77440-a0496f63c5d86021.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/10764-ab2c4a558384e486.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/12120-49691fd93fb3a7ba.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41371-5c7b2bf716c4aa73.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15151-d2f36fb3dcbc55b4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/64910-16c68a186a1bd171.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/38184-ba2fd6ec1ca34a6e.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/56790-cbc9980ebd3cb824.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/42829-b999f43f743cdd93.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/90620-fe70f907b5424fb0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/80070-9242f5ac18943dd1.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15716-853ef2cab1050baf.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/11722-2341f59da989c7fb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/70882-d7118be4a2b97a84.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/94465-5f21e39b3c6de9c9.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/24307-658547e6d530187a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/issues-react-7341bc44a57a11a8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/84534-e011301c1768a3eb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/84784-3af5ea8ea4b9246c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/17423-d06ec7cad1c7da3f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/notifications-subscriptions-menu-6b4f76a0253993b2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46752-7bd8967216f7ea42.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/90350-89ca7e5359af8f77.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/sessions-e0da6ce03532723c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "blocked-scripts",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 113,
+          "failed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://github.githubassets.com/assets/high-contrast-cookie-218067197ba03c91.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/wp-runtime-a47dc0411ec7d2be.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/fetch-utilities-3140609b5732710f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/28839-7adfdde5afeb1a03.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/85924-ac5602ef611dc506.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/34646-4c7883eb242d5210.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/environment-8e8857b66d545299.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/runtime-helpers-cb4dfbc9d23f30be.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/2966-d68f2b4558d86113.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/96232-540ff5f81016a9ca.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41013-647932573fc130af.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/51210-45dfb7dd106f6b96.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/81058-fc9ccbdd06141af8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/81683-382ccc88e034ea1d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46740-5a373320e5ef9c01.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/82097-b1ab4d7cbdda0f4a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/67466-79abcbf599986a00.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/github-elements-928ee121cbc88eff.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/element-registry-9700d6f59e3c7632.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/react-core-b2929a643e0ecc05.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/react-lib-1353f2cef82bcdc0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/79039-69acf717ffc901a4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/61110-073153e0413daf3a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/2887-91b9c645d570616a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/26533-f22c29ae5e9b1ed2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/86483-c3a819d46503a3da.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49521-3b553cd29062db6a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/60481-24b13ea726837f7b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46287-3a1f3269a02b8060.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/33805-da9f821452a32f15.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/89627-40275597692dc855.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/79087-4f706db8aa2ec0fb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71410-874f65a04c129aeb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/99328-a2c6b180d25cb160.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/behaviors-d9f0cee1f9e3eb0f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/4244-97fb660009234136.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/notifications-global-442a23b66c306470.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/37445-64aa04d971b7ae48.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/structured-issues-85581d9190a485ea.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/primer-react-0eccd57ee759dfd8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/octicons-react-60e727d7a1b6f52c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/89602-a5f6b5137a0e6e26.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/23680-ebc1658f92b3666a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/68751-830b37204cdf7847.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/47062-d1fa0b73fede728f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/437-b61696b87744e40b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/7463-30e02617b93e1c07.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15272-0fca7ba11b03440f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41167-9d7086519f9ef4b7.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/32769-abc9916acf2cd4f1.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/73449-84f6039b29854149.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/70247-e8566061f7697493.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/25164-bca425945d2e8f99.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/28819-537db0fbb4d636b3.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/62094-a0c781f8be696b93.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46903-da8c953d62c506b6.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/60939-74e045d52567f304.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/54206-8dbbe0dd1dff1dd2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/36505-9798da05fe2143ec.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/38304-3db3c8d9971760fe.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/40145-c24dfcf77e95e834.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46148-264173ef30e2e838.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/40058-9247dfd4ab747b08.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/48860-cd0847f2fbc1a654.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49417-79e7e54f64bfeb3f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/63991-90c8c13c6389bc01.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/59852-cfe1350d4189acbb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/66488-8d864de262e167ca.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/3624-db5771d166a8390b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/17298-06d702eaf0eed47c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/66231-67143789e9a4cfef.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71001-fc3d5916447041f8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/35644-78e198f2374e1303.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15917-5ed92c63adef85bf.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/33684-bbaee6839ab84dd8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46040-b110177b08ec9e86.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/73024-6967426a72b29bae.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/49029-eaa2781f5deee0c7.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/96755-d09718cd443d357b.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/86436-390bd6a2b37d3440.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/24787-78351bb0a4a4df0d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/4916-e48946e12dfe055d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/62874-c609668083a55564.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/44880-2ffa90c8c95b757c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/97685-9b8528d791d60e5d.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/29139-70f8ebf3a87e9e50.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/71482-58497068f8214f70.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/56074-a7337aab3acb6ef0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/6174-12bbf69c176564b4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/77440-a0496f63c5d86021.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/10764-ab2c4a558384e486.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/12120-49691fd93fb3a7ba.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/41371-5c7b2bf716c4aa73.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15151-d2f36fb3dcbc55b4.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/64910-16c68a186a1bd171.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/38184-ba2fd6ec1ca34a6e.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/56790-cbc9980ebd3cb824.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/42829-b999f43f743cdd93.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/90620-fe70f907b5424fb0.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/80070-9242f5ac18943dd1.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/15716-853ef2cab1050baf.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/11722-2341f59da989c7fb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/70882-d7118be4a2b97a84.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/94465-5f21e39b3c6de9c9.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/24307-658547e6d530187a.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/issues-react-7341bc44a57a11a8.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/84534-e011301c1768a3eb.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/84784-3af5ea8ea4b9246c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/17423-d06ec7cad1c7da3f.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/notifications-subscriptions-menu-6b4f76a0253993b2.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/46752-7bd8967216f7ea42.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/90350-89ca7e5359af8f77.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        },
+        {
+          "url": "https://github.githubassets.com/assets/sessions-e0da6ce03532723c.js",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "blocked-scripts",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 113,
+          "failed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

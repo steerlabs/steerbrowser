@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delayed content (spinner then data)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  #spinner { font-style: italic; color: #555; }
+</style>
+</head>
+<body>
+<h1>Report generator</h1>
+<button id="start" type="button">Start</button>
+<p id="spinner" hidden>Loading&hellip;</p>
+<p id="result"></p>
+
+<h2>Live updates</h2>
+<p id="auto-status">waiting for updates</p>
+<ul id="auto-feed"></ul>
+
+<script>
+  document.getElementById("start").addEventListener("click", () => {
+    const spinner = document.getElementById("spinner");
+    const result = document.getElementById("result");
+    spinner.hidden = false;
+    result.textContent = "";
+    // Simulated long request.
+    setTimeout(() => {
+      spinner.hidden = true;
+      result.textContent = "Data ready: 42 records";
+    }, 900);
+  });
+
+  // Feed that populates on its own shortly after load (no user action).
+  setTimeout(() => {
+    const feed = document.getElementById("auto-feed");
+    for (let i = 1; i <= 5; i++) {
+      const li = document.createElement("li");
+      li.textContent = "Update " + i;
+      feed.appendChild(li);
+    }
+    document.getElementById("auto-status").textContent = "5 updates";
+  }, 1200);
+</script>
+</body>
+</html>

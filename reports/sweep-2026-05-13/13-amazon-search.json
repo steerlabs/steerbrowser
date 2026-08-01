@@ -1,0 +1,181 @@
+{
+  "task": {
+    "id": "13-amazon-search",
+    "title": "Amazon: search for wireless mouse, enumerate products, scroll, refine search",
+    "description": "Anti-bot heavy. Tests Amazon's SERP rendering, our DOM extraction, and ability to interact with the search box."
+  },
+  "startedAt": "2026-05-14T05:38:40.659Z",
+  "durationMs": 6384,
+  "status": "pass",
+  "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.amazon.com/s?k=wireless+mouse",
+      "status": "pass",
+      "durationMs": 5842,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+        "title": "Amazon.com : wireless mouse",
+        "textLength": 42048,
+        "interactables": 1276,
+        "links": 652,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 17,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title or page has 'mouse'",
+      "status": "pass",
+      "durationMs": 11,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Count product cards on SERP (simpler selector to avoid V8 wedge on huge DOM)",
+      "status": "pass",
+      "durationMs": 17,
+      "details": {
+        "preview": 22
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Pull first 5 product titles",
+      "status": "pass",
+      "durationMs": 25,
+      "details": {
+        "preview": {
+          "length": 4,
+          "sample": [
+            "Check each product page for other buying options.",
+            "Amazon Basics 2.4 GHz Wireless Optical Computer Mouse with USB Nano Receiver, Po...",
+            "Uineer Wireless Bluetooth Mouse,[Upgraded] Rechargeable (BT 5.0/4.0+2.4G Hz),Com..."
+          ]
+        }
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Scroll down to load more cards",
+      "status": "pass",
+      "durationMs": 354,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+        "interactables": 1276,
+        "textLength": 42048,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Count cards after scroll",
+      "status": "pass",
+      "durationMs": 19,
+      "details": {
+        "preview": 22
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Refine search: clear and re-fill the box with 'usb keyboard'",
+      "status": "pass",
+      "durationMs": 83,
+      "details": {
+        "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+        "interactables": 1276,
+        "textLength": 42048,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Confirm input value is now usb keyboard",
+      "status": "pass",
+      "durationMs": 12,
+      "details": {
+        "preview": "usb keyboard",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "card_count": 22,
+    "product_titles": [
+      "Check each product page for other buying options.",
+      "Amazon Basics 2.4 GHz Wireless Optical Computer Mouse with USB Nano Receiver, Portable, No Wires, Smooth Tracking, Multi-Device Compatibility, Black",
+      "Uineer Wireless Bluetooth Mouse,[Upgraded] Rechargeable (BT 5.0/4.0+2.4G Hz),Computer Mouse with Visible Battery Level, 4 Adjustable DPI, Portable PC Mouse for ",
+      "Logitech M185 Wireless Mouse, 2.4GHz with USB Mini Receiver, 12-Month Battery Life, 1000 DPI Optical Tracking, Ambidextrous PC/Mac/Laptop - Swift Grey"
+    ],
+    "card_count_post_scroll": 22,
+    "refined_value": "usb keyboard"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 3,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 3,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

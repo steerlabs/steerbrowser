@@ -1,0 +1,235 @@
+{
+  "task": {
+    "id": "sa-wiki-2",
+    "title": "Wikipedia: Alan Turing infobox and bio research then click into Bletchley Park subarticle",
+    "description": "Biographical article with structured infobox extraction. Validates infobox parsing, .bday microformat extraction, Known-for value extraction, lead-section internal-link counting, and cross-article navigation."
+  },
+  "startedAt": "2026-05-10T02:37:49.442Z",
+  "durationMs": 3712,
+  "status": "fail",
+  "finalUrl": "https://en.wikipedia.org/wiki/Bletchley_Park",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://en.wikipedia.org/wiki/Alan_Turing",
+      "status": "pass",
+      "durationMs": 327,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/Alan_Turing",
+        "title": "Alan Turing - Wikipedia",
+        "textLength": 111332,
+        "interactables": 2384,
+        "links": 2347,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture biography headline",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": "Alan Turing",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Capture birth date via .bday microformat",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "1912-06-23",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Enumerate infobox row labels (left-column keys)",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "length": 13,
+          "sample": [
+            "Alan TuringOBE FRS",
+            "Born",
+            "Died"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Capture 'Known for' value from infobox",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": ".mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parse...",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Count outbound /wiki/ links inside the lead section (before first H2)",
+      "status": "fail",
+      "durationMs": 7,
+      "errorMessage": "expectation 'truthy' failed",
+      "details": {
+        "preview": 0,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "act",
+      "description": "Click first inline link to /wiki/Bletchley_Park",
+      "status": "pass",
+      "durationMs": 3335,
+      "details": {
+        "finalUrl": "https://en.wikipedia.org/wiki/Bletchley_Park",
+        "interactables": 1688,
+        "textLength": 81451,
+        "action": "click"
+      }
+    },
+    {
+      "index": 8,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Confirm landed on Bletchley Park article",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "Bletchley Park",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 10,
+      "op": "evaluate",
+      "description": "Capture coordinates / location info from Bletchley Park page",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": "51°59′53″N 0°44′28″W",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "subject_name": "Alan Turing",
+    "birth_date": "1912-06-23",
+    "infobox_labels": [
+      "Alan TuringOBE FRS",
+      "Born",
+      "Died",
+      "Cause of death",
+      "Education",
+      "Known for",
+      "Awards",
+      "Fields",
+      "Institutions",
+      "Thesis",
+      "Doctoral advisor",
+      "Doctoral students",
+      "Signature"
+    ],
+    "known_for": ".mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parser-output .hlist.inline,.mw-parser-output .hlist.inline dl,.mw-parser-output .hlist.inline ol,.mw-parser-output .hlist.inline ul,.mw-parser-output .hlist dl dl,.mw-parser-output .hl",
+    "lead_link_count": 0,
+    "bletchley_title": "Bletchley Park",
+    "bletchley_location": "51°59′53″N 0°44′28″W"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

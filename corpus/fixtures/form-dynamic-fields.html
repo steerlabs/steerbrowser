@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Dynamic Fields</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .fields{display:grid;gap:10px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Dynamic Fields</h1>
+      <button id="field-add" type="button">Add field</button>
+      <div id="field-list" class="fields"></div>
+      <p id="field-status" class="status" data-count="0">0</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    let count = 0;
+    const list = document.querySelector('#field-list');
+    function sync() {
+      document.querySelector('#field-status').dataset.count = String(list.children.length);
+      document.querySelector('#field-status').textContent = String(list.children.length);
+    }
+    document.querySelector('#field-add').addEventListener('click', () => {
+      count += 1;
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.dataset.index = String(count);
+      row.innerHTML = '<input class="dynamic-input" id="dynamic-' + count + '"><button type="button" class="field-remove">Remove</button>';
+      row.querySelector('.field-remove').addEventListener('click', () => { row.remove(); sync(); });
+      list.appendChild(row);
+      sync();
+    });
+  })();
+  </script>
+</body>
+</html>

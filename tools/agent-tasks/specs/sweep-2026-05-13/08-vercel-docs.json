@@ -1,0 +1,42 @@
+{
+  "id": "08-vercel-docs",
+  "title": "Vercel docs: navigate, follow a sidebar link to deployments page",
+  "description": "Heavy Next.js SPA. Tests SSR + hydration + client-side routing.",
+  "steps": [
+    { "op": "navigate", "url": "https://vercel.com/docs" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page has a Vercel docs marker",
+      "expression": "const t = (document.title || '').toLowerCase(); const h = document.querySelector('h1'); return /vercel/i.test(t) || (h && /docs|vercel|getting started/i.test(h.textContent || ''));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find any internal docs anchor in the sidebar",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href')).filter(h => /^\\/docs\\/[a-z]/i.test(h || '') && !/^\\/docs\\/?$/i.test(h || '')); return Array.from(new Set(a)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "sidebar_links"
+    },
+    {
+      "op": "act",
+      "description": "Click into the first sidebar docs link",
+      "action": { "type": "click", "selector": "a[href^='/docs/'][href$='deployments'], a[href^='/docs/getting-started-with-vercel']" },
+      "postWaitMs": 3000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL changed to a deeper docs route",
+      "expression": "return /\\/docs\\/[a-z]/i.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pull H1 of the new page",
+      "expression": "const h = document.querySelector('h1, h2'); return h ? (h.textContent || '').trim().slice(0, 200) : null;",
+      "expect": "non-empty-string",
+      "capture": "new_page_h1"
+    }
+  ]
+}

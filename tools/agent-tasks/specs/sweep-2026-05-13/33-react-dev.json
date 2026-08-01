@@ -1,0 +1,41 @@
+{
+  "id": "33-react-dev",
+  "title": "react.dev: open Learn page, follow next chapter, capture content",
+  "description": "Tests a Next.js docs SPA with client-side routing.",
+  "steps": [
+    { "op": "navigate", "url": "https://react.dev/learn" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "On Quick Start / Learn page",
+      "expression": "return /quick start|learn|react/i.test(document.body && document.body.textContent || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Has H1/H2 with React content",
+      "expression": "const h = document.querySelector('h1, h2'); return h ? (h.textContent || '').trim().slice(0, 200) : null;",
+      "capture": "h1"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for code samples",
+      "expression": "return document.querySelectorAll('pre, code').length;",
+      "capture": "code_count"
+    },
+    { "op": "navigate", "url": "https://react.dev/learn/thinking-in-react" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "On Thinking in React page",
+      "expression": "const h = document.querySelector('h1, h2'); return h ? /thinking in react/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Has code samples on deeper page",
+      "expression": "return document.querySelectorAll('pre, code').length;",
+      "capture": "deeper_code_count"
+    }
+  ]
+}

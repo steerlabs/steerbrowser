@@ -1,0 +1,24 @@
+{
+  "id": "probe-twitch-wait",
+  "title": "Probe Twitch React after extra wait",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    {
+      "op": "evaluate",
+      "capture": "snap1",
+      "expression": "({ bodyChildren: document.body.children.length, bodyTextLen: document.body.innerText.length, rootClass: document.querySelector('#root')?.className, rootHTML: document.querySelector('#root')?.outerHTML.slice(0,1000), readyState: document.readyState, hasGqlClient: !!window.__APOLLO_CLIENT__, lastFetches: Array.from(document.querySelectorAll('script[src]')).slice(-10).map(s=>s.src) })"
+    },
+    { "op": "wait", "ms": 5000 },
+    {
+      "op": "evaluate",
+      "capture": "snap2",
+      "expression": "({ bodyChildren: document.body.children.length, bodyTextLen: document.body.innerText.length, rootHTML: document.querySelector('#root')?.outerHTML.slice(0,1500) })"
+    },
+    { "op": "wait", "ms": 8000 },
+    {
+      "op": "evaluate",
+      "capture": "snap3",
+      "expression": "({ bodyChildren: document.body.children.length, bodyTextLen: document.body.innerText.length, rootChildren: document.querySelector('#root')?.children.length, rootHTML: document.querySelector('#root')?.outerHTML.slice(0,2000), title: document.title })"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+name: Native Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-contract:
+    name: Release contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          cache: ""
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable action
+        with:
+          toolchain: 1.94.1
+      - name: Validate benchmark publication evidence
+        run: node bench/verify-evidence.mjs bench/evidence/publication.json
+      - name: Test benchmark publication gate
+        run: node bench/test-evidence-verifier.mjs
+      - name: Install Rust advisory scanner
+        run: cargo install cargo-audit --locked --version 0.22.2
+      - name: Audit locked Rust dependencies
+        working-directory: native
+        run: cargo audit
+      - name: Install Rust dependency policy checker
+        run: cargo install cargo-deny --locked --version 0.19.4
+      - name: Check Rust licenses, sources, bans, and advisories
+        working-directory: native
+        run: cargo deny check --hide-inclusion-graph
+      - name: Check tracked repository hygiene
+        run: node scripts/check-repository-hygiene.mjs
+      - name: Install Rust license notice generator
+        run: cargo install cargo-about --locked --version 0.9.1 --features cli
+      - name: Verify generated Rust dependency notices are current
+        working-directory: native
+        run: |
+          cargo about generate --locked --fail about.hbs --output-file /tmp/THIRD_PARTY_LICENSES.html
+          diff --strip-trailing-cr THIRD_PARTY_LICENSES.html /tmp/THIRD_PARTY_LICENSES.html
+
+  build-native-artifacts:
+    name: Build ${{ matrix.target }}
+    needs: release-contract
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            binary: steer
+            artifact: steer-linux-x86_64
+          - os: macos-14
+            target: aarch64-apple-darwin
+            binary: steer
+            artifact: steer-macos-aarch64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            binary: steer.exe
+            artifact: steer-windows-x86_64.exe
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          cache: ""
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable action
+        with:
+          toolchain: 1.94.1
+          targets: ${{ matrix.target }}
+
+      - name: Build steer
+        working-directory: native
+        shell: bash
+        env:
+          STEER_BUILD_TARGET: ${{ matrix.target }}
+        run: cargo build --release --locked -p steer-cli --target "${STEER_BUILD_TARGET}"
+
+      - name: Prepare artifact
+        shell: bash
+        env:
+          STEER_ARTIFACT: ${{ matrix.artifact }}
+          STEER_BINARY: ${{ matrix.binary }}
+          STEER_BUILD_TARGET: ${{ matrix.target }}
+          STEER_RUNNER_OS: ${{ runner.os }}
+        run: |
+          mkdir -p dist
+          cp "native/target/${STEER_BUILD_TARGET}/release/${STEER_BINARY}" "dist/${STEER_ARTIFACT}"
+          if [[ "${STEER_RUNNER_OS}" != "Windows" ]]; then
+            chmod +x "dist/${STEER_ARTIFACT}"
+          fi
+
+      - name: Verify packaged CLI contract
+        shell: bash
+        env:
+          STEER_ARTIFACT: ${{ matrix.artifact }}
+        run: node scripts/verify-cli-contract.mjs --binary "dist/${STEER_ARTIFACT}"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+          if-no-files-found: error
+
+  release-checksums:
+    name: Build release checksums
+    needs: build-native-artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Bundle project, dependency, and font licenses
+        run: >-
+          tar -czf dist/steer-licenses.tar.gz
+          LICENSE
+          THIRD_PARTY_NOTICES.md
+          native/THIRD_PARTY_LICENSES.html
+          native/assets/fonts/LICENSE-Liberation.txt
+          native/assets/fonts/LICENSE-Roboto-Apache-2.0.txt
+          native/assets/fonts/LICENSE-Roboto-OFL.txt
+
+      - name: Create SHA-256 manifest
+        working-directory: dist
+        run: sha256sum steer-* | LC_ALL=C sort -k2 > SHA256SUMS
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: SHA256SUMS
+          path: |
+            dist/SHA256SUMS
+            dist/steer-licenses.tar.gz
+          if-no-files-found: error
+
+  publish-release:
+    name: Attest and publish release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs:
+      - build-native-artifacts
+      - release-checksums
+    runs-on: ubuntu-latest
+    permissions:
+      attestations: write # Publish signed provenance to the repository.
+      contents: write # Create the GitHub Release and upload its assets.
+      id-token: write # Obtain the short-lived Sigstore signing identity.
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Verify staged release artifacts
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+
+      - name: Attest release assets
+        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-path: |
+            dist/steer-*
+            dist/SHA256SUMS
+
+      - name: Attach verified artifacts to GitHub release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: |
+            dist/steer-*
+            dist/SHA256SUMS

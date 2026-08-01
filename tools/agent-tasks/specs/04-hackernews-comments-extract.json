@@ -1,0 +1,43 @@
+{
+  "id": "04-hackernews-comments-extract",
+  "title": "Hacker News: open front page, click first story comments, extract top 3 comment text",
+  "description": "Real DOM-heavy news site. Tests pagination/anchor links and inline comment extraction.",
+  "steps": [
+    { "op": "navigate", "url": "https://news.ycombinator.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Capture the first story title",
+      "expression": "const t = document.querySelector('tr.athing td.title span.titleline > a'); return t ? (t.textContent || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "front_story_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Resolve the comments link href for the first story",
+      "expression": "const subtext = document.querySelector('tr.athing + tr td.subtext'); if (!subtext) return null; const links = subtext.querySelectorAll('a'); const last = links[links.length - 1]; return last ? last.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "comments_href"
+    },
+    {
+      "op": "act",
+      "description": "Click the comments link of first story",
+      "action": { "type": "click", "selector": "tr.athing + tr td.subtext a:last-of-type" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we landed on comments page",
+      "expression": "return Boolean(document.querySelector('table.comment-tree, table.fatitem'));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract first 3 comment bodies (HN uses div.commtext)",
+      "expression": "return Array.from(document.querySelectorAll('tr.comtr div.commtext')).slice(0,3).map(n => (n.textContent || '').replace(/\\s+/g,' ').trim().slice(0,200)).filter(Boolean);",
+      "expect": "non-empty-array",
+      "capture": "comments"
+    }
+  ]
+}

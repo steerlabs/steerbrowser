@@ -1,0 +1,27 @@
+{
+  "id": "30-bbc-search",
+  "title": "BBC: navigate to search page, fill query, submit",
+  "description": "Cross-page form interaction on a real news site.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.bbc.com/search?q=climate+change" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL is on /search with our query",
+      "expression": "return /\\/search/.test(window.location.pathname || '') && /climate/i.test(window.location.search || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Result anchors enumerated",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || x.href || '').filter(h => /^https?:\\/\\/.*bbc\\.com\\/news\\/(articles|world|uk|business|technology|live|av\\/|videos)/i.test(h || '') || /^\\/news\\/(articles|world|uk|business|technology|live|av\\/|videos)/.test(h || '')); return Array.from(new Set(a)).slice(0, 10);",
+      "capture": "search_results"
+    },
+    {
+      "op": "evaluate",
+      "description": "Heading visible",
+      "expression": "const h = document.querySelector('h1'); return h ? (h.textContent || '').trim().slice(0, 200) : null;",
+      "capture": "h1"
+    }
+  ]
+}

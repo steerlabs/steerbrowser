@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "steerbrowser",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-08",
+  // Enables Node.js API polyfills used by the renderer dependencies.
+  "compatibility_flags": ["nodejs_compat"],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "BrowserSession" }
+    ]
+  },
+
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["BrowserSession"] }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

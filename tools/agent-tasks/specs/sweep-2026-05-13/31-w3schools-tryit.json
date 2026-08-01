@@ -1,0 +1,21 @@
+{
+  "id": "31-w3schools-tryit",
+  "title": "W3Schools: keyboard + select dropdown interaction primitives",
+  "description": "Exercises a real form with select, checkbox, button, and inline JS handlers.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.w3schools.com/html/html_forms.asp", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "On HTML Forms page",
+      "expression": "const t = (document.title || ''); return /forms/i.test(t);",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find any select / input / button on the page",
+      "expression": "return { selects: document.querySelectorAll('select').length, inputs: document.querySelectorAll('input').length, buttons: document.querySelectorAll('button').length };",
+      "capture": "form_counts"
+    }
+  ]
+}

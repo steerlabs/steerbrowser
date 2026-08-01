@@ -1,0 +1,119 @@
+{
+  "task": {
+    "id": "15-example-baseline",
+    "title": "example.com: baseline navigation + content extraction",
+    "description": "Sanity baseline. Confirms the engine returns correct content on the simplest possible page."
+  },
+  "startedAt": "2026-05-14T05:38:49.637Z",
+  "durationMs": 181,
+  "status": "pass",
+  "finalUrl": "https://example.com/",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://example.com/",
+      "status": "pass",
+      "durationMs": 155,
+      "details": {
+        "finalUrl": "https://example.com/",
+        "title": "Example Domain",
+        "textLength": 125,
+        "interactables": 1,
+        "links": 1,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page title is 'Example Domain'",
+      "status": "pass",
+      "durationMs": 18,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Body contains canonical example.com paragraph",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Has the IANA link",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "https://iana.org/domains/example",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "iana_href": "https://iana.org/domains/example"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

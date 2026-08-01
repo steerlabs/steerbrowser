@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://steerbrowser.com/schemas/benchmark-evidence-v1.json",
+  "title": "SteerBrowser benchmark publication evidence",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "status", "updatedAt", "message"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "status": { "const": "pending" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "status",
+        "artifactVersion",
+        "publishedAt",
+        "engine",
+        "chromium",
+        "hardware",
+        "workload",
+        "harness",
+        "rawResults"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "status": { "const": "approved" },
+        "artifactVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]+\\.[0-9]+$"
+        },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "engine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "commit", "binaryPath", "binarySha256"],
+          "properties": {
+            "version": { "type": "string", "minLength": 1 },
+            "commit": { "$ref": "#/$defs/gitSha" },
+            "binaryPath": { "type": "string", "minLength": 1 },
+            "binarySha256": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "chromium": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "executableSha256"],
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "executableSha256": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os",
+            "arch",
+            "cpuModel",
+            "logicalCpus",
+            "memoryBytes"
+          ],
+          "properties": {
+            "os": { "type": "string", "minLength": 1 },
+            "arch": { "type": "string", "minLength": 1 },
+            "cpuModel": { "type": "string", "minLength": 1 },
+            "logicalCpus": { "type": "integer", "minimum": 1 },
+            "memoryBytes": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "workload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pageSetId",
+            "pageSetVersion",
+            "pageSetPath",
+            "pageSetSha256",
+            "iterationsPerCase"
+          ],
+          "properties": {
+            "pageSetId": { "type": "string", "minLength": 1 },
+            "pageSetVersion": { "type": "string", "minLength": 1 },
+            "pageSetPath": { "type": "string", "minLength": 1 },
+            "pageSetSha256": { "$ref": "#/$defs/sha256" },
+            "iterationsPerCase": { "type": "integer", "minimum": 5 }
+          }
+        },
+        "harness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commit",
+            "command",
+            "manifestPath",
+            "manifestSha256"
+          ],
+          "properties": {
+            "commit": { "$ref": "#/$defs/gitSha" },
+            "command": { "type": "string", "minLength": 1 },
+            "manifestPath": { "type": "string", "minLength": 1 },
+            "manifestSha256": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "rawResults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "gitSha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

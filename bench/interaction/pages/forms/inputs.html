@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Form Inputs</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  output, .echo { display: block; margin-top: 0.25rem; color: #333; min-height: 1.2em; }
+  .row { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<h1>Input types</h1>
+
+<div class="row">
+  <label for="text">Text</label>
+  <input id="text" type="text" placeholder="enter text">
+  <output id="text-echo"></output>
+</div>
+
+<div class="row">
+  <label for="email">Email</label>
+  <input id="email" type="email" placeholder="you@example.com">
+  <output id="email-echo"></output>
+  <span id="email-valid"></span>
+</div>
+
+<div class="row">
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="secret">
+  <output id="password-echo"></output>
+  <span id="password-len"></span>
+</div>
+
+<div class="row">
+  <label for="number">Number</label>
+  <input id="number" type="number" min="0" max="100" step="1" placeholder="0">
+  <output id="number-echo"></output>
+</div>
+
+<div class="row">
+  <label for="search">Search</label>
+  <input id="search" type="search" placeholder="search…">
+  <output id="search-echo"></output>
+</div>
+
+<div class="row">
+  <label for="tel">Tel</label>
+  <input id="tel" type="tel" placeholder="+1-555-0100">
+  <output id="tel-echo"></output>
+</div>
+
+<div class="row">
+  <label for="url">URL</label>
+  <input id="url" type="url" placeholder="https://example.com">
+  <output id="url-echo"></output>
+  <span id="url-valid"></span>
+</div>
+
+<script>
+  function wire(id, echoId, onInput) {
+    const el = document.getElementById(id);
+    const echo = document.getElementById(echoId);
+    el.addEventListener("input", () => {
+      echo.textContent = el.value;
+      if (onInput) onInput(el);
+    });
+  }
+  wire("text", "text-echo");
+  wire("email", "email-echo", (el) => {
+    document.getElementById("email-valid").textContent = el.validity.valid ? "valid" : "invalid";
+  });
+  wire("password", "password-echo", (el) => {
+    document.getElementById("password-len").textContent = String(el.value.length);
+  });
+  wire("number", "number-echo");
+  wire("search", "search-echo");
+  wire("tel", "tel-echo");
+  wire("url", "url-echo", (el) => {
+    document.getElementById("url-valid").textContent = el.validity.valid ? "valid" : "invalid";
+  });
+</script>
+</body>
+</html>

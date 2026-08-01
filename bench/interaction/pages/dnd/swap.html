@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tile swap grid</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #grid { display: grid; grid-template-columns: repeat(4, 90px); gap: 10px; }
+  .tile { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #ede9fe; border: 2px solid #8b5cf6; cursor: grab; user-select: none; }
+</style>
+</head>
+<body>
+<h1>Swap two tiles by dragging one onto the other</h1>
+<div id="grid">
+  <div class="tile" id="tile-a" data-k="a" draggable="true">A</div>
+  <div class="tile" id="tile-b" data-k="b" draggable="true">B</div>
+  <div class="tile" id="tile-c" data-k="c" draggable="true">C</div>
+  <div class="tile" id="tile-d" data-k="d" draggable="true">D</div>
+</div>
+<div>order: <output id="swap-order">a,b,c,d</output></div>
+
+<script>
+  const grid = document.getElementById("grid");
+  let dragged = null;
+  grid.addEventListener("dragstart", (e) => {
+    dragged = e.target.closest(".tile");
+    e.dataTransfer.setData("text/plain", dragged.id);
+  });
+  grid.addEventListener("dragover", (e) => e.preventDefault());
+  grid.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const target = e.target.closest(".tile");
+    if (!dragged || !target || target === dragged) return;
+    const marker = document.createElement("div");
+    grid.replaceChild(marker, dragged);
+    grid.replaceChild(dragged, target);
+    grid.replaceChild(target, marker);
+    dragged = null;
+    document.getElementById("swap-order").textContent =
+      [...grid.querySelectorAll(".tile")].map((t) => t.dataset.k).join(",");
+  });
+</script>
+</body>
+</html>

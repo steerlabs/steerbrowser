@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Child form</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1rem; }
+</style>
+</head>
+<body>
+<label for="cname">Name</label>
+<input id="cname" type="text" placeholder="frame input">
+<p>Echo: <span id="cecho"></span></p>
+<button id="csubmit">Submit inside frame</button>
+<p>Result: <span id="cresult">none</span></p>
+<script>
+  const cname = document.getElementById("cname");
+  cname.addEventListener("input", () => {
+    document.getElementById("cecho").textContent = cname.value;
+  });
+  document.getElementById("csubmit").addEventListener("click", () => {
+    document.getElementById("cresult").textContent = "submitted:" + cname.value;
+  });
+</script>
+</body>
+</html>

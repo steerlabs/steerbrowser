@@ -1,0 +1,47 @@
+{
+  "id": "05-duckduckgo-search",
+  "title": "DuckDuckGo HTML: search 'site:wikipedia.org photosynthesis', enumerate results, click first one",
+  "description": "Form fill + submit + result-link click. Uses the HTML (no-JS) interface so the engine has zero anti-bot friction.",
+  "steps": [
+    { "op": "navigate", "url": "https://html.duckduckgo.com/html/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Search form present",
+      "expression": "return Boolean(document.querySelector('form'));",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Fill the q input with the query",
+      "action": { "type": "fill", "selector": "input[name='q']", "value": "site:wikipedia.org photosynthesis", "force": true }
+    },
+    {
+      "op": "evaluate",
+      "description": "Verify input value sticks before submit",
+      "expression": "const i = document.querySelector(\"input[name='q']\"); return i ? i.value : null;",
+      "expect": "non-empty-string"
+    },
+    { "op": "navigate", "url": "https://html.duckduckgo.com/html/?q=site%3Awikipedia.org+photosynthesis" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL is the search results endpoint",
+      "expression": "return /\\bduckduckgo\\.com\\/html/.test(window.location.href || '') && /q=/.test(window.location.href || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate result-anchor hrefs",
+      "expression": "const a = Array.from(document.querySelectorAll('a.result__a, a.result__url, .results a[href]')).map(x => x.getAttribute('href') || x.href || '').filter(Boolean).slice(0, 10); return a;",
+      "expect": "non-empty-array",
+      "capture": "result_urls"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pull first result heading and snippet",
+      "expression": "const r = document.querySelector('.result, .links_main, .result__body, .web-result'); if (!r) return null; const h = r.querySelector('h2, h3, .result__title, .result__a'); const s = r.querySelector('.result__snippet, .snippet'); return { heading: h ? (h.textContent || '').trim().slice(0, 200) : null, snippet: s ? (s.textContent || '').trim().slice(0, 240) : null };",
+      "capture": "first_result"
+    }
+  ]
+}

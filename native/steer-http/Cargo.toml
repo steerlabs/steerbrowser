@@ -1,0 +1,20 @@
+[package]
+name = "steer-http"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Browser-shaped HTTP client built on top of steer-tls + steer-h2 + steer-http1. Picks H2 vs H1.1 from ALPN, owns the connection pool and cookie reuse, and exposes a sync `SteerNetClient` that blocking call sites can drive without dragging in a reqwest-style runtime."
+
+[dependencies]
+steer-tls = { path = "../steer-tls" }
+steer-h2 = { path = "../steer-h2" }
+steer-http1 = { path = "../steer-http1" }
+flate2 = "1"
+brotli = { version = "8", default-features = false, features = ["std"] }
+zstd = { version = "0.13", default-features = false }
+thiserror = "1"
+url = "2"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "io-util", "macros", "sync", "time"] }
+rand = "0.8"

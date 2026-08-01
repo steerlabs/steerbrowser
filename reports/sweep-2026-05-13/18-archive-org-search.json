@@ -1,0 +1,252 @@
+{
+  "task": {
+    "id": "18-archive-org-search",
+    "title": "archive.org: search for moby dick, enumerate results",
+    "description": "Static page + form interaction on a content archive."
+  },
+  "startedAt": "2026-05-14T05:38:53.949Z",
+  "durationMs": 4631,
+  "status": "pass",
+  "finalUrl": "https://archive.org/details/internetarchive",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://archive.org/",
+      "status": "pass",
+      "durationMs": 1293,
+      "details": {
+        "finalUrl": "https://archive.org/",
+        "title": "Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine",
+        "textLength": 109,
+        "interactables": 0,
+        "links": 0,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm title is Internet Archive (HTML shell did load)",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Document SPA bootstrap state",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "textlen": 129,
+          "anchors": 0,
+          "scripts": 4,
+          "hasJsRequiredBanner": true
+        }
+      }
+    },
+    {
+      "index": 4,
+      "op": "navigate",
+      "description": "navigate to https://archive.org/details/internetarchive",
+      "status": "pass",
+      "durationMs": 3322,
+      "details": {
+        "finalUrl": "https://archive.org/details/internetarchive",
+        "title": "Internet Archive: Error",
+        "textLength": 3220,
+        "interactables": 138,
+        "links": 128,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Detail page may render more content",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "textlen": 53329,
+          "hasArchive": false
+        }
+      }
+    }
+  ],
+  "captures": {
+    "spa_state": {
+      "textlen": 129,
+      "anchors": 0,
+      "scripts": 4,
+      "hasJsRequiredBanner": true
+    },
+    "details_state": {
+      "textlen": 53329,
+      "hasArchive": false
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: TrustedTypePolicy already exists: lit-html\n    at TrustedTypePolicyFactory.createPolicy (<steer-bootstrap>:26484:15)\n    at https://archive.org/offshoot_assets/index-D-aG4yP8.js:56:55"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:221:203)\n    at Array.forEach (<anonymous>)\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:221:149)\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:358:88)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: TypeError: TrustedTypePolicy already exists: lit-html\n    at TrustedTypePolicyFactory.createPolicy (<steer-bootstrap>:26484:15)\n    at https://archive.org/offshoot_assets/index-D-aG4yP8.js:56:55"
+        },
+        {
+          "level": "error",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:221:203)\n    at Array.forEach (<anonymous>)\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:221:149)\n    at eval (https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/bundles/webcomponents-sd-ce-pf.js, <anonymous>:358:88)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "donation-banner loaded {\"version\":\"1.1.1\"}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:170:203\n    at Array.forEach (<anonymous>)\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:170:149\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:296:178"
+        },
+        {
+          "url": "https://archive.org/includes/build/js/archive.min.js?v=85c24d63",
+          "message": "TypeError: TrustedTypePolicy already exists: lit-html\n    at TrustedTypePolicyFactory.createPolicy (<steer-bootstrap>:26484:15)\n    at https://archive.org/includes/build/js/archive.min.js?v=85c24d63:532:350\n    at https://archive.org/includes/build/js/archive.min.js?v=85c24d63:2321:6584"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "log",
+          "message": "donation-banner loaded {\"version\":\"1.1.1\"}"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:170:203\n    at Array.forEach (<anonymous>)\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:170:149\n    at https://archive.org/components/npm/@webcomponents/webcomponentsjs/webcomponents-bundle.js?v=85c24d63:296:178"
+        },
+        {
+          "url": "https://archive.org/includes/build/js/archive.min.js?v=85c24d63",
+          "message": "TypeError: TrustedTypePolicy already exists: lit-html\n    at TrustedTypePolicyFactory.createPolicy (<steer-bootstrap>:26484:15)\n    at https://archive.org/includes/build/js/archive.min.js?v=85c24d63:532:350\n    at https://archive.org/includes/build/js/archive.min.js?v=85c24d63:2321:6584"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

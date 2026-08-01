@@ -1,0 +1,120 @@
+# Aggressive native-transport probe — challenging sites:
+# JA3/JA4 detectors, gov, banking, gaming, edu, search.
+
+# === Tier 1: standard fingerprinting CDNs ===
+https://www.cloudflare.com/
+https://blog.cloudflare.com/
+https://workers.cloudflare.com/
+https://developers.cloudflare.com/
+
+# === Tier 2: Akamai BMP ===
+https://www.adobe.com/
+https://www.salesforce.com/
+https://www.disney.com/
+https://www.airbnb.com/
+https://www.usbank.com/
+https://www.americanexpress.com/
+https://www.chase.com/
+
+# === Tier 3: Imperva / Distil ===
+https://www.usps.com/
+https://www.bestbuy.com/
+https://www.ticketmaster.com/
+https://www.stubhub.com/
+
+# === Tier 4: PerimeterX ===
+https://www.zillow.com/
+https://www.realtor.com/
+https://www.indeed.com/
+https://www.glassdoor.com/
+
+# === Tier 5: DataDome ===
+https://www.airbnb.com/
+https://www.macys.com/
+https://www.foxnews.com/
+https://www.mercedes-benz.com/
+https://www.crunchbase.com/
+
+# === Tier 6: government & education ===
+https://www.usa.gov/
+https://www.nasa.gov/
+https://www.cdc.gov/
+https://www.fbi.gov/
+https://www.irs.gov/
+https://www.whitehouse.gov/
+https://www.mit.edu/
+https://www.harvard.edu/
+https://www.stanford.edu/
+https://www.berkeley.edu/
+https://www.ox.ac.uk/
+https://www.cam.ac.uk/
+
+# === Tier 7: documentation servers ===
+https://docs.rs/
+https://docs.rs/serde
+https://docs.rs/tokio
+https://docs.rs/axum
+https://doc.rust-lang.org/std/
+https://docs.python.org/3/library/asyncio.html
+https://docs.docker.com/get-docker/
+https://kubernetes.io/docs/home/
+https://nodejs.org/api/
+https://nginx.org/en/docs/
+https://www.postgresql.org/docs/
+
+# === Tier 8: SPA-heavy sites ===
+https://www.figma.com/files
+https://app.slack.com/sign_in_with_password
+https://www.notion.so/templates
+https://app.airtable.com/
+https://www.canva.com/templates/
+https://www.behance.net/
+
+# === Tier 9: small, low-traffic origins ===
+https://en.wikipedia.org/wiki/Main_Page
+https://en.wikipedia.org/wiki/Special:Random
+https://en.wiktionary.org/
+https://www.wikidata.org/
+
+# === Tier 10: search variants ===
+https://www.google.com/search?q=test
+https://html.duckduckgo.com/html/?q=test
+https://www.bing.com/search?q=test
+
+# === Tier 11: dev-tool sites ===
+https://stackoverflow.com/questions
+https://github.com/rust-lang/rust
+https://github.com/torvalds/linux
+https://www.npmjs.com/package/react
+https://pypi.org/project/requests/
+https://crates.io/crates/tokio
+
+# === Tier 12: gov tax / regulators ===
+https://www.federalreserve.gov/
+https://www.sec.gov/
+https://www.fcc.gov/
+https://www.fda.gov/
+
+# === Tier 13: misc tricky TLS ===
+https://www.openssl.org/
+https://boringssl.googlesource.com/boringssl/
+https://www.bouncycastle.org/
+
+# === Tier 14: heavy newsroom ===
+https://www.reuters.com/
+https://www.bloomberg.com/
+https://www.nytimes.com/
+https://www.washingtonpost.com/
+https://www.cnn.com/
+https://www.bbc.com/
+https://www.bbc.co.uk/
+https://news.bbc.co.uk/
+https://www.theguardian.com/
+https://www.theatlantic.com/
+
+# === Tier 15: redirects + edge cases ===
+https://github.com
+https://www.google.com
+https://www.amazon.com
+https://t.co/short
+https://bit.ly

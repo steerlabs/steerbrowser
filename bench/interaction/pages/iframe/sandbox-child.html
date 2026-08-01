@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sandbox child</title>
+<style>
+  body { margin: 0; }
+  button { width: 100vw; height: 100vh; font-size: 1.1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="sandbox-btn">Sandboxed button</button>
+<script>
+  let n = 0;
+  document.getElementById("sandbox-btn").addEventListener("click", () => {
+    n += 1;
+    parent.postMessage({ type: "sandbox-clicked", n }, "*");
+  });
+</script>
+</body>
+</html>

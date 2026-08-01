@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choice: native selects</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  label { display: block; margin: 10px 0 2px; }
+</style>
+</head>
+<body>
+<h1>Native selects</h1>
+
+<!-- single select; option values differ from visible labels -->
+<label for="color">Color</label>
+<select id="color">
+  <option value="">-- pick --</option>
+  <option value="red">Red</option>
+  <option value="green">Green</option>
+  <option value="blue">Blue</option>
+</select>
+<span>color: <output id="color-echo">none</output>, changes: <output id="color-changes">0</output></span>
+<script>
+  (() => {
+    let changes = 0;
+    document.getElementById("color").addEventListener("change", (e) => {
+      changes += 1;
+      document.getElementById("color-echo").textContent = e.target.value;
+      document.getElementById("color-changes").textContent = String(changes);
+    });
+  })();
+</script>
+
+<!-- select with optgroups -->
+<label for="car">Car</label>
+<select id="car">
+  <optgroup label="German">
+    <option value="bmw">BMW</option>
+    <option value="audi">Audi</option>
+  </optgroup>
+  <optgroup label="American">
+    <option value="tesla">Tesla</option>
+    <option value="ford">Ford</option>
+  </optgroup>
+</select>
+<span>car: <output id="car-echo">bmw</output></span>
+<script>
+  document.getElementById("car").addEventListener("change", (e) => {
+    document.getElementById("car-echo").textContent = e.target.value;
+  });
+</script>
+
+<!-- multiple select -->
+<label for="sports">Sports (multiple)</label>
+<select id="sports" multiple size="4">
+  <option value="swim">Swimming</option>
+  <option value="run">Running</option>
+  <option value="bike">Cycling</option>
+  <option value="row">Rowing</option>
+</select>
+<span>sports: <output id="sports-echo">none</output> (<output id="sports-count">0</output>)</span>
+<script>
+  (() => {
+    const sel = document.getElementById("sports");
+    sel.addEventListener("change", () => {
+      const picked = Array.from(sel.options).filter((o) => o.selected).map((o) => o.value);
+      document.getElementById("sports-echo").textContent = picked.length ? picked.join(",") : "none";
+      document.getElementById("sports-count").textContent = String(picked.length);
+    });
+  })();
+</script>
+
+<!-- datalist autocomplete input -->
+<label for="browser">Browser</label>
+<input id="browser" list="browsers" placeholder="start typing...">
+<datalist id="browsers">
+  <option value="Chrome"></option>
+  <option value="Firefox"></option>
+  <option value="Safari"></option>
+  <option value="Edge"></option>
+</datalist>
+<span>browser: <output id="browser-echo">none</output>, valid: <output id="browser-valid">no</output></span>
+<script>
+  (() => {
+    const input = document.getElementById("browser");
+    const allowed = Array.from(document.querySelectorAll("#browsers option")).map((o) => o.value);
+    input.addEventListener("input", () => {
+      document.getElementById("browser-echo").textContent = input.value === "" ? "none" : input.value;
+      document.getElementById("browser-valid").textContent = allowed.indexOf(input.value) >= 0 ? "yes" : "no";
+    });
+  })();
+</script>
+
+</body>
+</html>

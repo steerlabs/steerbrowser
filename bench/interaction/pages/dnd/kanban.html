@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kanban board</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #board { display: flex; gap: 16px; }
+  .col { width: 180px; border: 1px solid #999; background: #f3f4f6; padding: 8px; }
+  .col h3 { margin: 0 0 8px; font-size: 14px; }
+  .cards { min-height: 220px; }
+  .card { padding: 10px; margin: 6px 0; background: #fff; border: 1px solid #60a5fa; cursor: grab; user-select: none; }
+  .empty { color: #9ca3af; font-style: italic; padding: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Kanban</h1>
+<div id="board">
+  <div class="col" id="col-1">
+    <h3>Todo (<span id="cnt-1">2</span>)</h3>
+    <div class="cards">
+      <div class="card" id="card-a" draggable="true">Card A</div>
+      <div class="card" id="card-b" draggable="true">Card B</div>
+    </div>
+    <div class="empty" id="empty-1" hidden>Empty</div>
+  </div>
+  <div class="col" id="col-2">
+    <h3>Doing (<span id="cnt-2">1</span>)</h3>
+    <div class="cards">
+      <div class="card" id="card-c" draggable="true">Card C</div>
+    </div>
+    <div class="empty" id="empty-2" hidden>Empty</div>
+  </div>
+  <div class="col" id="col-3">
+    <h3>Done (<span id="cnt-3">1</span>)</h3>
+    <div class="cards">
+      <div class="card" id="card-d" draggable="true">Card D</div>
+    </div>
+    <div class="empty" id="empty-3" hidden>Empty</div>
+  </div>
+</div>
+
+<script>
+  let dragged = null;
+  document.getElementById("board").addEventListener("dragstart", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    dragged = card;
+    e.dataTransfer.setData("text/plain", card.id);
+  });
+  const refresh = () => {
+    for (const n of [1, 2, 3]) {
+      const count = document.querySelectorAll(`#col-${n} .card`).length;
+      document.getElementById(`cnt-${n}`).textContent = String(count);
+      document.getElementById(`empty-${n}`).hidden = count !== 0;
+    }
+  };
+  for (const col of document.querySelectorAll(".col")) {
+    const cards = col.querySelector(".cards");
+    cards.addEventListener("dragover", (e) => e.preventDefault());
+    cards.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (!dragged) return;
+      cards.appendChild(dragged);
+      dragged = null;
+      refresh();
+    });
+  }
+</script>
+</body>
+</html>

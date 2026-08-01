@@ -1,0 +1,75 @@
+{
+  "id": "06-httpbin-form",
+  "title": "httpbin: fill form fields and submit, confirm POST echo",
+  "description": "End-to-end form interaction including text input, radio, checkbox, textarea, and submit.",
+  "steps": [
+    { "op": "navigate", "url": "https://httpbin.org/forms/post" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Form fields present",
+      "expression": "return Boolean(document.querySelector('form') && document.querySelector('input[name=custname]') && document.querySelector('textarea[name=comments]'));",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Fill customer name",
+      "action": { "type": "fill", "selector": "input[name='custname']", "value": "Steer Agent" }
+    },
+    {
+      "op": "act",
+      "description": "Fill telephone",
+      "action": { "type": "fill", "selector": "input[name='custtel']", "value": "555-0100" }
+    },
+    {
+      "op": "act",
+      "description": "Fill email",
+      "action": { "type": "fill", "selector": "input[name='custemail']", "value": "steer@example.test" }
+    },
+    {
+      "op": "act",
+      "description": "Pick the medium radio",
+      "action": { "type": "click", "selector": "input[name='size'][value='medium']" }
+    },
+    {
+      "op": "act",
+      "description": "Check the bacon topping",
+      "action": { "type": "click", "selector": "input[name='topping'][value='bacon']" }
+    },
+    {
+      "op": "act",
+      "description": "Fill delivery time",
+      "action": { "type": "fill", "selector": "input[name='delivery']", "value": "18:30" }
+    },
+    {
+      "op": "act",
+      "description": "Fill comments textarea",
+      "action": { "type": "fill", "selector": "textarea[name='comments']", "value": "Extra crispy, please. Sent via SteerBrowser." }
+    },
+    {
+      "op": "evaluate",
+      "description": "Pre-submit: read back form values",
+      "expression": "const f = document.querySelector('form'); if (!f) return null; const data = {}; for (const el of f.elements) { if (!el.name) continue; if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) { if (data[el.name] === undefined) data[el.name] = []; data[el.name].push(el.value); } } else { data[el.name] = el.value; } } return data;",
+      "capture": "pre_submit_state"
+    },
+    {
+      "op": "act",
+      "description": "Submit the order form",
+      "action": { "type": "submit", "selector": "form" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL landed on /post echo endpoint",
+      "expression": "return /\\/post(?:$|\\?|\\/)/.test(window.location.pathname || '') || /\"form\"\\s*:/.test(document.body && document.body.textContent || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Body JSON contains our submitted fields",
+      "expression": "const body = (document.body && document.body.textContent) || ''; const m = body.match(/\\{[\\s\\S]*\\}/); if (!m) return null; try { const j = JSON.parse(m[0]); return { custname: j.form && j.form.custname, custemail: j.form && j.form.custemail, size: j.form && j.form.size, topping: j.form && j.form.topping, comments: j.form && (j.form.comments || '').slice(0, 80) }; } catch (_e) { return null; }",
+      "capture": "post_echo"
+    }
+  ]
+}

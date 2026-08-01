@@ -1,0 +1,147 @@
+{
+  "date": "2026-04-12",
+  "label": "ids-4",
+  "oracleAvailable": true,
+  "entries": [
+    {
+      "url": "http://127.0.0.1:49958/edge-large-dom.html",
+      "id": "fixture-edge-large-dom",
+      "steer": null,
+      "chrome": null,
+      "diff": {
+        "titleMatch": null,
+        "textSimilarity": null,
+        "interactableDelta": null,
+        "linkCoverage": null,
+        "visualDiffRatio": null,
+        "visualDiffRegions": 0
+      },
+      "verdict": "both-failed",
+      "errors": {
+        "steer": "Timed out after 15000ms",
+        "chrome": "Timed out after 25000ms"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:49958/edge-deep-nesting.html",
+      "id": "fixture-edge-deep-nesting",
+      "steer": {
+        "title": "Fixture Deep Nesting",
+        "textLength": 24,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1589,
+        "screenshotSize": 13489,
+        "textPreview": "Deep NestingDeep target0",
+        "finalUrl": "http://127.0.0.1:49958/edge-deep-nesting.html"
+      },
+      "chrome": {
+        "title": "Fixture Deep Nesting",
+        "textLength": 26,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1999,
+        "screenshotSize": 42449,
+        "textPreview": "Deep Nesting Deep target 0",
+        "finalUrl": "http://127.0.0.1:49958/edge-deep-nesting.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.167,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.75,
+        "visualDiffRegions": 1125
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49958/edge-many-styles.html",
+      "id": "fixture-edge-many-styles",
+      "steer": {
+        "title": "Fixture Many Styles",
+        "textLength": 24,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 717,
+        "screenshotSize": 11892,
+        "textPreview": "Many StylesStyled target",
+        "finalUrl": "http://127.0.0.1:49958/edge-many-styles.html"
+      },
+      "chrome": {
+        "title": "Fixture Many Styles",
+        "textLength": 25,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1533,
+        "screenshotSize": 41015,
+        "textPreview": "Many Styles Styled target",
+        "finalUrl": "http://127.0.0.1:49958/edge-many-styles.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.4,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.806,
+        "visualDiffRegions": 1209
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49958/edge-event-storm.html",
+      "id": "fixture-edge-event-storm",
+      "steer": {
+        "title": "Fixture Event Storm",
+        "textLength": 27,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 730,
+        "screenshotSize": 13502,
+        "textPreview": "Event StormDispatch events0",
+        "finalUrl": "http://127.0.0.1:49958/edge-event-storm.html"
+      },
+      "chrome": {
+        "title": "Fixture Event Storm",
+        "textLength": 29,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1359,
+        "screenshotSize": 42079,
+        "textPreview": "Event Storm Dispatch events 0",
+        "finalUrl": "http://127.0.0.1:49958/edge-event-storm.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.143,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.751,
+        "visualDiffRegions": 1127
+      },
+      "verdict": "mismatch"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "match": 0,
+    "mismatch": 3,
+    "steerOnly": 0,
+    "chromeOnly": 0,
+    "bothFailed": 1,
+    "avgTextSimilarity": 0.237,
+    "avgVisualDiffRatio": 0.769
+  }
+}

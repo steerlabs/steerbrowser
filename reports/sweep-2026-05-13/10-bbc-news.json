@@ -1,0 +1,292 @@
+{
+  "task": {
+    "id": "10-bbc-news",
+    "title": "BBC News: enumerate top stories, click first, capture headline + lead",
+    "description": "Heavy content-site SSR with progressive enhancement."
+  },
+  "startedAt": "2026-05-14T05:37:51.250Z",
+  "durationMs": 19400,
+  "status": "pass",
+  "finalUrl": "https://www.bbc.com/news/world/africa",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.bbc.com/news",
+      "status": "pass",
+      "durationMs": 2310,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news",
+        "title": "BBC News - Breaking news, video and the latest top stories from the U.S. and around the world",
+        "textLength": 9123,
+        "interactables": 189,
+        "links": 163,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Page title contains BBC",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Enumerate top story anchors",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "length": 8,
+          "sample": [
+            {
+              "href": "/news/world/australia",
+              "text": "Australia"
+            },
+            {
+              "href": "/news/world/latin_america",
+              "text": "Latin America"
+            },
+            {
+              "href": "/news/world/middle_east",
+              "text": "Middle East"
+            }
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click the first article anchor",
+      "status": "pass",
+      "durationMs": 16813,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/world/africa",
+        "interactables": 173,
+        "textLength": 7619,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 26,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Article URL or title indicates we navigated",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Extract article H1 and first paragraph",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "h1": "Africa",
+          "lead": "Rebel fighters and Rwandan troops are accused of committing atrocities after capturing the DR Congo city of Uvira in December."
+        }
+      }
+    },
+    {
+      "index": 8,
+      "op": "act",
+      "description": "Scroll further into article",
+      "status": "pass",
+      "durationMs": 218,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/world/africa",
+        "interactables": 173,
+        "textLength": 7619,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Count paragraphs after scroll",
+      "status": "pass",
+      "durationMs": 7,
+      "details": {
+        "preview": 32
+      }
+    }
+  ],
+  "captures": {
+    "top_stories": [
+      {
+        "href": "/news/world/australia",
+        "text": "Australia"
+      },
+      {
+        "href": "/news/world/latin_america",
+        "text": "Latin America"
+      },
+      {
+        "href": "/news/world/middle_east",
+        "text": "Middle East"
+      },
+      {
+        "href": "https://www.bbc.com/news/live/cvgz8qverzqt",
+        "text": "LIVEXi and Trump's first high-stakes meeting in Beijing ends after more than two hoursThe US president says the relationship between the sup"
+      },
+      {
+        "href": "/news/videos/clypvn70783o",
+        "text": "Why is Donald Trump visiting China now? BBC explainsLaura Bicker breaks down what could be on the agenda for the US president and China’s le"
+      },
+      {
+        "href": "/news/articles/c2021x77970o",
+        "text": "Egg sandwiches and isolation - Life in US hantavirus quarantineJake Rosmarin tells the BBC what it's like inside the national quarantine uni"
+      },
+      {
+        "href": "/news/articles/cy42dgj0x32o",
+        "text": "'They shot my neighbour in the head' - the lakeside city traumatised by warRebel fighters and Rwandan troops are accused of committing atroc"
+      },
+      {
+        "href": "/news/articles/c9d3g6deljyo",
+        "text": "Hezbollah support endures in south Lebanon as ceasefire fails to stop war with IsraelDespite continuing Israeli attacks and occupation, many"
+      }
+    ],
+    "article_lead": {
+      "h1": "Africa",
+      "lead": "Rebel fighters and Rwandan troops are accused of committing atrocities after capturing the DR Congo city of Uvira in December."
+    },
+    "paragraph_count": 32
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 3,
+          "type": "script",
+          "url": "https://scripts.webcontentassessor.com/scripts/64ca3dfd44dd68a629e2e51a27e7ccd960974b5961e4ca2897139d14bf10be8b",
+          "startedAt": 1778737073512,
+          "startedPerf": 1884.5,
+          "elapsedMs": 48
+        },
+        {
+          "id": 4,
+          "type": "script",
+          "url": "https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js",
+          "startedAt": 1778737073532,
+          "startedPerf": 1904.5,
+          "elapsedMs": 28
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 3,
+          "type": "script",
+          "url": "https://scripts.webcontentassessor.com/scripts/64ca3dfd44dd68a629e2e51a27e7ccd960974b5961e4ca2897139d14bf10be8b",
+          "startedAt": 1778737073512,
+          "startedPerf": 1884.5,
+          "elapsedMs": 51
+        },
+        {
+          "id": 4,
+          "type": "script",
+          "url": "https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js",
+          "startedAt": 1778737073532,
+          "startedPerf": 1904.5,
+          "elapsedMs": 31
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "ReferenceError: DocumentType is not defined\n    at Module.eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:131867)\n    at o (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:496)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2569)\n    at eval (https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js, <anonymous>:1:2580)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

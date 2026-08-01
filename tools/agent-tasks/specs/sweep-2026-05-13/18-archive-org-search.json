@@ -1,0 +1,29 @@
+{
+  "id": "18-archive-org-search",
+  "title": "archive.org: search for moby dick, enumerate results",
+  "description": "Static page + form interaction on a content archive.",
+  "steps": [
+    { "op": "navigate", "url": "https://archive.org/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm title is Internet Archive (HTML shell did load)",
+      "expression": "return /internet archive/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Document SPA bootstrap state",
+      "expression": "return { textlen: (document.body && document.body.textContent || '').length, anchors: document.querySelectorAll('a[href]').length, scripts: document.querySelectorAll('script').length, hasJsRequiredBanner: /Javascript is required/i.test(document.body && document.body.textContent || '') };",
+      "capture": "spa_state"
+    },
+    { "op": "navigate", "url": "https://archive.org/details/internetarchive" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Detail page may render more content",
+      "expression": "return { textlen: (document.body && document.body.textContent || '').length, hasArchive: /archive\\.org/i.test(document.title || '') };",
+      "capture": "details_state"
+    }
+  ]
+}

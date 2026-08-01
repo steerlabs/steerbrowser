@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Event Sequence Probe</title>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      #field,
+      #button {
+        display: block;
+        width: 180px;
+        height: 36px;
+        margin: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <input id="field" value="">
+    <button id="button">Double Click</button>
+    <script>
+      window.__eventSequence = [];
+      const observed = [
+        "pointerover",
+        "pointerenter",
+        "pointermove",
+        "pointerdown",
+        "mousedown",
+        "focusout",
+        "blur",
+        "focusin",
+        "focus",
+        "pointerup",
+        "mouseup",
+        "click",
+        "dblclick",
+        "keydown",
+        "keypress",
+        "keyup"
+      ];
+
+      for (const type of observed) {
+        document.addEventListener(type, (event) => {
+          window.__eventSequence.push({
+            type: event.type,
+            target: event.target && event.target.id,
+            bubbles: event.bubbles,
+            key: event.key,
+            code: event.code,
+            keyCode: event.keyCode,
+            charCode: event.charCode,
+            which: event.which,
+            detail: event.detail,
+            pointerType: event.pointerType || null,
+            isTrusted: event.isTrusted
+          });
+        }, true);
+      }
+    </script>
+  </body>
+</html>

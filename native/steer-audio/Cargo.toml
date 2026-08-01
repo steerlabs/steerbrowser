@@ -1,0 +1,13 @@
+[package]
+name = "steer-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true, features = ["derive"] }
+rustfft = { version = "6.4", default-features = false }
+symphonia = { version = "0.6.0-alpha.1", default-features = false, features = ["aac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav"] }

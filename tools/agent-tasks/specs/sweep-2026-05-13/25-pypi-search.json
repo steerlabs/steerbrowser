@@ -1,0 +1,45 @@
+{
+  "id": "25-pypi-search",
+  "title": "PyPI: search 'requests', open the package detail page",
+  "description": "Server-rendered Python package registry. Tests deep-link landing + search bar.",
+  "steps": [
+    { "op": "navigate", "url": "https://pypi.org/project/requests/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title mentions requests",
+      "expression": "return /requests/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for package name heading",
+      "expression": "const h = document.querySelector('h1.package-header__name, h1'); return h ? (h.textContent || '').trim().slice(0, 100) : null;",
+      "capture": "package_name"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for current version (header has h1 followed by some version label)",
+      "expression": "const v = document.querySelector('.package-header__name, .release__version'); const all = (document.body && document.body.textContent || ''); const m = all.match(/\\b\\d+\\.\\d+\\.\\d+(?:\\.[a-zA-Z0-9]+)?\\b/); return m ? m[0] : null;",
+      "capture": "version"
+    },
+    {
+      "op": "evaluate",
+      "description": "Look for sidebar / project links (Homepage, Repository, Documentation)",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /^https?:\\/\\//.test(h) && /(psf\\.io|requests\\.readthedocs|github\\.com)/.test(h)); return Array.from(new Set(a)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "project_links"
+    },
+    {
+      "op": "act",
+      "description": "Fill the search box with httpx",
+      "action": { "type": "fill", "selector": "input[name='q'], #search", "value": "httpx", "force": true }
+    },
+    {
+      "op": "evaluate",
+      "description": "Verify input value",
+      "expression": "const i = document.querySelector(\"input[name='q'], #search\"); return i ? i.value : null;",
+      "expect": "non-empty-string"
+    }
+  ]
+}

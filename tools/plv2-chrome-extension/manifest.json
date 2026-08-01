@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "DataDome plv2 plaintext probe",
+  "version": "1.0.0",
+  "description": "Capture the DataDome interstitial plaintext buffer for byte-level comparison against steerbrowser. No flags, no automation surface.",
+  "permissions": ["scripting", "webNavigation", "tabs", "storage"],
+  "host_permissions": [
+    "*://*.yelp.com/*",
+    "*://*.captcha-delivery.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.yelp.com/*",
+        "*://*.captcha-delivery.com/*"
+      ],
+      "js": ["probe-injector.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.yelp.com/*",
+        "*://*.captcha-delivery.com/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "plv2 capture"
+  }
+}

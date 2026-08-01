@@ -1,0 +1,47 @@
+{
+  "id": "19-linear-marketing",
+  "title": "Linear marketing site: navigate to features, scroll, follow a link",
+  "description": "Heavy modern marketing SPA. Tests hydration of a Next.js / React Spring style site.",
+  "steps": [
+    { "op": "navigate", "url": "https://linear.app/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Body mentions Linear",
+      "expression": "return /linear/i.test(document.body && document.body.textContent || '') && (document.body && document.body.textContent || '').length > 500;",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Scroll halfway down the homepage",
+      "action": { "type": "scroll", "y": 1800 },
+      "postWaitMs": 300
+    },
+    {
+      "op": "evaluate",
+      "description": "Find a feature anchor (homepage / features / customers / etc.)",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /^\\/(features|customers|pricing|method|product)/.test(h || '')); return Array.from(new Set(a)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "internal_links"
+    },
+    {
+      "op": "act",
+      "description": "Click into the pricing page (first available internal anchor)",
+      "action": { "type": "click", "selector": "a[href='/pricing'], a[href^='/pricing']" },
+      "postWaitMs": 3500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL is now /pricing",
+      "expression": "return /\\/pricing/.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Pricing page heading present",
+      "expression": "const h = document.querySelector('h1, h2'); return h ? (h.textContent || '').trim().slice(0, 200) : null;",
+      "capture": "pricing_h1"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "26-arxiv-paper",
+  "title": "arXiv: open a known paper abstract page, extract title + authors + abstract",
+  "description": "Plain server-rendered scientific paper landing.",
+  "steps": [
+    { "op": "navigate", "url": "https://arxiv.org/abs/1706.03762" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title mentions arXiv or attention",
+      "expression": "return /arxiv|attention is all you need/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract paper title",
+      "expression": "const h = document.querySelector('h1.title, h1.title.mathjax, h1'); return h ? (h.textContent || '').replace(/^\\s*Title:\\s*/i, '').trim().slice(0, 240) : null;",
+      "expect": "non-empty-string",
+      "capture": "paper_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract authors",
+      "expression": "const a = document.querySelector('.authors, .ltx_authors'); return a ? (a.textContent || '').replace(/^\\s*Authors?:?\\s*/i, '').trim().slice(0, 400) : null;",
+      "capture": "authors"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract abstract",
+      "expression": "const a = document.querySelector('.abstract, blockquote.abstract, .ltx_abstract'); return a ? (a.textContent || '').replace(/^\\s*Abstract:?\\s*/i, '').trim().slice(0, 500) : null;",
+      "expect": "non-empty-string",
+      "capture": "abstract"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find related links (PDF, BibTeX, etc.)",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /\\.pdf$|\\/pdf\\/|bibtex|references/.test(h || '')); return Array.from(new Set(a)).slice(0, 5);",
+      "capture": "related_links"
+    }
+  ]
+}

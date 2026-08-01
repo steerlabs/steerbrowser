@@ -1,0 +1,65 @@
+name: Corpus
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/corpus.yml"
+      - "corpus/**"
+      - "docs/STEER_NATIVE_PROGRESS.md"
+      - "src/runtime/router.ts"
+      - "src/__tests__/corpus-runner.ts"
+      - "tools/corpus-*.ts"
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/corpus.yml"
+      - "corpus/**"
+      - "docs/STEER_NATIVE_PROGRESS.md"
+      - "src/runtime/router.ts"
+      - "src/__tests__/corpus-runner.ts"
+      - "tools/corpus-*.ts"
+      - "package.json"
+      - "package-lock.json"
+
+jobs:
+  corpus-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1.7.3
+        with:
+          chrome-version: stable
+      - run: npm ci
+      - name: Serving path guard smoke test
+        run: npm run guard:serving-path:smoke
+      - name: Serving path guard
+        run: npm run guard:serving-path
+      - name: Type check
+        run: npx tsc --noEmit
+      - run: npx vitest run
+      - run: npx tsx tools/corpus-gate.ts --baseline corpus/baseline.json
+      - name: Oracle diff (fixtures)
+        run: npx tsx tools/oracle-diff.ts --fixture-only --concurrency 2 --summary
+        continue-on-error: true
+      - name: Generate dashboard
+        run: npx tsx tools/corpus-dashboard.ts
+      - name: Upload dashboard
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: corpus-dashboard
+          path: |
+            corpus/dashboard.json
+            corpus/dashboard.html

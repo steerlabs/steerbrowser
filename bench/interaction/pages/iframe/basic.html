@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iframe form host</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  iframe { border: 1px solid #999; display: block; margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h1>Parent page with a form iframe</h1>
+<button id="read-btn">Read frame value</button>
+<button id="swap-btn">Swap frame src</button>
+<p>Parent echo: <span id="pecho">none</span></p>
+<iframe id="frame" src="child-form.html" width="400" height="260"></iframe>
+<script>
+  document.getElementById("read-btn").addEventListener("click", () => {
+    const doc = document.getElementById("frame").contentDocument;
+    document.getElementById("pecho").textContent = "frame-said:" + doc.getElementById("cname").value;
+  });
+  document.getElementById("swap-btn").addEventListener("click", () => {
+    document.getElementById("frame").src = "child-two.html";
+  });
+</script>
+</body>
+</html>

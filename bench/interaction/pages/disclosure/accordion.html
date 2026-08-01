@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accordion</title>
+<style>
+  .acc-item { border: 1px solid #ccc; margin-bottom: 4px; }
+  .acc-trigger { width: 100%; text-align: left; padding: 10px 14px; cursor: pointer; background: #f5f5f5; border: none; font-size: 16px; }
+  .acc-panel { display: none; padding: 12px 14px; }
+  .acc-panel.open { display: block; }
+</style>
+</head>
+<body>
+<h1>FAQ Accordion</h1>
+<div id="accordion">
+  <div class="acc-item">
+    <button type="button" class="acc-trigger" id="acc-q1" aria-expanded="false" aria-controls="acc-a1">What is Steer?</button>
+    <div class="acc-panel" id="acc-a1" role="region" hidden>
+      <p id="acc-a1-text">Steer is a native browser engine for agentic automation.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <button type="button" class="acc-trigger" id="acc-q2" aria-expanded="false" aria-controls="acc-a2">How do I install?</button>
+    <div class="acc-panel" id="acc-a2" role="region" hidden>
+      <p id="acc-a2-text">Clone the repo and build the native binary.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <button type="button" class="acc-trigger" id="acc-q3" aria-expanded="false" aria-controls="acc-a3">Is it open source?</button>
+    <div class="acc-panel" id="acc-a3" role="region" hidden>
+      <p id="acc-a3-text">Yes, the project is open source.</p>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll(".acc-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      if (open) {
+        btn.setAttribute("aria-expanded", "false");
+        panel.classList.remove("open");
+        panel.hidden = true;
+      } else {
+        btn.setAttribute("aria-expanded", "true");
+        panel.classList.add("open");
+        panel.hidden = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>

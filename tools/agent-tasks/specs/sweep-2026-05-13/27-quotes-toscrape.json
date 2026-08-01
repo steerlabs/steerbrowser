@@ -1,0 +1,65 @@
+{
+  "id": "27-quotes-toscrape",
+  "title": "quotes.toscrape.com: enumerate quotes, follow author link, traverse pagination",
+  "description": "Classic scraping test site. Tests pagination + author detail navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://quotes.toscrape.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Enumerate first-page quotes (text + author)",
+      "expression": "const quotes = Array.from(document.querySelectorAll('.quote')).map(q => { const t = q.querySelector('.text'); const a = q.querySelector('.author'); return { text: t ? (t.textContent || '').trim().slice(0, 240) : null, author: a ? (a.textContent || '').trim() : null }; }); return quotes;",
+      "expect": "non-empty-array",
+      "capture": "page1_quotes"
+    },
+    {
+      "op": "evaluate",
+      "description": "Confirm 10 quotes on page 1",
+      "expression": "return document.querySelectorAll('.quote').length;",
+      "capture": "quote_count_p1"
+    },
+    {
+      "op": "act",
+      "description": "Click the first author's about link",
+      "action": { "type": "click", "selector": ".quote .author + a, .quote a[href^='/author/']" },
+      "postWaitMs": 1500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Landed on /author/ page",
+      "expression": "return /\\/author\\//.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Author detail page has born date and description",
+      "expression": "const d = document.querySelector('.author-description'); const b = document.querySelector('.author-born-date'); return { description_preview: d ? (d.textContent || '').trim().slice(0, 220) : null, born: b ? (b.textContent || '').trim() : null };",
+      "capture": "author_detail"
+    },
+    {
+      "op": "act",
+      "description": "Go back to main listing",
+      "action": { "type": "click", "selector": "a[href='/']" },
+      "postWaitMs": 1500
+    },
+    {
+      "op": "act",
+      "description": "Click next page",
+      "action": { "type": "click", "selector": ".pager .next a, a[href='/page/2/']" },
+      "postWaitMs": 1500
+    },
+    {
+      "op": "evaluate",
+      "description": "On /page/2/ now",
+      "expression": "return /page\\/2/.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Page 2 quote count",
+      "expression": "return document.querySelectorAll('.quote').length;",
+      "capture": "quote_count_p2"
+    }
+  ]
+}

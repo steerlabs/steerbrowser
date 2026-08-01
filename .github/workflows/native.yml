@@ -1,0 +1,169 @@
+name: Native
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      - ".github/workflows/native.yml"
+      - ".dockerignore"
+      - "Dockerfile.native"
+      - "native/**"
+      - "src/__tests__/architecture-guard.test.ts"
+      - "src/__tests__/full-site-validation-softness.test.ts"
+      - "src/__tests__/live-site-helper-summary.test.ts"
+      - "src/__tests__/full-site-validation.test.ts"
+      - "src/__tests__/live-site-helpers.ts"
+      - "src/__tests__/native-runtime-agent-api.test.ts"
+      - "src/__tests__/native-server-fixture.ts"
+      - "src/protocol/types.ts"
+      - "src/runtime/contract.ts"
+      - "src/runtime/native-client.ts"
+      - "src/runtime/types.ts"
+      - "src/types.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/verify-cli-contract.mjs"
+      - "bench/verify-native-packaging.mjs"
+      - "bench/evidence/**"
+      - "bench/*evidence*.mjs"
+      - "bench/*.schema.json"
+      - "bench/startup-throughput.mjs"
+      - "bench/test-startup-throughput.mjs"
+      - "bench/http-cache-ab.mjs"
+      - "conformance/**"
+      - "scripts/conformance/**"
+      - "docs/conformance.md"
+      - "docs/performance-safety.md"
+      - "scripts/check-repository-hygiene.mjs"
+      - "native/deny.toml"
+  pull_request:
+    paths:
+      - ".github/workflows/native.yml"
+      - ".dockerignore"
+      - "Dockerfile.native"
+      - "native/**"
+      - "src/__tests__/architecture-guard.test.ts"
+      - "src/__tests__/full-site-validation-softness.test.ts"
+      - "src/__tests__/live-site-helper-summary.test.ts"
+      - "src/__tests__/full-site-validation.test.ts"
+      - "src/__tests__/live-site-helpers.ts"
+      - "src/__tests__/native-runtime-agent-api.test.ts"
+      - "src/__tests__/native-server-fixture.ts"
+      - "src/protocol/types.ts"
+      - "src/runtime/contract.ts"
+      - "src/runtime/native-client.ts"
+      - "src/runtime/types.ts"
+      - "src/types.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/verify-cli-contract.mjs"
+      - "bench/verify-native-packaging.mjs"
+      - "bench/evidence/**"
+      - "bench/*evidence*.mjs"
+      - "bench/*.schema.json"
+      - "bench/startup-throughput.mjs"
+      - "bench/test-startup-throughput.mjs"
+      - "bench/http-cache-ab.mjs"
+      - "conformance/**"
+      - "scripts/conformance/**"
+      - "docs/conformance.md"
+      - "docs/performance-safety.md"
+      - "scripts/check-repository-hygiene.mjs"
+      - "native/deny.toml"
+
+jobs:
+  native-linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable action
+        with:
+          toolchain: 1.94.1
+          components: rustfmt, clippy
+          targets: x86_64-unknown-linux-gnu,wasm32-wasip1
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - name: Verify pinned conformance metadata (offline)
+        run: node ../scripts/conformance/verify-manifests.mjs
+      - name: Test conformance gate failure policy (offline)
+        run: node ../scripts/conformance/test-gates.mjs
+      - run: node ../bench/verify-evidence.mjs ../bench/evidence/publication.json
+      - run: node ../bench/test-evidence-verifier.mjs
+      - run: node ../bench/test-startup-throughput.mjs
+      - name: Install Rust advisory scanner
+        run: cargo install cargo-audit --locked --version 0.22.2
+      - name: Audit locked Rust dependencies
+        run: cargo audit
+      - name: Install Rust dependency policy checker
+        run: cargo install cargo-deny --locked --version 0.19.4
+      - name: Check Rust licenses, sources, bans, and advisories
+        run: cargo deny check --hide-inclusion-graph
+      - name: Install Rust license notice generator
+        run: cargo install cargo-about --locked --version 0.9.1 --features cli
+      - name: Verify generated Rust package notices are current
+        run: |
+          cargo about generate --locked --fail about.hbs --output-file /tmp/THIRD_PARTY_LICENSES.html
+          diff --strip-trailing-cr THIRD_PARTY_LICENSES.html /tmp/THIRD_PARTY_LICENSES.html
+      - name: Check tracked repository hygiene
+        run: node ../scripts/check-repository-hygiene.mjs
+      - run: cargo fmt --all --check
+      - name: Strict Clippy
+        env:
+          CARGO_INCREMENTAL: "0"
+        run: cargo clippy --workspace --all-targets --locked -j1 -- -D warnings
+      - name: Test library, binary, and integration targets
+        run: cargo test --workspace --locked --lib --bins --tests
+      - name: Check native API documentation
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --workspace --locked --no-deps
+      - name: Build the release CLI used by the contract verifier
+        run: cargo build --release --locked -p steer-cli --target x86_64-unknown-linux-gnu
+      - name: Install hermetic browser-benchmark dependencies
+        working-directory: .
+        run: npm ci --ignore-scripts
+      - name: Gate HTTP-cache content, speed, CPU, and memory parity
+        working-directory: .
+        run: >-
+          node bench/http-cache-ab.mjs
+          --steer native/target/x86_64-unknown-linux-gnu/release/steer
+          --iterations 3
+          --lane-pairs 2
+      - name: Fetch immutable WPT and Test262 smoke files
+        run: node ../scripts/conformance/fetch-corpora.mjs
+      - name: Verify pinned conformance corpus
+        run: node ../scripts/conformance/verify-manifests.mjs --check-corpus
+      - name: Run hermetic WPT smoke gate
+        run: node ../scripts/conformance/run-wpt.mjs --binary target/x86_64-unknown-linux-gnu/release/steer
+      - name: Run hermetic Test262 smoke gate
+        run: node ../scripts/conformance/run-test262.mjs --binary target/x86_64-unknown-linux-gnu/release/steer
+      - name: Verify the exact release CLI contract
+        run: node ../scripts/verify-cli-contract.mjs --binary target/x86_64-unknown-linux-gnu/release/steer
+      - name: Verify native package and container contract
+        run: node ../bench/verify-native-packaging.mjs --binary target/x86_64-unknown-linux-gnu/release/steer
+      - run: cargo build --workspace --target x86_64-unknown-linux-gnu
+      - run: cargo build --workspace --target wasm32-wasip1
+
+  native-macos:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable action
+        with:
+          toolchain: 1.94.1
+          targets: aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - name: Test macOS library, binary, and integration targets
+        run: cargo test --workspace --locked --lib --bins --tests --target aarch64-apple-darwin
+      - run: cargo build --workspace --locked --target aarch64-apple-darwin

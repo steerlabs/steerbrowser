@@ -1,0 +1,158 @@
+{
+  "task": {
+    "id": "23-wiktionary",
+    "title": "Wiktionary: look up 'serendipity', read etymology + click into a related word",
+    "description": "Server-rendered MediaWiki sibling site. Cross-article navigation."
+  },
+  "startedAt": "2026-05-14T05:39:58.613Z",
+  "durationMs": 961,
+  "status": "pass",
+  "finalUrl": "https://en.wiktionary.org/wiki/serendipity",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://en.wiktionary.org/wiki/serendipity",
+      "status": "pass",
+      "durationMs": 730,
+      "details": {
+        "finalUrl": "https://en.wiktionary.org/wiki/serendipity",
+        "title": "serendipity - Wiktionary, the free dictionary",
+        "textLength": 9463,
+        "interactables": 358,
+        "links": 325,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm Wiktionary page for serendipity",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Extract etymology text if present",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "From Serendip (“variant of Serendib: Ceylon, Sri Lanka”) +‎ -ity. Coined by English writer and politician Horace Walpole in 1754 based on the Persian story of the Three Princes of Serendip, who (Walpole wrote to a friend..."
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Find a definition list entry",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "The phenomenon of making an unplanned, fortunate discovery through a combination of unexpected circumstances and insightful recognition.\nAntonyms: Murphy's law, perfect storm\n1754, Horace Walpole, The Letters of Horace W..."
+      }
+    },
+    {
+      "index": 5,
+      "op": "act",
+      "description": "Scroll down a bit",
+      "status": "pass",
+      "durationMs": 209,
+      "details": {
+        "finalUrl": "https://en.wiktionary.org/wiki/serendipity",
+        "interactables": 358,
+        "textLength": 9463,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Find an internal wikilink in the etymology / related word",
+      "status": "pass",
+      "durationMs": 6,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "/wiki/serendipity",
+            "/wiki/sagacity",
+            "/wiki/serendipities#English"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    }
+  ],
+  "captures": {
+    "etymology": "From Serendip (“variant of Serendib: Ceylon, Sri Lanka”) +‎ -ity. Coined by English writer and politician Horace Walpole in 1754 based on the Persian story of the Three Princes of Serendip, who (Walpole wrote to a friend) were “always making discoveries, by accidents and sagacity, of things which they were not in quest",
+    "definition_excerpt": "The phenomenon of making an unplanned, fortunate discovery through a combination of unexpected circumstances and insightful recognition.\nAntonyms: Murphy's law, perfect storm\n1754, Horace Walpole, The Letters of Horace Walpole, vol. 2, Lett",
+    "internal_wikilinks": [
+      "/wiki/serendipity",
+      "/wiki/sagacity",
+      "/wiki/serendipities#English",
+      "/wiki/phenomenon",
+      "/wiki/unplanned"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 1,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

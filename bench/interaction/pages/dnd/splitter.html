@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitter and resizable panel</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; user-select: none; }
+  #srow { position: relative; width: 820px; margin-bottom: 30px; }
+  #mark-520 { position: absolute; left: 520px; top: 0; width: 12px; height: 20px; background: #f59e0b; }
+  #split { display: flex; margin-top: 26px; width: 800px; height: 160px; border: 1px solid #999; }
+  #pane-left { width: 300px; background: #dbeafe; overflow: hidden; }
+  #divider { width: 10px; background: #6b7280; cursor: col-resize; }
+  #pane-right { flex: 1; background: #dcfce7; }
+  #rwrap { position: relative; width: 620px; height: 260px; }
+  #rpanel { position: absolute; left: 0; top: 0; width: 200px; height: 120px; background: #ede9fe; border: 2px solid #8b5cf6; }
+  #rhandle { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: #6d28d9; cursor: nwse-resize; }
+  #rtarget { position: absolute; left: 330px; top: 210px; width: 12px; height: 12px; background: #f59e0b; }
+</style>
+</head>
+<body>
+<h1>Drag the divider / the corner handle</h1>
+
+<div id="srow">
+  <div id="mark-520"></div>
+  <div id="split">
+    <div id="pane-left">left pane</div>
+    <div id="divider"></div>
+    <div id="pane-right">right pane</div>
+  </div>
+</div>
+
+<div id="rwrap">
+  <div id="rpanel">panel<div id="rhandle"></div></div>
+  <div id="rtarget"></div>
+</div>
+
+<script>
+  // splitter: classic mousedown on divider + document mousemove
+  const split = document.getElementById("split");
+  const paneLeft = document.getElementById("pane-left");
+  let sDrag = false;
+  document.getElementById("divider").addEventListener("mousedown", () => { sDrag = true; });
+  document.addEventListener("mousemove", (e) => {
+    if (!sDrag) return;
+    const r = split.getBoundingClientRect();
+    const w = Math.max(80, Math.min(700, e.clientX - r.left - 5));
+    paneLeft.style.width = w + "px";
+  });
+  document.addEventListener("mouseup", () => { sDrag = false; });
+
+  // corner resize handle
+  const rpanel = document.getElementById("rpanel");
+  let rDrag = false;
+  document.getElementById("rhandle").addEventListener("mousedown", (e) => {
+    rDrag = true;
+    e.preventDefault();
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (!rDrag) return;
+    const r = rpanel.getBoundingClientRect();
+    rpanel.style.width = Math.max(60, Math.min(560, e.clientX - r.left)) + "px";
+    rpanel.style.height = Math.max(40, Math.min(240, e.clientY - r.top)) + "px";
+  });
+  document.addEventListener("mouseup", () => { rDrag = false; });
+</script>
+</body>
+</html>

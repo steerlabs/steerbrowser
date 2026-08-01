@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Number stepper</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; }
+  .spinner { display: inline-flex; align-items: center; gap: 8px; }
+  #qty { width: 80px; font-size: 18px; padding: 6px; }
+  button { width: 36px; height: 36px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>Number stepper / spinner</h1>
+<div class="spinner">
+  <button type="button" id="dec" aria-label="Decrease">-</button>
+  <input id="qty" type="number" min="0" max="99" value="3" step="1">
+  <button type="button" id="inc" aria-label="Increase">+</button>
+</div>
+<p>value: <span id="qty-echo">3</span></p>
+<script>
+  const qty = document.getElementById("qty");
+  const echo = document.getElementById("qty-echo");
+  function sync() { echo.textContent = qty.value; }
+  qty.addEventListener("input", sync);
+  qty.addEventListener("change", sync);
+  document.getElementById("inc").addEventListener("click", () => {
+    qty.stepUp();
+    sync();
+    qty.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  document.getElementById("dec").addEventListener("click", () => {
+    qty.stepDown();
+    sync();
+    qty.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+</script>
+</body>
+</html>

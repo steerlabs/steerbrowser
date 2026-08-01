@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom calendar widget</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  #cal { width: 22rem; border: 1px solid #999; padding: 0.75rem; }
+  #cal-head { display: flex; justify-content: space-between; align-items: center; }
+  #grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 0.5rem; }
+  #grid button { padding: 0.4rem 0; }
+  #grid button[aria-selected="true"] { background: #06c; color: #fff; }
+  #grid button:disabled { opacity: 0.35; }
+</style>
+</head>
+<body>
+<h1>Deterministic calendar (starts on June 2031, min 2031-06-10)</h1>
+
+<div id="cal">
+  <div id="cal-head">
+    <button id="cal-prev" type="button">‹ prev</button>
+    <strong id="cal-title"></strong>
+    <button id="cal-next" type="button">next ›</button>
+  </div>
+  <div id="grid"></div>
+</div>
+<p>Picked: <span id="picked">none</span></p>
+
+<script>
+  // Fixed start month + min date make every assertion date-independent.
+  const MIN = new Date(2031, 5, 10); // 2031-06-10
+  let year = 2031;
+  let month = 5; // June (0-based)
+  let picked = null;
+
+  const MONTHS = ["January","February","March","April","May","June",
+                  "July","August","September","October","November","December"];
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+
+  function render() {
+    document.getElementById("cal-title").textContent = `${MONTHS[month]} ${year}`;
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    const firstDow = new Date(year, month, 1).getDay();
+    for (let i = 0; i < firstDow; i++) grid.appendChild(document.createElement("span"));
+    const days = new Date(year, month + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = `day-${d}`;
+      b.textContent = String(d);
+      const date = new Date(year, month, d);
+      if (date < MIN) b.disabled = true;
+      const isoStr = iso(year, month, d);
+      b.setAttribute("aria-selected", picked === isoStr ? "true" : "false");
+      b.addEventListener("click", () => {
+        picked = isoStr;
+        document.getElementById("picked").textContent = picked;
+        render();
+      });
+      grid.appendChild(b);
+    }
+  }
+
+  document.getElementById("cal-prev").addEventListener("click", () => {
+    month -= 1;
+    if (month < 0) { month = 11; year -= 1; }
+    render();
+  });
+  document.getElementById("cal-next").addEventListener("click", () => {
+    month += 1;
+    if (month > 11) { month = 0; year += 1; }
+    render();
+  });
+
+  // Roving keyboard focus: arrows move between day buttons, Enter activates
+  // (native button behavior fires the click handler).
+  document.getElementById("grid").addEventListener("keydown", (e) => {
+    const m = /^day-(\d+)$/.exec(e.target.id || "");
+    if (!m) return;
+    const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const next = document.getElementById(`day-${Number(m[1]) + delta}`);
+    if (next && !next.disabled) next.focus();
+  });
+
+  render();
+</script>
+</body>
+</html>

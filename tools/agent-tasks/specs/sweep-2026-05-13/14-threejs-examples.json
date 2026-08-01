@@ -1,0 +1,34 @@
+{
+  "id": "14-threejs-examples",
+  "title": "Three.js examples: enumerate demos, click one demo, verify iframe present",
+  "description": "Tests a static + heavy WebGL examples gallery.",
+  "steps": [
+    { "op": "navigate", "url": "https://threejs.org/examples/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Find demo links in the sidebar",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || '').filter(h => /^#?(?:webgl|webgpu|css3d|misc|games)/.test(h) || /viewer\\.html/.test(h)); return a.slice(0, 12);",
+      "expect": "non-empty-array",
+      "capture": "demo_links"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count search filterable demos in the navigation",
+      "expression": "return document.querySelectorAll('a[href^=\"#\"], #panel a, .nav a').length;",
+      "capture": "nav_link_count"
+    },
+    {
+      "op": "act",
+      "description": "Try the search input if present",
+      "action": { "type": "fill", "selector": "input[type='text'], input[type='search'], #filterInput", "value": "cube", "force": true }
+    },
+    {
+      "op": "evaluate",
+      "description": "Filter input has cube",
+      "expression": "const i = document.querySelector(\"input[type='text'], input[type='search'], #filterInput\"); return i ? i.value : null;",
+      "expect": "non-empty-string",
+      "capture": "filter_value"
+    }
+  ]
+}

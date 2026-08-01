@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seed Component Gallery</title>
+</head>
+<body>
+<h1>Seed components</h1>
+
+<!-- text input + live echo -->
+<label>Name <input id="name" type="text" placeholder="your name"></label>
+<output id="name-echo"></output>
+<script>
+  document.getElementById("name").addEventListener("input", (e) => {
+    document.getElementById("name-echo").textContent = "Hello " + e.target.value;
+  });
+</script>
+
+<!-- button click counter -->
+<button id="inc" type="button">increment</button>
+<span id="count" data-count="0">0</span>
+<script>
+  document.getElementById("inc").addEventListener("click", () => {
+    const el = document.getElementById("count");
+    const n = Number(el.dataset.count) + 1;
+    el.dataset.count = String(n);
+    el.textContent = String(n);
+  });
+</script>
+
+<!-- checkbox -->
+<label><input id="agree" type="checkbox"> agree</label>
+<span id="agree-state">no</span>
+<script>
+  document.getElementById("agree").addEventListener("change", (e) => {
+    document.getElementById("agree-state").textContent = e.target.checked ? "yes" : "no";
+  });
+</script>
+
+<!-- native select -->
+<select id="country">
+  <option value="">--</option>
+  <option value="us">United States</option>
+  <option value="ca">Canada</option>
+  <option value="jp">Japan</option>
+</select>
+<span id="country-echo"></span>
+<script>
+  document.getElementById("country").addEventListener("change", (e) => {
+    document.getElementById("country-echo").textContent = e.target.value;
+  });
+</script>
+
+<!-- range slider -->
+<input id="vol" type="range" min="0" max="100" value="0" step="1">
+<span id="vol-echo">0</span>
+<script>
+  document.getElementById("vol").addEventListener("input", (e) => {
+    document.getElementById("vol-echo").textContent = e.target.value;
+  });
+</script>
+
+</body>
+</html>

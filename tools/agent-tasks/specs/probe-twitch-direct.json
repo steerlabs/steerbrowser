@@ -1,0 +1,13 @@
+{
+  "id": "probe-twitch-direct",
+  "title": "Direct globals check",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "wait", "ms": 4000 },
+    {
+      "op": "evaluate",
+      "capture": "info",
+      "expression": "(()=>{ const out = {}; for (const key of ['webpackChunk_app','webpackChunk_app_video','webpackChunk_consumer_v2','webpackJsonp','__webpack_require__','__INITIAL_STATE__','__APOLLO_DATA__','__TwitchEnvironment','__TwitchAds','__SENTRY__','__BugsnagClient__','React','ReactDOM']) { try { out[key] = typeof window[key] === 'undefined' ? null : (Array.isArray(window[key]) ? `[Array len=${window[key].length}]` : (typeof window[key])); } catch(e){ out[key] = 'errored'; } } out._propCount = Object.getOwnPropertyNames(window).length; out._allWindowKeys = Object.getOwnPropertyNames(window).filter(k=>!['document','console','location','navigator','window','self','top','parent','globalThis'].includes(k) && !k.startsWith('__steer') && !k.startsWith('HTML') && !k.startsWith('SVG') && !k.startsWith('CSS') && !k.startsWith('Performance') && !k.startsWith('IDB') && !k.startsWith('Web') && !k.startsWith('Authenticator') && !k.startsWith('Audio') && !k.startsWith('Permissions')).slice(0,30); return out; })()"
+    }
+  ]
+}

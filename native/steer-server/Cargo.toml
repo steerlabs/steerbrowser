@@ -1,0 +1,38 @@
+[package]
+name = "steer-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+base64 = "0.22"
+bytes = "1"
+futures = "0.3"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+png = "0.17"
+regex = "1"
+reqwest = { workspace = true, features = ["blocking"] }
+url = "2"
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+steer-core = { path = "../steer-core" }
+steer-engine = { path = "../steer-engine" }
+steer-fingerprint = { path = "../steer-fingerprint" }
+steer-net = { path = "../steer-net" }
+
+[dev-dependencies]
+rustls = { version = "0.23", features = ["ring"] }
+rustls-pemfile = "2"
+tungstenite = "0.24"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tikv-jemalloc-sys = "0.6"
+tikv-jemallocator = "0.6"

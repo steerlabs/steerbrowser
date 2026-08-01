@@ -1,0 +1,30 @@
+{
+  "id": "02b-github-issues-deep-inspect",
+  "title": "GitHub: load /vercel/next.js/issues directly, capture rendered titles",
+  "description": "Bypass the in-app PJAX click and full-load /issues to disentangle whether GitHub's PJAX nav or the issues page itself is the failure point.",
+  "steps": [
+    { "op": "navigate", "url": "https://github.com/vercel/next.js/issues" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page text length and key DOM markers",
+      "expression": "return { textLen: document.body.innerText.length, hasIssuesContainer: Boolean(document.querySelector('.js-active-navigation-container, [data-testid=\"issue-list\"], .js-issue-row')), rowsClassic: document.querySelectorAll('.js-issue-row').length, rowsModern: document.querySelectorAll('[data-testid=\"issue-row\"]').length };",
+      "expect": "truthy",
+      "capture": "issues_dom_shape"
+    },
+    {
+      "op": "evaluate",
+      "description": "Scrape titles using BOTH classic and modern markup",
+      "expression": "const classic = Array.from(document.querySelectorAll('.js-issue-row a.markdown-title, .js-issue-row a.Link--primary')).map(n => (n.textContent || '').trim()); const modern = Array.from(document.querySelectorAll('[data-testid=\"issue-row\"] a, [data-testid=\"issue-row-title\"]')).map(n => (n.textContent || '').trim()); return { classic, modern };",
+      "expect": "truthy",
+      "capture": "title_pairs"
+    },
+    {
+      "op": "evaluate",
+      "description": "Anchor any anchor whose href is /vercel/next.js/issues/<num>",
+      "expression": "return Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href')).filter(h => h && /^\\/vercel\\/next\\.js\\/issues\\/\\d+$/.test(h)).slice(0, 5);",
+      "expect": "non-empty-array",
+      "capture": "issue_links"
+    }
+  ]
+}

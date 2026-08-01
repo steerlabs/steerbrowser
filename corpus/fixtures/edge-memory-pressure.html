@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Memory Pressure</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel"><h1>Memory Pressure</h1><input id="memory-query" placeholder="Search dataset"><button id="memory-run" type="button">Run</button><p id="memory-status" class="status" data-count="0">0</p></section>
+  </main>
+  <script>
+(() => {
+    const dataset = Array.from({ length: 1200 }, (_, index) => ({ id: index + 1, name: 'Item ' + (index + 1), bucket: index % 3 === 0 ? 'alpha' : index % 3 === 1 ? 'beta' : 'gamma' }));
+    document.querySelector('#memory-run').addEventListener('click', () => {
+      const query = document.querySelector('#memory-query').value.trim().toLowerCase();
+      const matches = dataset.filter((item) => item.bucket.includes(query) || item.name.toLowerCase().includes(query));
+      document.querySelector('#memory-status').dataset.count = String(matches.length);
+      document.querySelector('#memory-status').textContent = String(matches.length);
+    });
+  })();
+  </script>
+</body>
+</html>

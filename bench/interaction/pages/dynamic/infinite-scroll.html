@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infinite scroll (scroll-event driven)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  header { position: fixed; top: 0; right: 0; background: #fff; padding: 4px 10px; border: 1px solid #ccc; z-index: 2; font-size: 14px; }
+  .item { height: 80px; box-sizing: border-box; border-bottom: 1px solid #eee; padding: 10px 16px; }
+</style>
+</head>
+<body>
+<header>items: <span id="count">0</span> &middot; batches: <span id="batches">0</span> &middot; <span id="status">idle</span></header>
+<div id="list"></div>
+<script>
+  const list = document.getElementById("list");
+  let batches = 0;
+  let loading = false;
+  function addItems(n) {
+    const start = list.children.length;
+    for (let i = 0; i < n; i++) {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.textContent = "Item " + (start + i + 1);
+      list.appendChild(div);
+    }
+    document.getElementById("count").textContent = String(list.children.length);
+  }
+  addItems(30); // 30 * 80px = 2400px of initial content
+  window.addEventListener("scroll", () => {
+    if (loading) return;
+    const nearBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 160;
+    if (!nearBottom) return;
+    loading = true;
+    document.getElementById("status").textContent = "loading";
+    // Simulated network fetch.
+    setTimeout(() => {
+      addItems(10);
+      batches += 1;
+      document.getElementById("batches").textContent = String(batches);
+      document.getElementById("status").textContent = "idle";
+      loading = false;
+    }, 250);
+  });
+</script>
+</body>
+</html>

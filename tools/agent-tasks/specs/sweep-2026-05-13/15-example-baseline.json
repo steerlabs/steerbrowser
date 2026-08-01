@@ -1,0 +1,28 @@
+{
+  "id": "15-example-baseline",
+  "title": "example.com: baseline navigation + content extraction",
+  "description": "Sanity baseline. Confirms the engine returns correct content on the simplest possible page.",
+  "steps": [
+    { "op": "navigate", "url": "https://example.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page title is 'Example Domain'",
+      "expression": "return (document.title || '').includes('Example Domain');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Body contains canonical example.com paragraph",
+      "expression": "return /This domain is for use in (?:illustrative|documentation) examples/i.test(document.body && document.body.textContent || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Has the IANA link",
+      "expression": "const a = document.querySelector('a[href*=\"iana.org\"]'); return a ? a.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "iana_href"
+    }
+  ]
+}

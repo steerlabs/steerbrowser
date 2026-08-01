@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WebGL Probe Fixture</title>
+</head>
+<body>
+  <canvas id="gl" width="64" height="64"></canvas>
+  <script>
+    (function () {
+      var canvas = document.querySelector("#gl");
+      var gl = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+      var report = { present: !!gl, checks: {}, methods: [] };
+      if (!gl) {
+        window.__webglProbeReport = report;
+        return;
+      }
+      var required = [
+        "createTexture", "deleteTexture", "bindTexture", "activeTexture",
+        "createFramebuffer", "bindFramebuffer", "createRenderbuffer", "bindRenderbuffer",
+        "deleteBuffer", "deleteProgram", "deleteShader", "getUniformLocation",
+        "getAttribLocation", "uniform1f", "uniformMatrix4fv", "vertexAttribPointer",
+        "enableVertexAttribArray", "texImage2D", "texSubImage2D", "texParameteri",
+        "generateMipmap", "pixelStorei", "framebufferTexture2D", "renderbufferStorage",
+        "drawElements", "blendFunc", "depthFunc", "stencilFunc", "colorMask",
+        "cullFace", "frontFace", "scissor", "lineWidth", "polygonOffset", "readPixels",
+        "isContextLost", "getError"
+      ];
+      report.methods = required.filter(function (name) { return typeof gl[name] !== "function"; });
+      report.checks.methods = report.methods.length === 0;
+
+      var vertex = gl.createShader(gl.VERTEX_SHADER);
+      gl.shaderSource(vertex, "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }");
+      gl.compileShader(vertex);
+      var fragment = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(fragment, "void main(){ gl_FragColor = vec4(1.0); }");
+      gl.compileShader(fragment);
+      report.checks.shader = gl.getShaderParameter(vertex, gl.COMPILE_STATUS) === true && gl.getShaderInfoLog(vertex) === "";
+
+      var program = gl.createProgram();
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      gl.useProgram(program);
+      report.checks.program = gl.getProgramParameter(program, gl.LINK_STATUS) === true && gl.getProgramInfoLog(program) === "";
+
+      var buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(program, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var uniform = gl.getUniformLocation(program, "u_color");
+      gl.uniform1f(uniform, 1);
+      gl.uniformMatrix4fv(uniform, false, new Float32Array(16));
+
+      var texture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16));
+      gl.generateMipmap(gl.TEXTURE_2D);
+
+      var framebuffer = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+      report.checks.framebuffer = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.drawElements(gl.TRIANGLES, 0, gl.UNSIGNED_SHORT, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.clearColor(0.1, 0.32, 0.78, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      var pixels = new Uint8Array(16);
+      gl.readPixels(0, 0, 2, 2, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      report.pixels = Array.from(pixels);
+      report.checks.readPixels = pixels.length === 16 && pixels.every(function (value, index) {
+        return Math.abs(value - [26, 82, 199, 255][index % 4]) <= 1;
+      });
+      report.clearDataUrl = canvas.toDataURL("image/png");
+      report.checks.clearVisible = report.clearDataUrl.indexOf("data:image/png;base64,") === 0 && report.clearDataUrl.length > 1000;
+      report.checks.errors = gl.getError() === gl.NO_ERROR && gl.isContextLost() === false;
+      report.checks.objects = gl.isShader(vertex) && gl.isProgram(program) && gl.isBuffer(buffer) && gl.isTexture(texture);
+      report.checks.contextLock = canvas.getContext("2d") === null;
+      report.checks.webgl2 = !gl.createVertexArray || !!gl.createVertexArray();
+      report.allPassed = Object.keys(report.checks).every(function (key) { return report.checks[key]; });
+      window.__webglProbeReport = report;
+    })();
+  </script>
+</body>
+</html>

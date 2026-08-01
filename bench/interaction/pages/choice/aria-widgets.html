@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choice: ARIA widgets</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  [role="listbox"] { list-style: none; margin: 4px 0; padding: 4px; border: 1px solid #999; width: 220px; }
+  [role="option"] { padding: 4px 8px; cursor: pointer; }
+  [role="option"][aria-selected="true"] { background: #cde; font-weight: bold; }
+  [role="option"].active { outline: 2px solid #36c; }
+  button { padding: 6px 12px; }
+  h2 { margin-top: 28px; }
+</style>
+</head>
+<body>
+<h1>ARIA choice widgets (no native selects here)</h1>
+
+<!-- 1. custom dropdown: button opens a listbox popup, click option selects -->
+<h2>Dropdown</h2>
+<button id="fruit-btn" type="button" aria-haspopup="listbox" aria-expanded="false">Choose fruit</button>
+<ul id="fruit-list" role="listbox" aria-label="Fruit" hidden>
+  <li id="fruit-opt-apple"  role="option" aria-selected="false" data-value="apple">Apple</li>
+  <li id="fruit-opt-banana" role="option" aria-selected="false" data-value="banana">Banana</li>
+  <li id="fruit-opt-cherry" role="option" aria-selected="false" data-value="cherry">Cherry</li>
+  <li id="fruit-opt-mango"  role="option" aria-selected="false" data-value="mango">Mango</li>
+</ul>
+<span>fruit: <output id="fruit-echo">none</output></span>
+<script>
+  (() => {
+    const btn = document.getElementById("fruit-btn");
+    const list = document.getElementById("fruit-list");
+    btn.addEventListener("click", () => {
+      const open = list.hidden;
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    Array.from(list.children).forEach((opt) => {
+      opt.addEventListener("click", () => {
+        Array.from(list.children).forEach((o) => o.setAttribute("aria-selected", "false"));
+        opt.setAttribute("aria-selected", "true");
+        btn.textContent = opt.textContent;
+        document.getElementById("fruit-echo").textContent = opt.dataset.value;
+        list.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
+</script>
+
+<!-- 2. always-visible single-select listbox -->
+<h2>Listbox (single)</h2>
+<ul id="size-list" role="listbox" aria-label="Size">
+  <li id="size-s" role="option" aria-selected="false" data-value="s">Small</li>
+  <li id="size-m" role="option" aria-selected="false" data-value="m">Medium</li>
+  <li id="size-l" role="option" aria-selected="false" data-value="l">Large</li>
+</ul>
+<span>size: <output id="size-echo">none</output></span>
+<script>
+  (() => {
+    const list = document.getElementById("size-list");
+    Array.from(list.children).forEach((opt) => {
+      opt.addEventListener("click", () => {
+        Array.from(list.children).forEach((o) => o.setAttribute("aria-selected", "false"));
+        opt.setAttribute("aria-selected", "true");
+        document.getElementById("size-echo").textContent = opt.dataset.value;
+      });
+    });
+  })();
+</script>
+
+<!-- 3. multi-select listbox: clicking toggles each option independently -->
+<h2>Listbox (multi)</h2>
+<ul id="tag-list" role="listbox" aria-label="Tags" aria-multiselectable="true">
+  <li id="tag-html" role="option" aria-selected="false" data-value="html">HTML</li>
+  <li id="tag-css"  role="option" aria-selected="false" data-value="css">CSS</li>
+  <li id="tag-js"   role="option" aria-selected="false" data-value="js">JS</li>
+  <li id="tag-svg"  role="option" aria-selected="false" data-value="svg">SVG</li>
+</ul>
+<span>tags: <output id="tag-echo">none</output> (<output id="tag-count">0</output>)</span>
+<script>
+  (() => {
+    const list = document.getElementById("tag-list");
+    const sync = () => {
+      const picked = Array.from(list.children)
+        .filter((o) => o.getAttribute("aria-selected") === "true")
+        .map((o) => o.dataset.value);
+      document.getElementById("tag-echo").textContent = picked.length ? picked.join(",") : "none";
+      document.getElementById("tag-count").textContent = String(picked.length);
+    };
+    Array.from(list.children).forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const on = opt.getAttribute("aria-selected") === "true";
+        opt.setAttribute("aria-selected", on ? "false" : "true");
+        sync();
+      });
+    });
+  })();
+</script>
+
+<!-- 4. editable combobox: typing filters the listbox, click or Enter selects -->
+<h2>Combobox (filtering)</h2>
+<input id="lang-input" type="text" role="combobox" aria-expanded="false"
+       aria-controls="lang-listbox" aria-autocomplete="list" placeholder="language...">
+<ul id="lang-listbox" role="listbox" aria-label="Language" hidden>
+  <li id="lang-opt-javascript" role="option" aria-selected="false">JavaScript</li>
+  <li id="lang-opt-java"       role="option" aria-selected="false">Java</li>
+  <li id="lang-opt-python"     role="option" aria-selected="false">Python</li>
+  <li id="lang-opt-ruby"       role="option" aria-selected="false">Ruby</li>
+  <li id="lang-opt-rust"       role="option" aria-selected="false">Rust</li>
+</ul>
+<span>lang: <output id="lang-echo">none</output></span>
+<script>
+  (() => {
+    const input = document.getElementById("lang-input");
+    const list = document.getElementById("lang-listbox");
+    const options = Array.from(list.children);
+    let activeIdx = -1;
+
+    const visible = () => options.filter((o) => !o.hidden);
+    const setOpen = (open) => {
+      list.hidden = !open;
+      input.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) { activeIdx = -1; paintActive(); }
+    };
+    const paintActive = () => {
+      const vis = visible();
+      options.forEach((o) => o.classList.remove("active"));
+      if (activeIdx >= 0 && activeIdx < vis.length) {
+        vis[activeIdx].classList.add("active");
+        input.setAttribute("aria-activedescendant", vis[activeIdx].id);
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
+    };
+    const applyFilter = () => {
+      const q = input.value.toLowerCase();
+      options.forEach((o) => { o.hidden = o.textContent.toLowerCase().indexOf(q) < 0; });
+    };
+    const pick = (opt) => {
+      options.forEach((o) => o.setAttribute("aria-selected", "false"));
+      opt.setAttribute("aria-selected", "true");
+      input.value = opt.textContent;
+      document.getElementById("lang-echo").textContent = opt.textContent;
+      setOpen(false);
+    };
+
+    input.addEventListener("input", () => {
+      applyFilter();
+      activeIdx = -1;
+      setOpen(true);
+      paintActive();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (list.hidden) { applyFilter(); setOpen(true); activeIdx = 0; }
+        else activeIdx = Math.min(activeIdx + 1, visible().length - 1);
+        paintActive();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = Math.max(activeIdx - 1, 0);
+        paintActive();
+      } else if (e.key === "Enter") {
+        const vis = visible();
+        if (!list.hidden && activeIdx >= 0 && activeIdx < vis.length) pick(vis[activeIdx]);
+      } else if (e.key === "Escape") {
+        setOpen(false);
+      }
+    });
+    options.forEach((opt) => opt.addEventListener("click", () => pick(opt)));
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "task": {
+    "id": "32-rxjs-docs",
+    "title": "rxjs.dev (Angular docs site): navigate, follow side-nav, verify content",
+    "description": "Angular SPA. Tests heavy hydration + client-side route."
+  },
+  "startedAt": "2026-05-14T05:41:46.923Z",
+  "durationMs": 1063,
+  "status": "pass",
+  "finalUrl": "https://rxjs.dev/guide/overview",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://rxjs.dev/guide/overview",
+      "status": "pass",
+      "durationMs": 1054,
+      "details": {
+        "finalUrl": "https://rxjs.dev/guide/overview",
+        "title": "RxJS",
+        "textLength": 454,
+        "interactables": 0,
+        "links": 0,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title indicates RxJS",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Document SPA bootstrap state for this Angular app",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "textlen": 546,
+          "anchors": 0,
+          "scripts": 10,
+          "rootChildren": null
+        }
+      }
+    }
+  ],
+  "captures": {
+    "spa_state": {
+      "textlen": 546,
+      "anchors": 0,
+      "scripts": 10,
+      "rootChildren": null
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "info",
+          "message": " ____           _ ____      \n|  _ \\ __  __  | / ___|    \n| |_) |\\ \\/ /  | \\___ \\  \n|  _ <  >  < |_| |___) |    \n|_| \\_\\/_/\\_\\___/|____/ \n\nTo start experimenting with RxJS: https://stackblitz.com/edit/rxjs\n"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: ReferenceError: HTMLFrameSetElement is not defined\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:33893\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:34503\n    at I.__load_patch (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:1448)\n    at Object.4924 (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:33295)\n    at r (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:127)\n    at Object.7435 (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:203)\n    at r (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:127)\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:37152\n    at f (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:3422)\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:64"
+        },
+        {
+          "level": "error",
+          "message": "ERROR Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled Promise rejection: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations ; Zone: <root> ; Task: Promise.then ; Value: Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909) Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://rxjs.dev/#inline-script-2",
+          "message": "TypeError: Cannot read properties of undefined (reading 'indexOf')\n    at https://rxjs.dev/:7:11\n    at https://rxjs.dev/:9:5"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 3,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 1,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "info",
+          "message": " ____           _ ____      \n|  _ \\ __  __  | / ___|    \n| |_) |\\ \\/ /  | \\___ \\  \n|  _ <  >  < |_| |___) |    \n|_| \\_\\/_/\\_\\___/|____/ \n\nTo start experimenting with RxJS: https://stackblitz.com/edit/rxjs\n"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: ReferenceError: HTMLFrameSetElement is not defined\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:33893\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:34503\n    at I.__load_patch (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:1448)\n    at Object.4924 (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:33295)\n    at r (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:127)\n    at Object.7435 (https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:203)\n    at r (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:127)\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:37152\n    at f (https://rxjs.dev/runtime.51fc7277934e8a52.js:1:3422)\n    at https://rxjs.dev/polyfills.bc9d8207f7e2cd6f.js:1:64"
+        },
+        {
+          "level": "error",
+          "message": "ERROR Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909)"
+        },
+        {
+          "level": "error",
+          "message": "Unhandled Promise rejection: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations ; Zone: <root> ; Task: Promise.then ; Value: Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909) Error: The animation trigger \"transform\" has failed to build due to the following errors:\n - The provided animation property \"box-shadow\" is not a supported CSS property for animations\n    at D.registerTrigger (https://rxjs.dev/main.c7428e100951acee.js:1:393945)\n    at ve (https://rxjs.dev/main.c7428e100951acee.js:1:407496)\n    at Array.forEach (<anonymous>)\n    at D.createRenderer (https://rxjs.dev/main.c7428e100951acee.js:1:407555)\n    at mv (https://rxjs.dev/main.c7428e100951acee.js:1:241846)\n    at https://rxjs.dev/main.c7428e100951acee.js:1:237280\n    at tu (https://rxjs.dev/main.c7428e100951acee.js:1:237371)\n    at Object.Mu (https://rxjs.dev/main.c7428e100951acee.js:1:253337)\n    at template (https://rxjs.dev/main.c7428e100951acee.js:1:88000)\n    at zh (https://rxjs.dev/main.c7428e100951acee.js:1:236909)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://rxjs.dev/#inline-script-2",
+          "message": "TypeError: Cannot read properties of undefined (reading 'indexOf')\n    at https://rxjs.dev/:7:11\n    at https://rxjs.dev/:9:5"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 3,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 1,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

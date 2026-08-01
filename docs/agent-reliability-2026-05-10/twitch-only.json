@@ -1,0 +1,78 @@
+{
+  "summary": {
+    "total": 1,
+    "byStatus": {
+      "pass": 1,
+      "partial": 0,
+      "fail": 0,
+      "skip": 0
+    },
+    "byCategory": {
+      "media": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      }
+    },
+    "byRootCause": {
+      "anti-bot-block": 0,
+      "anti-bot-soft-gate": 0,
+      "navigation-timeout": 0,
+      "network-transport": 0,
+      "hydration-incomplete": 0,
+      "selector-resolution": 0,
+      "action-no-effect": 0,
+      "observation-truncation": 0,
+      "extraction-shape": 0,
+      "value-mismatch": 0,
+      "performance": 0,
+      "harness-error": 0,
+      "other": 0
+    }
+  },
+  "reports": [
+    {
+      "scenario": {
+        "id": "16-twitch-directory",
+        "category": "media",
+        "title": "Twitch: top games directory has thumbnails",
+        "description": "Twitch is a heavy React SPA. Open /directory and check that the games grid hydrated.",
+        "startUrl": "https://www.twitch.tv/directory"
+      },
+      "startedAt": "2026-05-10T19:06:09.585Z",
+      "durationMs": 8490,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://www.twitch.tv/directory)",
+          "status": "pass",
+          "durationMs": 7707,
+          "details": {
+            "finalUrl": "https://www.twitch.tv/directory",
+            "title": "Twitch",
+            "textLength": 1490,
+            "linkCount": 19,
+            "controlCount": 39,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "directory.read",
+          "status": "pass",
+          "durationMs": 778,
+          "details": {
+            "preview": "{\"cards\":0,\"loginWall\":true}"
+          }
+        },
+        {
+          "name": "game-cards-or-login-wall",
+          "status": "pass",
+          "durationMs": 778
+        }
+      ],
+      "finalUrl": "https://www.twitch.tv/directory",
+      "notes": []
+    }
+  ]
+}

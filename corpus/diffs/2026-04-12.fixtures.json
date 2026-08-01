@@ -1,0 +1,1957 @@
+{
+  "date": "2026-04-12",
+  "label": "fixtures",
+  "oracleAvailable": true,
+  "entries": [
+    {
+      "url": "http://127.0.0.1:49907/spa-hash-routing.html",
+      "id": "fixture-spa-hash-routing",
+      "steer": {
+        "title": "Fixture SPA Hash Routing",
+        "textLength": 45,
+        "interactables": 3,
+        "links": 3,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/spa-hash-routing.html#home",
+          "http://127.0.0.1:49907/spa-hash-routing.html#settings",
+          "http://127.0.0.1:49907/spa-hash-routing.html#billing"
+        ],
+        "forms": [],
+        "loadMs": 1076,
+        "screenshotSize": 16919,
+        "textPreview": "SPA Hash Routing Home route content. home",
+        "finalUrl": "http://127.0.0.1:49907/spa-hash-routing.html"
+      },
+      "chrome": {
+        "title": "Fixture SPA Hash Routing",
+        "textLength": 63,
+        "interactables": 3,
+        "links": 3,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/spa-hash-routing.html#home",
+          "http://127.0.0.1:49907/spa-hash-routing.html#settings",
+          "http://127.0.0.1:49907/spa-hash-routing.html#billing"
+        ],
+        "forms": [],
+        "loadMs": 2630,
+        "screenshotSize": 55829,
+        "textPreview": "SPA Hash Routing Home Settings Billing Home route content. home",
+        "finalUrl": "http://127.0.0.1:49907/spa-hash-routing.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.75,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.534,
+        "visualDiffRegions": 968
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/spa-pushstate-routing.html",
+      "id": "fixture-spa-pushstate-routing",
+      "steer": {
+        "title": "Fixture SPA PushState Routing",
+        "textLength": 81,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1075,
+        "screenshotSize": 16963,
+        "textPreview": "SPA PushState Routing Overview Profile Overview dashboard panel. overview",
+        "finalUrl": "http://127.0.0.1:49907/spa-pushstate-routing.html"
+      },
+      "chrome": {
+        "title": "Fixture SPA PushState Routing",
+        "textLength": 73,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2492,
+        "screenshotSize": 65704,
+        "textPreview": "SPA PushState Routing Overview Profile Overview dashboard panel. overview",
+        "finalUrl": "http://127.0.0.1:49907/spa-pushstate-routing.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.635,
+        "visualDiffRegions": 1152
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/spa-link-intercept.html",
+      "id": "fixture-spa-link-intercept",
+      "steer": {
+        "title": "Fixture SPA Link Intercept",
+        "textLength": 65,
+        "interactables": 1,
+        "links": 1,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/reports/quarterly"
+        ],
+        "forms": [],
+        "loadMs": 1075,
+        "screenshotSize": 14372,
+        "textPreview": "SPA Link Intercept Open quarterly report Landing view. landing",
+        "finalUrl": "http://127.0.0.1:49907/spa-link-intercept.html"
+      },
+      "chrome": {
+        "title": "Fixture SPA Link Intercept",
+        "textLength": 62,
+        "interactables": 1,
+        "links": 1,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/reports/quarterly"
+        ],
+        "forms": [],
+        "loadMs": 2549,
+        "screenshotSize": 52953,
+        "textPreview": "SPA Link Intercept Open quarterly report Landing view. landing",
+        "finalUrl": "http://127.0.0.1:49907/spa-link-intercept.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.653,
+        "visualDiffRegions": 1108
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/spa-lazy-route.html",
+      "id": "fixture-spa-lazy-route",
+      "steer": {
+        "title": "Fixture SPA Lazy Route",
+        "textLength": 57,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1788,
+        "screenshotSize": 14999,
+        "textPreview": "SPA Lazy Route Load analytics route Shell route. shell",
+        "finalUrl": "http://127.0.0.1:49907/spa-lazy-route.html"
+      },
+      "chrome": {
+        "title": "Fixture SPA Lazy Route",
+        "textLength": 54,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2158,
+        "screenshotSize": 52242,
+        "textPreview": "SPA Lazy Route Load analytics route Shell route. shell",
+        "finalUrl": "http://127.0.0.1:49907/spa-lazy-route.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.67,
+        "visualDiffRegions": 1145
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/spa-redirect-chain.html",
+      "id": "fixture-spa-redirect-chain",
+      "steer": {
+        "title": "Fixture SPA Redirect Chain",
+        "textLength": 51,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1226,
+        "screenshotSize": 14999,
+        "textPreview": "SPA Redirect Chain Start redirect chain Ready. 0",
+        "finalUrl": "http://127.0.0.1:49907/spa-redirect-chain.html"
+      },
+      "chrome": {
+        "title": "Fixture SPA Redirect Chain",
+        "textLength": 48,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 873,
+        "screenshotSize": 53063,
+        "textPreview": "SPA Redirect Chain Start redirect chain Ready. 0",
+        "finalUrl": "http://127.0.0.1:49907/spa-redirect-chain.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.672,
+        "visualDiffRegions": 1150
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/form-validation.html",
+      "id": "fixture-form-validation",
+      "steer": {
+        "title": "Fixture Form Validation",
+        "textLength": 59,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [
+          {
+            "action": "",
+            "method": "GET",
+            "fields": [
+              {
+                "name": "",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "",
+                "type": "password",
+                "required": true
+              },
+              {
+                "name": "",
+                "type": "submit",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "loadMs": 1629,
+        "screenshotSize": 14351,
+        "textPreview": "Client-side Validation Email Password Submit idle",
+        "finalUrl": "http://127.0.0.1:49907/form-validation.html"
+      },
+      "chrome": {
+        "title": "Fixture Form Validation",
+        "textLength": 49,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [
+          {
+            "action": "http://127.0.0.1:49907/form-validation.html",
+            "method": "GET",
+            "fields": [
+              {
+                "name": "",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "",
+                "type": "password",
+                "required": true
+              },
+              {
+                "name": "",
+                "type": "submit",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "loadMs": 1318,
+        "screenshotSize": 50632,
+        "textPreview": "Client-side Validation Email Password Submit idle",
+        "finalUrl": "http://127.0.0.1:49907/form-validation.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.749,
+        "visualDiffRegions": 1163
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/form-multi-step.html",
+      "id": "fixture-form-multi-step",
+      "steer": {
+        "title": "Fixture Multi-step Form",
+        "textLength": 73,
+        "interactables": 6,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2330,
+        "screenshotSize": 14135,
+        "textPreview": "Multi-step Wizard Name Next Email Next Role AgentAnalystFinish step-1",
+        "finalUrl": "http://127.0.0.1:49907/form-multi-step.html"
+      },
+      "chrome": {
+        "title": "Fixture Multi-step Form",
+        "textLength": 34,
+        "interactables": 6,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1178,
+        "screenshotSize": 45021,
+        "textPreview": "Multi-step Wizard Name Next step-1",
+        "finalUrl": "http://127.0.0.1:49907/form-multi-step.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.625,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.749,
+        "visualDiffRegions": 1143
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/form-file-upload.html",
+      "id": "fixture-form-file-upload",
+      "steer": {
+        "title": "File Upload Fixture",
+        "textLength": 15,
+        "interactables": 4,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [
+          {
+            "action": "",
+            "method": "GET",
+            "fields": [
+              {
+                "name": "title",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "doc",
+                "type": "file",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "loadMs": 2994,
+        "screenshotSize": 12048,
+        "textPreview": "Drop files here",
+        "finalUrl": "http://127.0.0.1:49907/form-file-upload.html"
+      },
+      "chrome": {
+        "title": "File Upload Fixture",
+        "textLength": 15,
+        "interactables": 4,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [
+          {
+            "action": "http://127.0.0.1:49907/form-file-upload.html",
+            "method": "GET",
+            "fields": [
+              {
+                "name": "title",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "doc",
+                "type": "file",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "loadMs": 1235,
+        "screenshotSize": 46749,
+        "textPreview": "Drop files here",
+        "finalUrl": "http://127.0.0.1:49907/form-file-upload.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.095,
+        "visualDiffRegions": 438
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/form-autocomplete.html",
+      "id": "fixture-form-autocomplete",
+      "steer": {
+        "title": "Fixture Autocomplete",
+        "textLength": 28,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3715,
+        "screenshotSize": 13615,
+        "textPreview": "Autocomplete Fruit none",
+        "finalUrl": "http://127.0.0.1:49907/form-autocomplete.html"
+      },
+      "chrome": {
+        "title": "Fixture Autocomplete",
+        "textLength": 23,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1119,
+        "screenshotSize": 40787,
+        "textPreview": "Autocomplete Fruit none",
+        "finalUrl": "http://127.0.0.1:49907/form-autocomplete.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.726,
+        "visualDiffRegions": 1159
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/form-dynamic-fields.html",
+      "id": "fixture-form-dynamic-fields",
+      "steer": {
+        "title": "Fixture Dynamic Fields",
+        "textLength": 30,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3858,
+        "screenshotSize": 13496,
+        "textPreview": "Dynamic Fields Add field 0",
+        "finalUrl": "http://127.0.0.1:49907/form-dynamic-fields.html"
+      },
+      "chrome": {
+        "title": "Fixture Dynamic Fields",
+        "textLength": 26,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1125,
+        "screenshotSize": 40992,
+        "textPreview": "Dynamic Fields Add field 0",
+        "finalUrl": "http://127.0.0.1:49907/form-dynamic-fields.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.748,
+        "visualDiffRegions": 1126
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/layout-responsive-grid.html",
+      "id": "fixture-layout-responsive-grid",
+      "steer": {
+        "title": "Fixture Responsive Grid",
+        "textLength": 61,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3873,
+        "screenshotSize": 21625,
+        "textPreview": "Responsive Grid AlphaBravoCharlieDeltaEchoFoxtrot ready",
+        "finalUrl": "http://127.0.0.1:49907/layout-responsive-grid.html"
+      },
+      "chrome": {
+        "title": "Fixture Responsive Grid",
+        "textLength": 60,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1027,
+        "screenshotSize": 58329,
+        "textPreview": "Responsive Grid Alpha Bravo Charlie Delta Echo Foxtrot ready",
+        "finalUrl": "http://127.0.0.1:49907/layout-responsive-grid.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.3,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.493,
+        "visualDiffRegions": 1023
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/layout-sticky-header.html",
+      "id": "fixture-layout-sticky-header",
+      "steer": {
+        "title": "Fixture Sticky Header",
+        "textLength": 59,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 752,
+        "screenshotSize": 16452,
+        "textPreview": "Sticky Header Sticky header Scrollable content ready",
+        "finalUrl": "http://127.0.0.1:49907/layout-sticky-header.html"
+      },
+      "chrome": {
+        "title": "Fixture Sticky Header",
+        "textLength": 52,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1535,
+        "screenshotSize": 53330,
+        "textPreview": "Sticky Header Sticky header Scrollable content ready",
+        "finalUrl": "http://127.0.0.1:49907/layout-sticky-header.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.553,
+        "visualDiffRegions": 962
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/layout-masonry.html",
+      "id": "fixture-layout-masonry",
+      "steer": {
+        "title": "Fixture Masonry Layout",
+        "textLength": 24,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2523,
+        "screenshotSize": 24097,
+        "textPreview": "Masonry Layout 123456",
+        "finalUrl": "http://127.0.0.1:49907/layout-masonry.html"
+      },
+      "chrome": {
+        "title": "Fixture Masonry Layout",
+        "textLength": 21,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1340,
+        "screenshotSize": 49189,
+        "textPreview": "Masonry Layout 123456",
+        "finalUrl": "http://127.0.0.1:49907/layout-masonry.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.498,
+        "visualDiffRegions": 1038
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/layout-sidebar-toggle.html",
+      "id": "fixture-layout-sidebar-toggle",
+      "steer": {
+        "title": "Fixture Sidebar Toggle",
+        "textLength": 57,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3148,
+        "screenshotSize": 15804,
+        "textPreview": "Sidebar Toggle Toggle sidebar Content area expanded",
+        "finalUrl": "http://127.0.0.1:49907/layout-sidebar-toggle.html"
+      },
+      "chrome": {
+        "title": "Fixture Sidebar Toggle",
+        "textLength": 62,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1105,
+        "screenshotSize": 59342,
+        "textPreview": "Sidebar Toggle Toggle sidebar Navigation Content area expanded",
+        "finalUrl": "http://127.0.0.1:49907/layout-sidebar-toggle.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.833,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.718,
+        "visualDiffRegions": 1184
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/layout-modal-overlay.html",
+      "id": "fixture-layout-modal-overlay",
+      "steer": {
+        "title": "Fixture Modal Overlay",
+        "textLength": 35,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3157,
+        "screenshotSize": 13504,
+        "textPreview": "Modal Overlay Open modal closed",
+        "finalUrl": "http://127.0.0.1:49907/layout-modal-overlay.html"
+      },
+      "chrome": {
+        "title": "Fixture Modal Overlay",
+        "textLength": 31,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1130,
+        "screenshotSize": 45601,
+        "textPreview": "Modal Overlay Open modal closed",
+        "finalUrl": "http://127.0.0.1:49907/layout-modal-overlay.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.75,
+        "visualDiffRegions": 1129
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/interact-accordion.html",
+      "id": "fixture-interact-accordion",
+      "steer": {
+        "title": "Fixture Accordion",
+        "textLength": 92,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3139,
+        "screenshotSize": 14074,
+        "textPreview": "Accordion Billing Billing settings content. Notifications Notification schedule content.",
+        "finalUrl": "http://127.0.0.1:49907/interact-accordion.html"
+      },
+      "chrome": {
+        "title": "Fixture Accordion",
+        "textLength": 31,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1197,
+        "screenshotSize": 41408,
+        "textPreview": "Accordion Billing Notifications",
+        "finalUrl": "http://127.0.0.1:49907/interact-accordion.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.429,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.781,
+        "visualDiffRegions": 1210
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/interact-tabs.html",
+      "id": "fixture-interact-tabs",
+      "steer": {
+        "title": "Fixture Tabs",
+        "textLength": 93,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3062,
+        "screenshotSize": 14987,
+        "textPreview": "Tabs Overview History Invoices Overview content. History content. Invoices content.",
+        "finalUrl": "http://127.0.0.1:49907/interact-tabs.html"
+      },
+      "chrome": {
+        "title": "Fixture Tabs",
+        "textLength": 48,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1157,
+        "screenshotSize": 48368,
+        "textPreview": "Tabs Overview History Invoices Overview content.",
+        "finalUrl": "http://127.0.0.1:49907/interact-tabs.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.686,
+        "visualDiffRegions": 1107
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/interact-dropdown.html",
+      "id": "fixture-interact-dropdown",
+      "steer": {
+        "title": "Fixture Dropdown",
+        "textLength": 27,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3048,
+        "screenshotSize": 13500,
+        "textPreview": "Dropdown Open menu none",
+        "finalUrl": "http://127.0.0.1:49907/interact-dropdown.html"
+      },
+      "chrome": {
+        "title": "Fixture Dropdown",
+        "textLength": 23,
+        "interactables": 3,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1120,
+        "screenshotSize": 40391,
+        "textPreview": "Dropdown Open menu none",
+        "finalUrl": "http://127.0.0.1:49907/interact-dropdown.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.748,
+        "visualDiffRegions": 1119
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/interact-tooltip.html",
+      "id": "fixture-interact-tooltip",
+      "steer": {
+        "title": "Fixture Tooltip",
+        "textLength": 34,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3039,
+        "screenshotSize": 12257,
+        "textPreview": "Tooltip Hover me Helpful tooltip",
+        "finalUrl": "http://127.0.0.1:49907/interact-tooltip.html"
+      },
+      "chrome": {
+        "title": "Fixture Tooltip",
+        "textLength": 16,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1113,
+        "screenshotSize": 34174,
+        "textPreview": "Tooltip Hover me",
+        "finalUrl": "http://127.0.0.1:49907/interact-tooltip.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.75,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.74,
+        "visualDiffRegions": 1085
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/interact-drag-sort.html",
+      "id": "fixture-interact-drag-sort",
+      "steer": {
+        "title": "Fixture Drag Sort",
+        "textLength": 57,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3053,
+        "screenshotSize": 15603,
+        "textPreview": "Drag Sort Alpha Bravo Charlie alpha,bravo,charlie",
+        "finalUrl": "http://127.0.0.1:49907/interact-drag-sort.html"
+      },
+      "chrome": {
+        "title": "Fixture Drag Sort",
+        "textLength": 49,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1115,
+        "screenshotSize": 53809,
+        "textPreview": "Drag Sort Alpha Bravo Charlie alpha,bravo,charlie",
+        "finalUrl": "http://127.0.0.1:49907/interact-drag-sort.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.57,
+        "visualDiffRegions": 1032
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/data-sortable-table.html",
+      "id": "fixture-data-sortable-table",
+      "steer": {
+        "title": "Fixture Sortable Table",
+        "textLength": 40,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3093,
+        "screenshotSize": 15386,
+        "textPreview": "Sortable Table NameScoreAda12Bea42Cam26",
+        "finalUrl": "http://127.0.0.1:49907/data-sortable-table.html"
+      },
+      "chrome": {
+        "title": "Fixture Sortable Table",
+        "textLength": 46,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1111,
+        "screenshotSize": 50848,
+        "textPreview": "Sortable Table Name Score Ada 12 Bea 42 Cam 26",
+        "finalUrl": "http://127.0.0.1:49907/data-sortable-table.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.182,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.57,
+        "visualDiffRegions": 1053
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/data-filterable-list.html",
+      "id": "fixture-data-filterable-list",
+      "steer": {
+        "title": "Fixture Filterable List",
+        "textLength": 58,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3105,
+        "screenshotSize": 14003,
+        "textPreview": "Filterable List Alpha reportBeta releaseGamma launch 3",
+        "finalUrl": "http://127.0.0.1:49907/data-filterable-list.html"
+      },
+      "chrome": {
+        "title": "Fixture Filterable List",
+        "textLength": 56,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1123,
+        "screenshotSize": 54375,
+        "textPreview": "Filterable List Alpha report Beta release Gamma launch 3",
+        "finalUrl": "http://127.0.0.1:49907/data-filterable-list.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.455,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.617,
+        "visualDiffRegions": 1059
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/data-pagination.html",
+      "id": "fixture-data-pagination",
+      "steer": {
+        "title": "Fixture Pagination",
+        "textLength": 34,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3116,
+        "screenshotSize": 14180,
+        "textPreview": "Pagination AlphaBeta PrevNext 1",
+        "finalUrl": "http://127.0.0.1:49907/data-pagination.html"
+      },
+      "chrome": {
+        "title": "Fixture Pagination",
+        "textLength": 33,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1111,
+        "screenshotSize": 43060,
+        "textPreview": "Pagination Alpha Beta Prev Next 1",
+        "finalUrl": "http://127.0.0.1:49907/data-pagination.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.25,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.659,
+        "visualDiffRegions": 1029
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/data-infinite-scroll.html",
+      "id": "fixture-data-infinite-scroll",
+      "steer": {
+        "title": "Fixture Infinite Scroll",
+        "textLength": 82,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3164,
+        "screenshotSize": 19678,
+        "textPreview": "Infinite Scroll Item 1Item 2Item 3Item 4Item 5Item 6Item 7Item 8Item 9Item 10 10",
+        "finalUrl": "http://127.0.0.1:49907/data-infinite-scroll.html"
+      },
+      "chrome": {
+        "title": "Fixture Infinite Scroll",
+        "textLength": 89,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1157,
+        "screenshotSize": 51259,
+        "textPreview": "Infinite Scroll Item 1 Item 2 Item 3 Item 4 Item 5 Item 6 Item 7 Item 8 Item 9 Item 10 10",
+        "finalUrl": "http://127.0.0.1:49907/data-infinite-scroll.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.182,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.49,
+        "visualDiffRegions": 1040
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/data-tree-view.html",
+      "id": "fixture-data-tree-view",
+      "steer": {
+        "title": "Fixture Tree View",
+        "textLength": 38,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3866,
+        "screenshotSize": 13489,
+        "textPreview": "Tree View Expand team AdaBea closed",
+        "finalUrl": "http://127.0.0.1:49907/data-tree-view.html"
+      },
+      "chrome": {
+        "title": "Fixture Tree View",
+        "textLength": 28,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1292,
+        "screenshotSize": 41834,
+        "textPreview": "Tree View Expand team closed",
+        "finalUrl": "http://127.0.0.1:49907/data-tree-view.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.833,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.748,
+        "visualDiffRegions": 1122
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/media-video-controls.html",
+      "id": "fixture-media-video-controls",
+      "steer": {
+        "title": "Fixture Video Player",
+        "textLength": 50,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3845,
+        "screenshotSize": 15561,
+        "textPreview": "Video Fixture Play Mute Paused at 0 seconds.",
+        "finalUrl": "http://127.0.0.1:49907/media-video-controls.html"
+      },
+      "chrome": {
+        "title": "Fixture Video Player",
+        "textLength": 44,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1036,
+        "screenshotSize": 54073,
+        "textPreview": "Video Fixture Play Mute Paused at 0 seconds.",
+        "finalUrl": "http://127.0.0.1:49907/media-video-controls.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.421,
+        "visualDiffRegions": 755
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/media-audio-visualizer.html",
+      "id": "fixture-media-audio-visualizer",
+      "steer": {
+        "title": "Fixture Audio Visualizer",
+        "textLength": 30,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3851,
+        "screenshotSize": 16289,
+        "textPreview": "Audio Visualizer Play idle",
+        "finalUrl": "http://127.0.0.1:49907/media-audio-visualizer.html"
+      },
+      "chrome": {
+        "title": "Fixture Audio Visualizer",
+        "textLength": 26,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1149,
+        "screenshotSize": 43086,
+        "textPreview": "Audio Visualizer Play idle",
+        "finalUrl": "http://127.0.0.1:49907/media-audio-visualizer.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.682,
+        "visualDiffRegions": 1081
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/canvas-bar-chart.html",
+      "id": "fixture-canvas-bar-chart",
+      "steer": {
+        "title": "Fixture Canvas Bar Chart",
+        "textLength": 38,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 767,
+        "screenshotSize": 17995,
+        "textPreview": "Canvas Bar Chart Highlight Q2 none",
+        "finalUrl": "http://127.0.0.1:49907/canvas-bar-chart.html"
+      },
+      "chrome": {
+        "title": "Fixture Canvas Bar Chart",
+        "textLength": 34,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1342,
+        "screenshotSize": 46671,
+        "textPreview": "Canvas Bar Chart Highlight Q2 none",
+        "finalUrl": "http://127.0.0.1:49907/canvas-bar-chart.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.574,
+        "visualDiffRegions": 1021
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/canvas-line-graph.html",
+      "id": "fixture-canvas-line-graph",
+      "steer": {
+        "title": "Fixture Line Graph",
+        "textLength": 18,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2343,
+        "screenshotSize": 18603,
+        "textPreview": "Line Graph none",
+        "finalUrl": "http://127.0.0.1:49907/canvas-line-graph.html"
+      },
+      "chrome": {
+        "title": "Fixture Line Graph",
+        "textLength": 15,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1340,
+        "screenshotSize": 43800,
+        "textPreview": "Line Graph none",
+        "finalUrl": "http://127.0.0.1:49907/canvas-line-graph.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.523,
+        "visualDiffRegions": 928
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/canvas-drawing-pad.html",
+      "id": "fixture-canvas-drawing-pad",
+      "steer": {
+        "title": "Fixture Drawing Pad",
+        "textLength": 16,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3080,
+        "screenshotSize": 15936,
+        "textPreview": "Drawing Pad 0",
+        "finalUrl": "http://127.0.0.1:49907/canvas-drawing-pad.html"
+      },
+      "chrome": {
+        "title": "Fixture Drawing Pad",
+        "textLength": 13,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1045,
+        "screenshotSize": 38907,
+        "textPreview": "Drawing Pad 0",
+        "finalUrl": "http://127.0.0.1:49907/canvas-drawing-pad.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.474,
+        "visualDiffRegions": 868
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/wc-custom-button.html",
+      "id": "fixture-wc-custom-button",
+      "steer": {
+        "title": "Fixture Web Component Button",
+        "textLength": 25,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3131,
+        "screenshotSize": 12660,
+        "textPreview": "Web Component Button 0",
+        "finalUrl": "http://127.0.0.1:49907/wc-custom-button.html"
+      },
+      "chrome": {
+        "title": "Fixture Web Component Button",
+        "textLength": 22,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1143,
+        "screenshotSize": 43526,
+        "textPreview": "Web Component Button 0",
+        "finalUrl": "http://127.0.0.1:49907/wc-custom-button.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.751,
+        "visualDiffRegions": 1173
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/wc-form-control.html",
+      "id": "fixture-wc-form-control",
+      "steer": {
+        "title": "Fixture Web Component Form Control",
+        "textLength": 35,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3090,
+        "screenshotSize": 12660,
+        "textPreview": "Web Component Form Control false",
+        "finalUrl": "http://127.0.0.1:49907/wc-form-control.html"
+      },
+      "chrome": {
+        "title": "Fixture Web Component Form Control",
+        "textLength": 32,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1149,
+        "screenshotSize": 47574,
+        "textPreview": "Web Component Form Control false",
+        "finalUrl": "http://127.0.0.1:49907/wc-form-control.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.754,
+        "visualDiffRegions": 1207
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/wc-data-table.html",
+      "id": "fixture-wc-data-table",
+      "steer": {
+        "title": "Fixture Web Component Data Table",
+        "textLength": 24,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3048,
+        "screenshotSize": 11720,
+        "textPreview": "Web Component Data Table",
+        "finalUrl": "http://127.0.0.1:49907/wc-data-table.html"
+      },
+      "chrome": {
+        "title": "Fixture Web Component Data Table",
+        "textLength": 24,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1160,
+        "screenshotSize": 51581,
+        "textPreview": "Web Component Data Table",
+        "finalUrl": "http://127.0.0.1:49907/wc-data-table.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.669,
+        "visualDiffRegions": 1039
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/wc-tabs-component.html",
+      "id": "fixture-wc-tabs-component",
+      "steer": {
+        "title": "Fixture Web Component Tabs",
+        "textLength": 30,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2992,
+        "screenshotSize": 12660,
+        "textPreview": "Web Component Tabs overview",
+        "finalUrl": "http://127.0.0.1:49907/wc-tabs-component.html"
+      },
+      "chrome": {
+        "title": "Fixture Web Component Tabs",
+        "textLength": 27,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1097,
+        "screenshotSize": 52813,
+        "textPreview": "Web Component Tabs overview",
+        "finalUrl": "http://127.0.0.1:49907/wc-tabs-component.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.72,
+        "visualDiffRegions": 1101
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/wc-dialog.html",
+      "id": "fixture-wc-dialog",
+      "steer": {
+        "title": "Fixture Web Component Dialog",
+        "textLength": 30,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3000,
+        "screenshotSize": 12660,
+        "textPreview": "Web Component Dialog closed",
+        "finalUrl": "http://127.0.0.1:49907/wc-dialog.html"
+      },
+      "chrome": {
+        "title": "Fixture Web Component Dialog",
+        "textLength": 27,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1104,
+        "screenshotSize": 47058,
+        "textPreview": "Web Component Dialog closed",
+        "finalUrl": "http://127.0.0.1:49907/wc-dialog.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.749,
+        "visualDiffRegions": 1169
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/content-article-long.html",
+      "id": "fixture-content-article-long",
+      "steer": {
+        "title": "Fixture Long Article",
+        "textLength": 1851,
+        "interactables": 3,
+        "links": 3,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/content-article-long.html#intro",
+          "http://127.0.0.1:49907/content-article-long.html#section-3",
+          "http://127.0.0.1:49907/content-article-long.html#summary"
+        ],
+        "forms": [],
+        "loadMs": 3149,
+        "screenshotSize": 14873,
+        "textPreview": "Long Article IntroLead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragra",
+        "finalUrl": "http://127.0.0.1:49907/content-article-long.html"
+      },
+      "chrome": {
+        "title": "Fixture Long Article",
+        "textLength": 1870,
+        "interactables": 3,
+        "links": 3,
+        "linkHrefs": [
+          "http://127.0.0.1:49907/content-article-long.html#intro",
+          "http://127.0.0.1:49907/content-article-long.html#section-3",
+          "http://127.0.0.1:49907/content-article-long.html#summary"
+        ],
+        "forms": [],
+        "loadMs": 1112,
+        "screenshotSize": 232085,
+        "textPreview": "Long Article Intro Section 3 Summary Intro Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Lead paragraph Le",
+        "finalUrl": "http://127.0.0.1:49907/content-article-long.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.563,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.429,
+        "visualDiffRegions": 857
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/content-code-blocks.html",
+      "id": "fixture-content-code-blocks",
+      "steer": {
+        "title": "Fixture Code Blocks",
+        "textLength": 74,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3152,
+        "screenshotSize": 12012,
+        "textPreview": "Code Blocks function sum(a, b) { return a + b; } console.log(sum(2, 3));",
+        "finalUrl": "http://127.0.0.1:49907/content-code-blocks.html"
+      },
+      "chrome": {
+        "title": "Fixture Code Blocks",
+        "textLength": 72,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1110,
+        "screenshotSize": 55591,
+        "textPreview": "Code Blocks function sum(a, b) { return a + b; } console.log(sum(2, 3));",
+        "finalUrl": "http://127.0.0.1:49907/content-code-blocks.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.66,
+        "visualDiffRegions": 1073
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/content-math-formulas.html",
+      "id": "fixture-content-math-formulas",
+      "steer": {
+        "title": "Fixture Math Formulas",
+        "textLength": 23,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3181,
+        "screenshotSize": 12795,
+        "textPreview": "Math Formulas x2+y2=z2",
+        "finalUrl": "http://127.0.0.1:49907/content-math-formulas.html"
+      },
+      "chrome": {
+        "title": "Fixture Math Formulas",
+        "textLength": 32,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1098,
+        "screenshotSize": 38261,
+        "textPreview": "Math Formulas 𝑥 2 + 𝑦 2 = 𝑧 2",
+        "finalUrl": "http://127.0.0.1:49907/content-math-formulas.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.5,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.788,
+        "visualDiffRegions": 1160
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/content-embedded-iframe.html",
+      "id": "fixture-content-embedded-iframe",
+      "steer": {
+        "title": "Fixture Embedded Iframe",
+        "textLength": 38,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3237,
+        "screenshotSize": 16812,
+        "textPreview": "Embedded Iframe Inspect frame none",
+        "finalUrl": "http://127.0.0.1:49907/content-embedded-iframe.html"
+      },
+      "chrome": {
+        "title": "Fixture Embedded Iframe",
+        "textLength": 34,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1249,
+        "screenshotSize": 55609,
+        "textPreview": "Embedded Iframe Inspect frame none",
+        "finalUrl": "http://127.0.0.1:49907/content-embedded-iframe.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.54,
+        "visualDiffRegions": 977
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/content-internationalized.html",
+      "id": "fixture-content-internationalized",
+      "steer": {
+        "title": "Fixture Internationalized Content",
+        "textLength": 62,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3091,
+        "screenshotSize": 12462,
+        "textPreview": "Internationalized Content Hello world こんにちは世界 مرحبا بالعالم",
+        "finalUrl": "http://127.0.0.1:49907/content-internationalized.html"
+      },
+      "chrome": {
+        "title": "Fixture Internationalized Content",
+        "textLength": 59,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1224,
+        "screenshotSize": 51299,
+        "textPreview": "Internationalized Content Hello world こんにちは世界 مرحبا بالعالم",
+        "finalUrl": "http://127.0.0.1:49907/content-internationalized.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.652,
+        "visualDiffRegions": 1019
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/edge-large-dom.html",
+      "id": "fixture-edge-large-dom",
+      "steer": {
+        "title": "Fixture Large DOM",
+        "textLength": 45699,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1122467,
+        "screenshotSize": 14873,
+        "textPreview": "Large DOMNode 0Node 1Node 2Node 3Node 4Node 5Node 6Node 7Node 8Node 9Node 10Node 11Node 12Node 13Node 14Node 15Node 16Node 17Node 18Node 19Node 20Node 21Node 22Node 23Node 24Node 25Node 26Node 27Node 28Node 29Node 30Node 31Node 32Node 33Nod",
+        "finalUrl": "http://127.0.0.1:49907/edge-large-dom.html"
+      },
+      "chrome": {
+        "title": "Fixture Large DOM",
+        "textLength": 50899,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1170,
+        "screenshotSize": 123921,
+        "textPreview": "Large DOM Node 0 Node 1 Node 2 Node 3 Node 4 Node 5 Node 6 Node 7 Node 8 Node 9 Node 10 Node 11 Node 12 Node 13 Node 14 Node 15 Node 16 Node 17 Node 18 Node 19 Node 20 Node 21 Node 22 Node 23 Node 24 Node 25 Node 26 Node 27 Node 28 Node 29 ",
+        "finalUrl": "http://127.0.0.1:49907/edge-large-dom.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.409,
+        "visualDiffRegions": 723
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/edge-deep-nesting.html",
+      "id": "fixture-edge-deep-nesting",
+      "steer": {
+        "title": "Fixture Deep Nesting",
+        "textLength": 24,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1121989,
+        "screenshotSize": 13489,
+        "textPreview": "Deep NestingDeep target0",
+        "finalUrl": "http://127.0.0.1:49907/edge-deep-nesting.html"
+      },
+      "chrome": {
+        "title": "Fixture Deep Nesting",
+        "textLength": 26,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1129,
+        "screenshotSize": 42449,
+        "textPreview": "Deep Nesting Deep target 0",
+        "finalUrl": "http://127.0.0.1:49907/edge-deep-nesting.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.167,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.75,
+        "visualDiffRegions": 1125
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/edge-many-styles.html",
+      "id": "fixture-edge-many-styles",
+      "steer": {
+        "title": "Fixture Many Styles",
+        "textLength": 24,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1121265,
+        "screenshotSize": 11892,
+        "textPreview": "Many StylesStyled target",
+        "finalUrl": "http://127.0.0.1:49907/edge-many-styles.html"
+      },
+      "chrome": {
+        "title": "Fixture Many Styles",
+        "textLength": 25,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1113,
+        "screenshotSize": 41015,
+        "textPreview": "Many Styles Styled target",
+        "finalUrl": "http://127.0.0.1:49907/edge-many-styles.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.4,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.806,
+        "visualDiffRegions": 1209
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/edge-event-storm.html",
+      "id": "fixture-edge-event-storm",
+      "steer": {
+        "title": "Fixture Event Storm",
+        "textLength": 27,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1120578,
+        "screenshotSize": 13502,
+        "textPreview": "Event StormDispatch events0",
+        "finalUrl": "http://127.0.0.1:49907/edge-event-storm.html"
+      },
+      "chrome": null,
+      "diff": {
+        "titleMatch": null,
+        "textSimilarity": null,
+        "interactableDelta": null,
+        "linkCoverage": null,
+        "visualDiffRatio": null,
+        "visualDiffRegions": 0
+      },
+      "verdict": "steer-only",
+      "errors": {
+        "chrome": "Timed out after 25000ms"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:49907/edge-memory-pressure.html",
+      "id": "fixture-edge-memory-pressure",
+      "steer": {
+        "title": "Fixture Memory Pressure",
+        "textLength": 19,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 3755,
+        "screenshotSize": 14153,
+        "textPreview": "Memory PressureRun0",
+        "finalUrl": "http://127.0.0.1:49907/edge-memory-pressure.html"
+      },
+      "chrome": {
+        "title": "Fixture Memory Pressure",
+        "textLength": 21,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1345,
+        "screenshotSize": 47282,
+        "textPreview": "Memory Pressure Run 0",
+        "finalUrl": "http://127.0.0.1:49907/edge-memory-pressure.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.2,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.749,
+        "visualDiffRegions": 1139
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/antibot-fingerprint-probe.html",
+      "id": "fixture-antibot-fingerprint-probe",
+      "steer": {
+        "title": "Fixture Fingerprint Probe",
+        "textLength": 209,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 725,
+        "screenshotSize": 13304,
+        "textPreview": "Fingerprint Consistency Probe This local fixture checks browser-observable surfaces and records contradictions as a JSON report. Run probe Layout target with deterministic body width. { \"status\": \"idle\" }",
+        "finalUrl": "http://127.0.0.1:49907/antibot-fingerprint-probe.html"
+      },
+      "chrome": {
+        "title": "Fixture Fingerprint Probe",
+        "textLength": 204,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1426,
+        "screenshotSize": 75033,
+        "textPreview": "Fingerprint Consistency Probe This local fixture checks browser-observable surfaces and records contradictions as a JSON report. Run probe Layout target with deterministic body width. { \"status\": \"idle\" }",
+        "finalUrl": "http://127.0.0.1:49907/antibot-fingerprint-probe.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.092,
+        "visualDiffRegions": 618
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/antibot-timing-probe.html",
+      "id": "fixture-antibot-timing-probe",
+      "steer": {
+        "title": "Fixture Timing Probe",
+        "textLength": 23,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1385,
+        "screenshotSize": 13472,
+        "textPreview": "Timing ProbeMeasureidle",
+        "finalUrl": "http://127.0.0.1:49907/antibot-timing-probe.html"
+      },
+      "chrome": {
+        "title": "Fixture Timing Probe",
+        "textLength": 25,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1445,
+        "screenshotSize": 39640,
+        "textPreview": "Timing Probe Measure idle",
+        "finalUrl": "http://127.0.0.1:49907/antibot-timing-probe.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.2,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.747,
+        "visualDiffRegions": 1122
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/antibot-event-sequence.html",
+      "id": "fixture-antibot-event-sequence",
+      "steer": {
+        "title": "Event Sequence Probe",
+        "textLength": 12,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2885,
+        "screenshotSize": 11339,
+        "textPreview": "Double Click",
+        "finalUrl": "http://127.0.0.1:49907/antibot-event-sequence.html"
+      },
+      "chrome": {
+        "title": "Event Sequence Probe",
+        "textLength": 12,
+        "interactables": 2,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1527,
+        "screenshotSize": 23445,
+        "textPreview": "Double Click",
+        "finalUrl": "http://127.0.0.1:49907/antibot-event-sequence.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 1,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.045,
+        "visualDiffRegions": 194
+      },
+      "verdict": "match"
+    },
+    {
+      "url": "http://127.0.0.1:49907/antibot-canvas-probe.html",
+      "id": "fixture-antibot-canvas-probe",
+      "steer": {
+        "title": "Fixture Canvas Probe",
+        "textLength": 22,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 839,
+        "screenshotSize": 14914,
+        "textPreview": "Canvas ProbeCheckfalse",
+        "finalUrl": "http://127.0.0.1:49907/antibot-canvas-probe.html"
+      },
+      "chrome": {
+        "title": "Fixture Canvas Probe",
+        "textLength": 24,
+        "interactables": 1,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1341,
+        "screenshotSize": 43719,
+        "textPreview": "Canvas Probe Check false",
+        "finalUrl": "http://127.0.0.1:49907/antibot-canvas-probe.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0.2,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.651,
+        "visualDiffRegions": 1079
+      },
+      "verdict": "mismatch"
+    },
+    {
+      "url": "http://127.0.0.1:49907/antibot-webgl-probe.html",
+      "id": "fixture-antibot-webgl-probe",
+      "steer": {
+        "title": "WebGL Probe Fixture",
+        "textLength": 0,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2712,
+        "screenshotSize": 10537,
+        "textPreview": "",
+        "finalUrl": "http://127.0.0.1:49907/antibot-webgl-probe.html"
+      },
+      "chrome": {
+        "title": "WebGL Probe Fixture",
+        "textLength": 3874,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 1377,
+        "screenshotSize": 19405,
+        "textPreview": "(function () { var canvas = document.querySelector(\"#gl\"); var gl = canvas.getContext(\"webgl2\") || canvas.getContext(\"webgl\") || canvas.getContext(\"experimental-webgl\"); var report = { present: !!gl, checks: {}, methods: [] }; if (!gl) { wi",
+        "finalUrl": "http://127.0.0.1:49907/antibot-webgl-probe.html"
+      },
+      "diff": {
+        "titleMatch": true,
+        "textSimilarity": 0,
+        "interactableDelta": 0,
+        "linkCoverage": 1,
+        "visualDiffRatio": 0.031,
+        "visualDiffRegions": 144
+      },
+      "verdict": "mismatch"
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "match": 29,
+    "mismatch": 20,
+    "steerOnly": 1,
+    "chromeOnly": 0,
+    "bothFailed": 0,
+    "avgTextSimilarity": 0.751,
+    "avgVisualDiffRatio": 0.602
+  }
+}

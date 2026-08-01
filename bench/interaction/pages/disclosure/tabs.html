@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabs</title>
+<style>
+  [role="tablist"] { display: flex; gap: 4px; border-bottom: 1px solid #ccc; margin: 0; padding: 0; list-style: none; }
+  [role="tab"] { padding: 8px 16px; cursor: pointer; border: 1px solid #ccc; border-bottom: none; background: #eee; border-radius: 4px 4px 0 0; }
+  [role="tab"][aria-selected="true"] { background: #fff; font-weight: bold; }
+  [role="tabpanel"] { display: none; padding: 16px; border: 1px solid #ccc; border-top: none; }
+  [role="tabpanel"].active { display: block; }
+</style>
+</head>
+<body>
+<h1>Profile Tabs</h1>
+<div role="tablist" aria-label="Profile sections">
+  <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+  <button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">Settings</button>
+  <button role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false">Billing</button>
+</div>
+<div role="tabpanel" id="panel-overview" class="active" aria-labelledby="tab-overview">
+  <p id="overview-text">Overview panel content</p>
+</div>
+<div role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+  <p id="settings-text">Settings panel content</p>
+</div>
+<div role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>
+  <p id="billing-text">Billing panel content</p>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  function activate(tab) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (selected) {
+        panel.classList.add("active");
+        panel.hidden = false;
+      } else {
+        panel.classList.remove("active");
+        panel.hidden = true;
+      }
+    });
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => activate(t)));
+</script>
+</body>
+</html>

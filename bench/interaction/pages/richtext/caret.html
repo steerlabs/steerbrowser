@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caret editor</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 42rem; }
+  #editor { border: 1px solid #999; min-height: 4rem; padding: 0.75rem; }
+</style>
+</head>
+<body>
+<h1>Pre-filled editor for caret placement</h1>
+
+<div id="editor" contenteditable="true">HelloWorld</div>
+<p>Echo: <span id="echo">HelloWorld</span></p>
+
+<script>
+  const editor = document.getElementById("editor");
+  editor.addEventListener("input", () => {
+    document.getElementById("echo").textContent = editor.textContent;
+  });
+  editor.addEventListener("keydown", (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === "b") { e.preventDefault(); document.execCommand("bold"); }
+    else if (k === "i") { e.preventDefault(); document.execCommand("italic"); }
+    else if (k === "a") { e.preventDefault(); document.execCommand("selectAll"); }
+  });
+</script>
+</body>
+</html>

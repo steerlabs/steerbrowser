@@ -1,0 +1,42 @@
+{
+  "id": "11-stackoverflow-q",
+  "title": "Stack Overflow: open canonical 'How do I check if an element is hidden' Q, read answers",
+  "description": "Server-rendered Q&A page. Tests deep-link landing + answer enumeration.",
+  "steps": [
+    { "op": "navigate", "url": "https://stackoverflow.com/questions/178325/how-do-i-check-if-an-element-is-hidden-in-jquery" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Question title visible (prefer .question-hyperlink, fallback to first non-empty h1)",
+      "expression": "const candidates = [document.querySelector('.question-hyperlink, a.question-hyperlink'), ...Array.from(document.querySelectorAll('h1'))]; for (const el of candidates) { if (!el) continue; const t = (el.textContent || '').trim(); if (t.length > 8) return t.slice(0, 200); } return null;",
+      "expect": "non-empty-string",
+      "capture": "question_title"
+    },
+    {
+      "op": "evaluate",
+      "description": "Question body length",
+      "expression": "const q = document.querySelector('#question .post-text, #question .s-prose, .question .s-prose'); return q ? (q.textContent || '').trim().length : 0;",
+      "capture": "question_body_len"
+    },
+    {
+      "op": "act",
+      "description": "Scroll down past question into answers",
+      "action": { "type": "scroll", "y": 1500 },
+      "postWaitMs": 250
+    },
+    {
+      "op": "evaluate",
+      "description": "Count answers present (simple selector to avoid V8 wedge on heavy DOM)",
+      "expression": "return document.querySelectorAll('.answer').length;",
+      "expect": "truthy",
+      "capture": "answer_count"
+    },
+    {
+      "op": "evaluate",
+      "description": "Top answer first 200 chars",
+      "expression": "const a = document.querySelector('.answer .post-text, .answer .s-prose, [data-answerid] .s-prose'); return a ? (a.textContent || '').trim().slice(0, 240) : null;",
+      "expect": "non-empty-string",
+      "capture": "top_answer_excerpt"
+    }
+  ]
+}

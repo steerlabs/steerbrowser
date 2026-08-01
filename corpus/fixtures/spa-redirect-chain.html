@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture SPA Redirect Chain</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>SPA Redirect Chain</h1>
+      <button id="redirect-start" type="button">Start redirect chain</button>
+      <article id="redirect-view" class="card" data-hop="0">Ready.</article>
+      <p id="redirect-status" class="status" data-hop="0">0</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const hops = ['/hop-1', '/hop-2', '/final'];
+    document.querySelector('#redirect-start').addEventListener('click', () => {
+      let index = 0;
+      function advance() {
+        const path = hops[index];
+        history.replaceState({ hop: index + 1 }, '', path);
+        document.querySelector('#redirect-view').textContent = 'Redirected to ' + path;
+        document.querySelector('#redirect-view').dataset.hop = String(index + 1);
+        document.querySelector('#redirect-status').textContent = String(index + 1);
+        document.querySelector('#redirect-status').dataset.hop = String(index + 1);
+        index += 1;
+        if (index < hops.length) setTimeout(advance, 10);
+      }
+      advance();
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contenteditable</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  #editor {
+    border: 1px solid #888;
+    min-height: 4rem;
+    padding: 0.5rem;
+    outline: none;
+  }
+  #editor:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+  }
+  #echo { margin-top: 0.75rem; background: #f4f4f4; padding: 0.5rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Contenteditable</h1>
+<div id="editor" contenteditable="true" data-placeholder="type here" role="textbox" aria-label="editor"></div>
+<div id="echo"></div>
+<span id="len">0</span>
+
+<script>
+  const editor = document.getElementById("editor");
+  function sync() {
+    document.getElementById("echo").textContent = editor.textContent;
+    document.getElementById("len").textContent = String(editor.textContent.length);
+  }
+  editor.addEventListener("input", sync);
+  editor.addEventListener("keyup", sync);
+</script>
+</body>
+</html>

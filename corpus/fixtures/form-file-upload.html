@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>File Upload Fixture</title>
+  <style>
+    body {
+      margin: 0;
+      font: 16px/22px Arial, sans-serif;
+      padding: 16px;
+    }
+
+    input,
+    #drop-zone {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    #drop-zone {
+      width: 320px;
+      min-height: 80px;
+      padding: 12px;
+      border: 2px dashed #777;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="single-upload" accept="image/*">
+  <input type="file" id="multi-upload" multiple>
+  <form id="upload-form">
+    <input type="text" name="title" value="Quarterly report">
+    <input type="file" id="form-upload" name="doc">
+  </form>
+  <div id="drop-zone">Drop files here</div>
+
+  <script>
+    (function () {
+      window.__uploadEvents = [];
+      window.__dropEvents = [];
+
+      function fileSummary(file) {
+        return file ? {
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          lastModified: file.lastModified,
+          ctor: file.constructor && file.constructor.name,
+          isFile: file instanceof File,
+          isBlob: file instanceof Blob
+        } : null;
+      }
+
+      function inputSummary(selector) {
+        var input = document.querySelector(selector);
+        return {
+          length: input.files.length,
+          ctor: input.files.constructor && input.files.constructor.name,
+          tag: Object.prototype.toString.call(input.files),
+          iterable: Array.prototype.map.call(input.files, function (file) { return file.name; }),
+          item0: fileSummary(input.files.item(0)),
+          index0: fileSummary(input.files[0])
+        };
+      }
+
+      document.querySelectorAll("input[type=file]").forEach(function (input) {
+        input.addEventListener("change", function () {
+          window.__uploadEvents.push({
+            id: input.id,
+            length: input.files.length,
+            names: Array.prototype.map.call(input.files, function (file) { return file.name; })
+          });
+        });
+      });
+
+      var dropZone = document.querySelector("#drop-zone");
+      dropZone.addEventListener("dragover", function (event) {
+        event.preventDefault();
+      });
+      dropZone.addEventListener("drop", function (event) {
+        event.preventDefault();
+        window.__dropEvents.push({
+          fileLength: event.dataTransfer.files.length,
+          itemLength: event.dataTransfer.items.length,
+          names: Array.prototype.map.call(event.dataTransfer.files, function (file) { return file.name; }),
+          kinds: Array.prototype.map.call(event.dataTransfer.items, function (item) { return item.kind; })
+        });
+      });
+
+      window.__uploadReport = function () {
+        var formData = new FormData(document.querySelector("#upload-form"));
+        var doc = formData.get("doc");
+        return {
+          single: inputSummary("#single-upload"),
+          multi: inputSummary("#multi-upload"),
+          form: inputSummary("#form-upload"),
+          formDataDoc: fileSummary(doc),
+          formDataAll: formData.getAll("doc").map(fileSummary),
+          events: window.__uploadEvents.slice(),
+          drops: window.__dropEvents.slice()
+        };
+      };
+    })();
+  </script>
+</body>
+</html>

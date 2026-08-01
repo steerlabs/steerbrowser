@@ -1,0 +1,5 @@
+[alias]
+build-linux = "build --workspace --target x86_64-unknown-linux-gnu"
+build-macos = "build --workspace --target aarch64-apple-darwin"
+build-wasi = "build --workspace --target wasm32-wasip1"
+check-all = "check --workspace --all-targets"

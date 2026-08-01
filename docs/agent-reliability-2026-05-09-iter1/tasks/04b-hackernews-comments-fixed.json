@@ -1,0 +1,116 @@
+{
+  "task": {
+    "id": "04b-hackernews-comments-fixed",
+    "title": "Hacker News: front page → first story comments, with HN-correct selectors",
+    "description": "Same flow as 04 but using the actual HN markup (tr.comtr / span.commtext) to disentangle selector bugs from browser bugs."
+  },
+  "startedAt": "2026-05-10T03:17:22.143Z",
+  "durationMs": 2139,
+  "status": "fail",
+  "finalUrl": "https://news.ycombinator.com/item?id=48080587",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://news.ycombinator.com/",
+      "status": "pass",
+      "durationMs": 348,
+      "details": {
+        "finalUrl": "https://news.ycombinator.com/",
+        "title": "Hacker News",
+        "textLength": 3798,
+        "interactables": 230,
+        "links": 229,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "evaluate",
+      "description": "Resolve first story comments href",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "item?id=48080587",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 2,
+      "op": "act",
+      "description": "Click comments link",
+      "status": "pass",
+      "durationMs": 1774,
+      "details": {
+        "finalUrl": "https://news.ycombinator.com/item?id=48080587",
+        "interactables": 41,
+        "textLength": 1037,
+        "action": "click"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Count comment rows (HN structure: tr.comtr)",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": 1,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Extract first 3 comment bodies via the real HN selector",
+      "status": "fail",
+      "durationMs": 5,
+      "errorMessage": "expectation 'non-empty-array' failed",
+      "details": {
+        "preview": {
+          "length": 0,
+          "sample": []
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Capture parent post score",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "11 points",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "comment_row_count": 1,
+    "comments": []
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "task": {
+    "id": "17-reddit-old",
+    "title": "old.reddit.com: enumerate r/programming posts, click into top one, count comments",
+    "description": "Legacy Reddit HTML interface — typically less aggressive anti-bot than www.reddit.com."
+  },
+  "startedAt": "2026-05-14T05:38:51.433Z",
+  "durationMs": 2227,
+  "status": "pass",
+  "finalUrl": "https://old.reddit.com/r/programming/",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://old.reddit.com/r/programming/",
+      "status": "pass",
+      "durationMs": 2212,
+      "details": {
+        "finalUrl": "https://old.reddit.com/r/programming/",
+        "title": "programming",
+        "textLength": 7096,
+        "interactables": 398,
+        "links": 318,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Body mentions /r/programming",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Enumerate up to 10 thing/site-table post titles",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 10,
+          "sample": [
+            "Looking for feedback on AI content in r/programming and the April no-AI trial",
+            "5 Years and $5M Later: Inventing a New Programming Language for Web Development ...",
+            "just wrote up some thoughts on the kubernetes streaming migration"
+          ]
+        }
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Pull comments link for the top post",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "https://old.reddit.com/r/programming/comments/1t4odyl/looking_for_feedback_on_ai_content_in/"
+      }
+    }
+  ],
+  "captures": {
+    "post_titles": [
+      "Looking for feedback on AI content in r/programming and the April no-AI trial",
+      "5 Years and $5M Later: Inventing a New Programming Language for Web Development Was a Mistake",
+      "just wrote up some thoughts on the kubernetes streaming migration",
+      "Learn Python the Hard Way Was Right About One Thing",
+      "Malware crew TeamPCP open-sources its Shai-Hulud worm on GitHub",
+      "How we made WINDOW JOIN parallel and vectorized",
+      "Five months after switching Fluxzy from Electron to Tauri",
+      "Quack: The DuckDB Client-Server Protocol",
+      "Intellectual Control vs Statistical Control",
+      "I built a world record exact solver for the minimum line cover of prime points after watching a Numberphile video. It turned the previous 282-hour record into 22 minutes, then kept going to prove 20 n"
+    ],
+    "first_comments_href": "https://old.reddit.com/r/programming/comments/1t4odyl/looking_for_feedback_on_ai_content_in/"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

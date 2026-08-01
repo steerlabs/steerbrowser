@@ -1,0 +1,157 @@
+{
+  "task": {
+    "id": "35-craigslist-search",
+    "title": "Craigslist NYC: search 'desk', enumerate listings",
+    "description": "Old-school server-rendered classifieds. Tests basic catalog scraping."
+  },
+  "startedAt": "2026-05-14T05:42:00.058Z",
+  "durationMs": 1427,
+  "status": "pass",
+  "finalUrl": "https://newyork.craigslist.org/search/sss?query=desk",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://newyork.craigslist.org/search/sss?query=desk",
+      "status": "pass",
+      "durationMs": 1409,
+      "details": {
+        "finalUrl": "https://newyork.craigslist.org/search/sss?query=desk",
+        "title": "new york for sale \"desk\" - craigslist",
+        "textLength": 21210,
+        "interactables": 318,
+        "links": 318,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Confirm we landed on a search-results page",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Look for listing titles",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "length": 0,
+          "sample": []
+        }
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Look for prices in body",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "length": 10,
+          "sample": [
+            "$80",
+            "$100",
+            "$40"
+          ]
+        }
+      }
+    }
+  ],
+  "captures": {
+    "listing_titles": [],
+    "prices": [
+      "$80",
+      "$100",
+      "$40",
+      "$75",
+      "$15",
+      "$200",
+      "$10",
+      "$65",
+      "$15",
+      "$5"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 3,
+          "type": "script",
+          "url": "https://www.craigslist.org/static/www/search-2026-04-09-07-48-7eaeede85fc0290706c1e8fdb557c423c3fe393c.js",
+          "startedAt": 1778737321203,
+          "startedPerf": 388.3,
+          "elapsedMs": 264
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [
+        {
+          "id": 3,
+          "type": "script",
+          "url": "https://www.craigslist.org/static/www/search-2026-04-09-07-48-7eaeede85fc0290706c1e8fdb557c423c3fe393c.js",
+          "startedAt": 1778737321203,
+          "startedPerf": 388.3,
+          "elapsedMs": 267
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

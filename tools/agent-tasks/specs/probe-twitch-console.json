@@ -1,0 +1,8 @@
+{
+  "id": "probe-twitch-console",
+  "title": "Inspect console + script errors during Twitch nav",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "diagnostics" }
+  ]
+}

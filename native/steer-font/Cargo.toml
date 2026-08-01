@@ -1,0 +1,17 @@
+[package]
+name = "steer-font"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+memmap2 = "0.9.11"
+rustybuzz = "0.20"
+serde = { workspace = true, features = ["derive"] }
+swash = "0.2"
+
+[dev-dependencies]
+serde_json.workspace = true

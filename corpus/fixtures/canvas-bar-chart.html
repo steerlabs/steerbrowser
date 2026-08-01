@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Canvas Bar Chart</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    canvas{border:1px solid #d8deea;border-radius:12px;background:#fff}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Canvas Bar Chart</h1>
+      <button id="bar-select-q2" type="button">Highlight Q2</button>
+      <canvas id="bar-chart" width="360" height="180"></canvas>
+      <p id="bar-status" class="status" data-selected="">none</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const canvas = document.querySelector('#bar-chart');
+    const ctx = canvas.getContext('2d');
+    const bars = [50, 92, 64, 120];
+    function draw(selected) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      bars.forEach((height, index) => {
+        ctx.fillStyle = selected === index ? '#0b5fff' : '#a5b4fc';
+        ctx.fillRect(32 + index * 72, canvas.height - height - 20, 40, height);
+      });
+      document.querySelector('#bar-status').dataset.selected = ['Q1', 'Q2', 'Q3', 'Q4'][selected] || '';
+      document.querySelector('#bar-status').textContent = document.querySelector('#bar-status').dataset.selected || 'none';
+    }
+    document.querySelector('#bar-select-q2').addEventListener('click', () => draw(1));
+    draw(-1);
+  })();
+  </script>
+</body>
+</html>

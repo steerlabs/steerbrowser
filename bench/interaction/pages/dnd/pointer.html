@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pointer-based drag and drop (no HTML5 dnd API)</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; }
+  .wrap { position: relative; border: 1px solid #ccc; margin-bottom: 14px; user-select: none; }
+  .label { position: absolute; right: 6px; bottom: 4px; color: #9ca3af; font-size: 11px; }
+  #parea { width: 620px; height: 200px; }
+  #pbox { position: absolute; left: 20px; top: 70px; width: 60px; height: 60px; background: #fca5a5; border: 2px solid #dc2626; cursor: grab; }
+  #pzone { position: absolute; left: 420px; top: 30px; width: 160px; height: 140px; border: 2px dashed #16a34a; }
+  #marea { width: 620px; height: 110px; }
+  #mbox { position: absolute; left: 20px; top: 30px; width: 50px; height: 50px; background: #93c5fd; border: 2px solid #2563eb; cursor: grab; }
+  #mtarget { position: absolute; left: 400px; top: 30px; width: 50px; height: 50px; border: 2px dotted #2563eb; }
+  #swrap { width: 620px; height: 80px; }
+  #ptrack { position: absolute; left: 0; top: 44px; width: 400px; height: 8px; background: #e5e7eb; }
+  #pthumb { position: absolute; left: 0; top: 36px; width: 24px; height: 24px; border-radius: 50%; background: #4f46e5; cursor: grab; }
+  #p70 { position: absolute; left: 268px; top: 4px; width: 24px; height: 20px; background: #fbbf24; font-size: 10px; text-align: center; }
+  #twrap { width: 620px; height: 160px; }
+  .pfile { position: absolute; left: 20px; width: 80px; height: 40px; background: #fde68a; border: 1px solid #d97706; cursor: grab; font-size: 12px; padding: 2px; }
+  #ptrash { position: absolute; left: 430px; top: 20px; width: 150px; height: 120px; border: 2px dashed #dc2626; }
+</style>
+</head>
+<body>
+<h1>Pointer / mouse drag widgets</h1>
+
+<!-- A: pointer-event drag into a zone (hit-test on pointerup) -->
+<div class="wrap" id="parea">
+  <div id="pbox"></div>
+  <div id="pzone"></div>
+  <span class="label">pointer events — status: <output id="p-status">none</output></span>
+</div>
+
+<!-- B: mouse-event free move -->
+<div class="wrap" id="marea">
+  <div id="mbox"></div>
+  <div id="mtarget"></div>
+  <span class="label">mouse events — final left: <output id="m-final">unset</output></span>
+</div>
+
+<!-- C: custom slider thumb dragged along a track -->
+<div class="wrap" id="swrap">
+  <div id="p70">70</div>
+  <div id="ptrack"></div>
+  <div id="pthumb"></div>
+  <span class="label">value: <output id="pval">0</output></span>
+</div>
+
+<!-- D: drag a file card onto the trash region to delete it -->
+<div class="wrap" id="twrap">
+  <div class="pfile" id="pfile-1" style="top:20px">file one</div>
+  <div class="pfile" id="pfile-2" style="top:80px">file two</div>
+  <div id="ptrash">trash</div>
+  <span class="label">files: <output id="pfile-count">2</output></span>
+</div>
+
+<script>
+  const intersects = (el, zone) => {
+    const a = el.getBoundingClientRect();
+    const z = zone.getBoundingClientRect();
+    const cx = a.left + a.width / 2;
+    const cy = a.top + a.height / 2;
+    return cx >= z.left && cx <= z.right && cy >= z.top && cy <= z.bottom;
+  };
+
+  // A: pointer events
+  const pbox = document.getElementById("pbox");
+  const parea = document.getElementById("parea");
+  let pDrag = null;
+  pbox.addEventListener("pointerdown", (e) => {
+    const r = pbox.getBoundingClientRect();
+    pDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!pDrag) return;
+    const pr = parea.getBoundingClientRect();
+    pbox.style.left = e.clientX - pr.left - pDrag.dx + "px";
+    pbox.style.top = e.clientY - pr.top - pDrag.dy + "px";
+  });
+  document.addEventListener("pointerup", () => {
+    if (!pDrag) return;
+    pDrag = null;
+    document.getElementById("p-status").textContent =
+      intersects(pbox, document.getElementById("pzone")) ? "in-zone" : "out";
+  });
+
+  // B: mouse events
+  const mbox = document.getElementById("mbox");
+  const marea = document.getElementById("marea");
+  let mDrag = null;
+  mbox.addEventListener("mousedown", (e) => {
+    const r = mbox.getBoundingClientRect();
+    mDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (!mDrag) return;
+    const pr = marea.getBoundingClientRect();
+    mbox.style.left = e.clientX - pr.left - mDrag.dx + "px";
+  });
+  document.addEventListener("mouseup", () => {
+    if (!mDrag) return;
+    mDrag = null;
+    document.getElementById("m-final").textContent = mbox.style.left || "unset";
+  });
+
+  // C: slider thumb (pointer events, x axis only)
+  const thumb = document.getElementById("pthumb");
+  const swrap = document.getElementById("swrap");
+  let sDrag = false;
+  thumb.addEventListener("pointerdown", () => { sDrag = true; });
+  document.addEventListener("pointermove", (e) => {
+    if (!sDrag) return;
+    const wr = swrap.getBoundingClientRect();
+    const left = Math.max(0, Math.min(376, e.clientX - wr.left - 12));
+    thumb.style.left = left + "px";
+    document.getElementById("pval").textContent = String(Math.round((left / 376) * 100));
+  });
+  document.addEventListener("pointerup", () => { sDrag = false; });
+
+  // D: pointer-drag files to trash
+  const twrap = document.getElementById("twrap");
+  let fDrag = null;
+  for (const f of document.querySelectorAll(".pfile")) {
+    f.addEventListener("pointerdown", (e) => {
+      const r = f.getBoundingClientRect();
+      fDrag = { el: f, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    });
+  }
+  document.addEventListener("pointermove", (e) => {
+    if (!fDrag) return;
+    const pr = twrap.getBoundingClientRect();
+    fDrag.el.style.left = e.clientX - pr.left - fDrag.dx + "px";
+    fDrag.el.style.top = e.clientY - pr.top - fDrag.dy + "px";
+  });
+  document.addEventListener("pointerup", () => {
+    if (!fDrag) return;
+    if (intersects(fDrag.el, document.getElementById("ptrash"))) fDrag.el.remove();
+    fDrag = null;
+    document.getElementById("pfile-count").textContent =
+      String(document.querySelectorAll(".pfile").length);
+  });
+</script>
+</body>
+</html>

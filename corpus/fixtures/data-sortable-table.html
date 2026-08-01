@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Sortable Table</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    table{width:100%;border-collapse:collapse}th,td{border:1px solid #d8deea;padding:10px;text-align:left}th button{border:0;background:none;padding:0}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Sortable Table</h1>
+      <table id="sort-table"><thead><tr><th>Name</th><th><button id="sort-score" type="button">Score</button></th></tr></thead><tbody><tr><td>Ada</td><td data-score="12">12</td></tr><tr><td>Bea</td><td data-score="42">42</td></tr><tr><td>Cam</td><td data-score="26">26</td></tr></tbody></table>
+    </section>
+  </main>
+  <script>
+(() => {
+    document.querySelector('#sort-score').addEventListener('click', () => {
+      const tbody = document.querySelector('#sort-table tbody');
+      const rows = [...tbody.querySelectorAll('tr')].sort((a, b) => Number(b.children[1].dataset.score) - Number(a.children[1].dataset.score));
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  })();
+  </script>
+</body>
+</html>

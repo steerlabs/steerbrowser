@@ -1,0 +1,243 @@
+{
+  "task": {
+    "id": "05-duckduckgo-search",
+    "title": "DuckDuckGo HTML: search 'site:wikipedia.org photosynthesis', enumerate results, click first one",
+    "description": "Form fill + submit + result-link click. Uses the HTML (no-JS) interface so the engine has zero anti-bot friction."
+  },
+  "startedAt": "2026-05-14T05:37:10.392Z",
+  "durationMs": 1943,
+  "status": "pass",
+  "finalUrl": "https://html.duckduckgo.com/html/?q=site%3Awikipedia.org+photosynthesis",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://html.duckduckgo.com/html/",
+      "status": "pass",
+      "durationMs": 825,
+      "details": {
+        "finalUrl": "https://html.duckduckgo.com/html/",
+        "title": "DuckDuckGo",
+        "textLength": 16,
+        "interactables": 3,
+        "links": 1,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Search form present",
+      "status": "pass",
+      "durationMs": 43,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "act",
+      "description": "Fill the q input with the query",
+      "status": "pass",
+      "durationMs": 29,
+      "details": {
+        "finalUrl": "https://html.duckduckgo.com/html/",
+        "interactables": 3,
+        "textLength": 16,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Verify input value sticks before submit",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "site:wikipedia.org photosynthesis",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 5,
+      "op": "navigate",
+      "description": "navigate to https://html.duckduckgo.com/html/?q=site%3Awikipedia.org+photosynthesis",
+      "status": "pass",
+      "durationMs": 987,
+      "details": {
+        "finalUrl": "https://html.duckduckgo.com/html/?q=site%3Awikipedia.org+photosynthesis",
+        "title": "site:wikipedia.org photosynthesis at DuckDuckGo",
+        "textLength": 4713,
+        "interactables": 57,
+        "links": 42,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "URL is the search results endpoint",
+      "status": "pass",
+      "durationMs": 46,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Enumerate result-anchor hrefs",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "length": 10,
+          "sample": [
+            "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&...",
+            "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&...",
+            "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&..."
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Pull first result heading and snippet",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": "{\"heading\":\"Photosynthesis - Wikipedia\",\"snippet\":\"In general outline, photosynthesis is the opposite of cellular respiration: while photosynthesis is a process of reduction of carbon dioxide to carbohydrates, cellular r..."
+      }
+    }
+  ],
+  "captures": {
+    "result_urls": [
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=1544d0540a1aec222e22a3bd93e3e6246a3871f63cd6d19e9104d3a8583ec207",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=1544d0540a1aec222e22a3bd93e3e6246a3871f63cd6d19e9104d3a8583ec207",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=1544d0540a1aec222e22a3bd93e3e6246a3871f63cd6d19e9104d3a8583ec207",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=1544d0540a1aec222e22a3bd93e3e6246a3871f63cd6d19e9104d3a8583ec207",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FEvolution_of_photosynthesis&rut=3bfb4896e1f94b5cc88144e43817c05a47edd34146b42c3ed8228e426a137314",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FEvolution_of_photosynthesis&rut=3bfb4896e1f94b5cc88144e43817c05a47edd34146b42c3ed8228e426a137314",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FEvolution_of_photosynthesis&rut=3bfb4896e1f94b5cc88144e43817c05a47edd34146b42c3ed8228e426a137314",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FEvolution_of_photosynthesis&rut=3bfb4896e1f94b5cc88144e43817c05a47edd34146b42c3ed8228e426a137314",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fsimple.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=a346060703c4afa1c8835dfcbf7be56a9d91c83a5258a80d0a96d051a83bff75",
+      "//duckduckgo.com/l/?uddg=https%3A%2F%2Fsimple.wikipedia.org%2Fwiki%2FPhotosynthesis&rut=a346060703c4afa1c8835dfcbf7be56a9d91c83a5258a80d0a96d051a83bff75"
+    ],
+    "first_result": {
+      "heading": "Photosynthesis - Wikipedia",
+      "snippet": "In general outline, photosynthesis is the opposite of cellular respiration: while photosynthesis is a process of reduction of carbon dioxide to carbohydrates, cellular respiration is the oxidation of carbohydrates or other nutrients to carb"
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

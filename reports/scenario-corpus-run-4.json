@@ -1,0 +1,1226 @@
+{
+  "summary": {
+    "total": 20,
+    "byStatus": {
+      "pass": 16,
+      "partial": 0,
+      "fail": 4,
+      "skip": 0
+    },
+    "byCategory": {
+      "smoke": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "content-read": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "form-submit": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "search-engine": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 1,
+        "skip": 0
+      },
+      "ecommerce": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 1,
+        "skip": 0
+      },
+      "code-host": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "docs": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "qa-site": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "social": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "skip": 0
+      },
+      "news": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "spa": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "media": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "local": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "skip": 0
+      }
+    },
+    "byRootCause": {
+      "anti-bot-block": 3,
+      "anti-bot-soft-gate": 2,
+      "navigation-timeout": 0,
+      "network-transport": 0,
+      "hydration-incomplete": 0,
+      "selector-resolution": 0,
+      "action-no-effect": 0,
+      "observation-truncation": 0,
+      "extraction-shape": 1,
+      "value-mismatch": 2,
+      "performance": 0,
+      "harness-error": 0,
+      "other": 0
+    }
+  },
+  "reports": [
+    {
+      "scenario": {
+        "id": "01-example-com-baseline",
+        "category": "smoke",
+        "title": "example.com loads with title and link",
+        "description": "The simplest possible probe — confirms the engine still serves trivial pages quickly.",
+        "startUrl": "https://example.com"
+      },
+      "startedAt": "2026-05-10T17:40:24.614Z",
+      "durationMs": 158,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://example.com)",
+          "status": "pass",
+          "durationMs": 142,
+          "details": {
+            "finalUrl": "https://example.com/",
+            "title": "Example Domain",
+            "textLength": 125,
+            "linkCount": 1,
+            "controlCount": 1,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "title.read",
+          "status": "pass",
+          "durationMs": 13,
+          "details": {
+            "preview": "Example Domain"
+          }
+        },
+        {
+          "name": "title-equals-Example-Domain",
+          "status": "pass",
+          "durationMs": 14
+        },
+        {
+          "name": "iana-link.locate",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "true"
+          }
+        },
+        {
+          "name": "iana-link-present",
+          "status": "pass",
+          "durationMs": 1
+        }
+      ],
+      "finalUrl": "https://example.com/",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "02-wikipedia-article-read",
+        "category": "content-read",
+        "title": "Wikipedia: read JavaScript article body",
+        "description": "Open a long Wikipedia article and pull the lead paragraph plus first three section headings.",
+        "startUrl": "https://en.wikipedia.org/wiki/JavaScript"
+      },
+      "startedAt": "2026-05-10T17:40:24.773Z",
+      "durationMs": 307,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://en.wikipedia.org/wiki/JavaScript)",
+          "status": "pass",
+          "durationMs": 296,
+          "details": {
+            "finalUrl": "https://en.wikipedia.org/wiki/JavaScript",
+            "title": "JavaScript - Wikipedia",
+            "textLength": 66196,
+            "linkCount": 1760,
+            "controlCount": 1798,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "lead-paragraph.read",
+          "status": "pass",
+          "durationMs": 3,
+          "details": {
+            "preview": "JavaScript (JS)[a] is a programming language and core technology of the Web, alo…"
+          }
+        },
+        {
+          "name": "lead-paragraph-mentions-javascript",
+          "status": "pass",
+          "durationMs": 0
+        },
+        {
+          "name": "section-headings.read",
+          "status": "pass",
+          "durationMs": 3,
+          "details": {
+            "preview": "[\"History\",\"Trademark\",\"Website client-side usage\"]"
+          }
+        },
+        {
+          "name": "section-headings-present",
+          "status": "pass",
+          "durationMs": 3
+        }
+      ],
+      "finalUrl": "https://en.wikipedia.org/wiki/JavaScript",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "03-wikipedia-search-flow",
+        "category": "form-submit",
+        "title": "Wikipedia: fill search box, submit, land on article",
+        "description": "Fill the article search input, submit the form, and verify the next page is a topic article.",
+        "startUrl": "https://en.wikipedia.org/wiki/Main_Page"
+      },
+      "startedAt": "2026-05-10T17:40:25.080Z",
+      "durationMs": 403,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://en.wikipedia.org/wiki/Main_Page)",
+          "status": "pass",
+          "durationMs": 122,
+          "details": {
+            "finalUrl": "https://en.wikipedia.org/wiki/Main_Page",
+            "title": "Wikipedia, the free encyclopedia",
+            "textLength": 11983,
+            "linkCount": 646,
+            "controlCount": 672,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "search.fill.locate",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "#searchInput"
+          }
+        },
+        {
+          "name": "search.fill.click",
+          "status": "pass",
+          "durationMs": 2
+        },
+        {
+          "name": "search.fill.fill",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "search.fill.readback",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "Anthropic"
+          }
+        },
+        {
+          "name": "search.fill",
+          "status": "pass",
+          "durationMs": 0,
+          "details": {
+            "selector": "#searchInput"
+          }
+        },
+        {
+          "name": "search.submit",
+          "status": "pass",
+          "durationMs": 271
+        },
+        {
+          "name": "search-navigated-away",
+          "status": "pass",
+          "durationMs": 0
+        }
+      ],
+      "finalUrl": "https://en.wikipedia.org/wiki/Main_Page",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "04-duckduckgo-search",
+        "category": "search-engine",
+        "title": "DuckDuckGo: search query, parse top result link",
+        "description": "Submit a search via the noscript HTML endpoint and confirm the top result link host.",
+        "startUrl": "https://html.duckduckgo.com/html/?q=anthropic+claude"
+      },
+      "startedAt": "2026-05-10T17:40:25.483Z",
+      "durationMs": 1236,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://html.duckduckgo.com/html/?q=anthropic+claude)",
+          "status": "pass",
+          "durationMs": 1196,
+          "details": {
+            "finalUrl": "https://html.duckduckgo.com/html/?q=anthropic+claude",
+            "title": "anthropic claude at DuckDuckGo",
+            "textLength": 4112,
+            "linkCount": 45,
+            "controlCount": 60,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "top-result.read",
+          "status": "pass",
+          "durationMs": 37,
+          "details": {
+            "preview": "{\"href\":\"https://duckduckgo.com/l/?uddg=https%3A%2F%2Fclaude.ai%2F&rut=a50b22bd86abd8c3e3436614ea7d3a1ee5be01cb08be7fe8e…"
+          }
+        },
+        {
+          "name": "top-result-has-href",
+          "status": "pass",
+          "durationMs": 0
+        },
+        {
+          "name": "top-result-mentions-anthropic",
+          "status": "pass",
+          "durationMs": 0
+        }
+      ],
+      "finalUrl": "https://html.duckduckgo.com/html/?q=anthropic+claude",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "05-hacker-news-read-and-comment-link",
+        "category": "content-read",
+        "title": "Hacker News: top story title plus its comments link",
+        "description": "Read the front page, take the first story, and confirm the matching `item?id=` comments link exists.",
+        "startUrl": "https://news.ycombinator.com/news"
+      },
+      "startedAt": "2026-05-10T17:40:26.719Z",
+      "durationMs": 225,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://news.ycombinator.com/news)",
+          "status": "pass",
+          "durationMs": 223,
+          "details": {
+            "finalUrl": "https://news.ycombinator.com/news",
+            "title": "Hacker News",
+            "textLength": 3721,
+            "linkCount": 225,
+            "controlCount": 226,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "top-story.read",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "{\"title\":\"Remind HN: Today is Mother's Day, call your moms\",\"itemId\":\"48085384\"}"
+          }
+        },
+        {
+          "name": "top-story-has-title",
+          "status": "pass",
+          "durationMs": 0
+        },
+        {
+          "name": "top-story-has-comments-link",
+          "status": "pass",
+          "durationMs": 0
+        }
+      ],
+      "finalUrl": "https://news.ycombinator.com/news",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "06-amazon-search",
+        "category": "ecommerce",
+        "title": "Amazon: search results show prices and product titles",
+        "description": "Submit /s?k=wireless+mouse, count product cards, and read the first three titles.",
+        "startUrl": "https://www.amazon.com/s?k=wireless+mouse"
+      },
+      "startedAt": "2026-05-10T17:40:26.944Z",
+      "durationMs": 13259,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://www.amazon.com/s?k=wireless+mouse)",
+          "status": "pass",
+          "durationMs": 13238,
+          "details": {
+            "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+            "title": "Amazon.com : wireless mouse",
+            "textLength": 50094,
+            "linkCount": 675,
+            "controlCount": 1297,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "product-cards.read",
+          "status": "pass",
+          "durationMs": 11,
+          "details": {
+            "preview": "[{\"title\":\"Amazon Basics 2.4 GHz Wireless Optical Computer Mouse with USB Nano Receiver, Portable, No Wires, Smooth Trac…"
+          }
+        },
+        {
+          "name": "product-cards-have-titles",
+          "status": "pass",
+          "durationMs": 0
+        }
+      ],
+      "finalUrl": "https://www.amazon.com/s?k=wireless+mouse",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "07-ebay-search",
+        "category": "ecommerce",
+        "title": "eBay: search headphones and read 5 listing titles",
+        "description": "eBay /sch and read .s-item titles plus the search filter UI.",
+        "startUrl": "https://www.ebay.com/sch/i.html?_nkw=headphones",
+        "seed": 0
+      },
+      "startedAt": "2026-05-10T17:40:40.203Z",
+      "durationMs": 878,
+      "status": "fail",
+      "steps": [
+        {
+          "name": "navigate(https://www.ebay.com/sch/i.html?_nkw=headphones)",
+          "status": "fail",
+          "durationMs": 876,
+          "errorMessage": "Anti-bot block detected: challenge:akamai",
+          "rootCause": "anti-bot-block",
+          "details": {
+            "finalUrl": "https://www.ebay.com/sch/i.html?_nkw=headphones",
+            "challengeType": "akamai",
+            "recommendedAction": "human-handoff",
+            "retryable": false,
+            "textLength": 203,
+            "linkCount": 0,
+            "controlCount": 0
+          }
+        },
+        {
+          "name": "listing-titles.read",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "[]"
+          }
+        },
+        {
+          "name": "listing-count.read",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "0"
+          }
+        },
+        {
+          "name": "five-listing-titles-present",
+          "status": "fail",
+          "durationMs": 1,
+          "errorMessage": "cards=0",
+          "rootCause": "extraction-shape"
+        }
+      ],
+      "finalUrl": "https://www.ebay.com/sch/i.html?_nkw=headphones",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "08-github-repo-browse",
+        "category": "code-host",
+        "title": "GitHub: browse vercel/next.js, count file links",
+        "description": "Open the repo home and count the /blob/ and /tree/ file/folder links.",
+        "startUrl": "https://github.com/vercel/next.js"
+      },
+      "startedAt": "2026-05-10T17:40:41.082Z",
+      "durationMs": 1117,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://github.com/vercel/next.js)",
+          "status": "pass",
+          "durationMs": 1085,
+          "details": {
+            "finalUrl": "https://github.com/vercel/next.js",
+            "title": "GitHub - vercel/next.js: The React Framework · GitHub",
+            "textLength": 7266,
+            "linkCount": 315,
+            "controlCount": 362,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "repo-tab.count",
+          "status": "pass",
+          "durationMs": 26,
+          "details": {
+            "preview": "8"
+          }
+        },
+        {
+          "name": "repo-tabs-present",
+          "status": "pass",
+          "durationMs": 26
+        },
+        {
+          "name": "blob-link.count",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "147"
+          }
+        },
+        {
+          "name": "blob-tree-links-present",
+          "status": "pass",
+          "durationMs": 2
+        }
+      ],
+      "finalUrl": "https://github.com/vercel/next.js",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "09-mdn-array-map",
+        "category": "docs",
+        "title": "MDN: Array.prototype.map page has examples",
+        "description": "Open the MDN Array map reference and read the syntax block plus an example pre.",
+        "startUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      },
+      "startedAt": "2026-05-10T17:40:42.199Z",
+      "durationMs": 230,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)",
+          "status": "pass",
+          "durationMs": 225,
+          "details": {
+            "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+            "title": "Array.prototype.map() - JavaScript | MDN",
+            "textLength": 11907,
+            "linkCount": 271,
+            "controlCount": 296,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "syntax-section.read",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "true"
+          }
+        },
+        {
+          "name": "syntax-section-present",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "code-blocks.count",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "18"
+          }
+        },
+        {
+          "name": "code-examples-present",
+          "status": "pass",
+          "durationMs": 1
+        }
+      ],
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "10-stackoverflow-question-list",
+        "category": "qa-site",
+        "title": "Stack Overflow: top question list visible",
+        "description": "Open the questions index and confirm the question summary list is present.",
+        "startUrl": "https://stackoverflow.com/questions"
+      },
+      "startedAt": "2026-05-10T17:40:42.429Z",
+      "durationMs": 13449,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://stackoverflow.com/questions)",
+          "status": "pass",
+          "durationMs": 13427,
+          "details": {
+            "finalUrl": "https://stackoverflow.com/questions",
+            "title": "Newest Questions - Stack Overflow",
+            "textLength": 9742,
+            "linkCount": 218,
+            "controlCount": 263,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "question-summaries.count",
+          "status": "pass",
+          "durationMs": 19,
+          "details": {
+            "preview": "14"
+          }
+        },
+        {
+          "name": "question-summaries-present",
+          "status": "pass",
+          "durationMs": 19
+        }
+      ],
+      "finalUrl": "https://stackoverflow.com/questions",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "11-reddit-subreddit",
+        "category": "social",
+        "title": "Reddit: open r/programming and read post titles",
+        "description": "Reddit fronted by anti-bot. Strict expectation: usable subreddit content. Used to surface the JS challenge gate when fingerprinting trips.",
+        "startUrl": "https://www.reddit.com/r/programming/"
+      },
+      "startedAt": "2026-05-10T17:40:55.878Z",
+      "durationMs": 2207,
+      "status": "fail",
+      "steps": [
+        {
+          "name": "navigate(https://www.reddit.com/r/programming/)",
+          "status": "fail",
+          "durationMs": 2204,
+          "errorMessage": "Anti-bot block detected: challenge:reddit-js-challenge",
+          "rootCause": "anti-bot-soft-gate",
+          "details": {
+            "finalUrl": "https://www.reddit.com/r/programming/?solution=1adb1bdf475cf14f1adb1bdf475cf14f&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da586150138864b397b6a73c15154d6c63a122&jsc_orig_r=",
+            "challengeType": "reddit-js-challenge",
+            "recommendedAction": "backoff-retry",
+            "retryable": true,
+            "textLength": 5914,
+            "linkCount": 76,
+            "controlCount": 86
+          }
+        },
+        {
+          "name": "subreddit-not-on-challenge-gate",
+          "status": "fail",
+          "durationMs": 0,
+          "errorMessage": "url=https://www.reddit.com/r/programming/?solution=1adb1bdf475cf14f1adb1bdf475cf14f&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da586150138864b397b6a73c15154d6c63a122&jsc_orig_r=",
+          "rootCause": "anti-bot-soft-gate"
+        },
+        {
+          "name": "post-titles.count",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "6"
+          }
+        },
+        {
+          "name": "post-titles-present",
+          "status": "pass",
+          "durationMs": 1
+        }
+      ],
+      "finalUrl": "https://www.reddit.com/r/programming/?solution=1adb1bdf475cf14f1adb1bdf475cf14f&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da586150138864b397b6a73c15154d6c63a122&jsc_orig_r=",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "12-bbc-news-headlines",
+        "category": "news",
+        "title": "BBC News: read 10 headlines from the front page",
+        "description": "BBC home page — count and read headlines using a card-based selector that survives the modern wrap-in-anchor layout.",
+        "startUrl": "https://www.bbc.com/news"
+      },
+      "startedAt": "2026-05-10T17:40:58.085Z",
+      "durationMs": 470,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://www.bbc.com/news)",
+          "status": "pass",
+          "durationMs": 466,
+          "details": {
+            "finalUrl": "https://www.bbc.com/news",
+            "title": "BBC News - Breaking news, video and the latest top stories from the U.S. and around the world",
+            "textLength": 21785,
+            "linkCount": 165,
+            "controlCount": 191,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "headlines.read",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "[\"Countries airlift nationals evacuated from virus-hit cruise shipSpanish passengers are the first to leave the MV Hondi…"
+          }
+        },
+        {
+          "name": "ten-headlines-readable",
+          "status": "pass",
+          "durationMs": 2
+        }
+      ],
+      "finalUrl": "https://www.bbc.com/news",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "13-vercel-docs-spa-nav",
+        "category": "spa",
+        "title": "Vercel docs: navigate to nested page",
+        "description": "Open /docs, click into a known sub-page, verify URL and content moved.",
+        "startUrl": "https://vercel.com/docs"
+      },
+      "startedAt": "2026-05-10T17:40:58.555Z",
+      "durationMs": 2252,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://vercel.com/docs)",
+          "status": "pass",
+          "durationMs": 931,
+          "details": {
+            "finalUrl": "https://vercel.com/docs",
+            "title": "Vercel Documentation",
+            "textLength": 8853,
+            "linkCount": 231,
+            "controlCount": 278,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "nav-anchor.read",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "/docs/getting-started-with-vercel"
+          }
+        },
+        {
+          "name": "navigate(https://vercel.com/docs/getting-started-with-vercel)",
+          "status": "pass",
+          "durationMs": 1311,
+          "details": {
+            "finalUrl": "https://vercel.com/docs/getting-started-with-vercel",
+            "title": "Getting started with Vercel",
+            "textLength": 8462,
+            "linkCount": 206,
+            "controlCount": 271,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "docs-nav-anchor-found",
+          "status": "pass",
+          "durationMs": 1317
+        }
+      ],
+      "finalUrl": "https://vercel.com/docs/getting-started-with-vercel",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "14-httpbin-form-submit",
+        "category": "form-submit",
+        "title": "httpbin: GET /forms/post — fill and submit",
+        "description": "Classic form submission test. Fill custname/custtel/email, click submit, verify response.",
+        "startUrl": "https://httpbin.org/forms/post"
+      },
+      "startedAt": "2026-05-10T17:41:00.808Z",
+      "durationMs": 692,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://httpbin.org/forms/post)",
+          "status": "pass",
+          "durationMs": 393,
+          "details": {
+            "finalUrl": "https://httpbin.org/forms/post",
+            "title": "",
+            "textLength": 181,
+            "linkCount": 0,
+            "controlCount": 25,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "custname.locate",
+          "status": "pass",
+          "durationMs": 14,
+          "details": {
+            "preview": "input[name='custname']"
+          }
+        },
+        {
+          "name": "custname.click",
+          "status": "pass",
+          "durationMs": 2
+        },
+        {
+          "name": "custname.fill",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "custname.readback",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "Steer Browser"
+          }
+        },
+        {
+          "name": "custname",
+          "status": "pass",
+          "durationMs": 0,
+          "details": {
+            "selector": "input[name='custname']"
+          }
+        },
+        {
+          "name": "custtel.locate",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "input[name='custtel']"
+          }
+        },
+        {
+          "name": "custtel.click",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "custtel.fill",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "custtel.readback",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "5551234"
+          }
+        },
+        {
+          "name": "custtel",
+          "status": "pass",
+          "durationMs": 0,
+          "details": {
+            "selector": "input[name='custtel']"
+          }
+        },
+        {
+          "name": "custemail.locate",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "input[name='custemail']"
+          }
+        },
+        {
+          "name": "custemail.click",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "custemail.fill",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "custemail.readback",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "agent@example.com"
+          }
+        },
+        {
+          "name": "custemail",
+          "status": "pass",
+          "durationMs": 0,
+          "details": {
+            "selector": "input[name='custemail']"
+          }
+        },
+        {
+          "name": "submit",
+          "status": "pass",
+          "durationMs": 261
+        },
+        {
+          "name": "submitted-to-post-endpoint",
+          "status": "pass",
+          "durationMs": 0
+        },
+        {
+          "name": "response-body.read",
+          "status": "pass",
+          "durationMs": 13,
+          "details": {
+            "preview": "{\n  \"args\": {}, \n  \"data\": \"\", \n  \"files\": {}, \n  \"form\": {\n    \"comments\": \"\", …"
+          }
+        },
+        {
+          "name": "response-shows-form-fields",
+          "status": "pass",
+          "durationMs": 13
+        }
+      ],
+      "finalUrl": "https://httpbin.org/forms/post",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "15-linear-features-spa",
+        "category": "spa",
+        "title": "Linear: features page → /plan client-side route",
+        "description": "Linear is a SPA. From /features, click an in-page link to /plan and verify URL changes.",
+        "startUrl": "https://linear.app/features"
+      },
+      "startedAt": "2026-05-10T17:41:01.500Z",
+      "durationMs": 1513,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://linear.app/features)",
+          "status": "pass",
+          "durationMs": 945,
+          "details": {
+            "finalUrl": "https://linear.app/features",
+            "title": "Features – Linear",
+            "textLength": 1143,
+            "linkCount": 62,
+            "controlCount": 73,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "plan-link.read",
+          "status": "pass",
+          "durationMs": 2,
+          "details": {
+            "preview": "/plan"
+          }
+        },
+        {
+          "name": "navigate(https://linear.app/plan)",
+          "status": "pass",
+          "durationMs": 556,
+          "details": {
+            "finalUrl": "https://linear.app/plan",
+            "title": "Linear Plan – Define the product direction",
+            "textLength": 5101,
+            "linkCount": 64,
+            "controlCount": 79,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "navigated-to-feature-subpage",
+          "status": "pass",
+          "durationMs": 0
+        }
+      ],
+      "finalUrl": "https://linear.app/plan",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "16-twitch-directory",
+        "category": "media",
+        "title": "Twitch: top games directory has thumbnails",
+        "description": "Twitch is a heavy React SPA. Open /directory and check that the games grid hydrated.",
+        "startUrl": "https://www.twitch.tv/directory"
+      },
+      "startedAt": "2026-05-10T17:41:03.013Z",
+      "durationMs": 8289,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://www.twitch.tv/directory)",
+          "status": "pass",
+          "durationMs": 7521,
+          "details": {
+            "finalUrl": "https://www.twitch.tv/directory",
+            "title": "Twitch",
+            "textLength": 1482,
+            "linkCount": 19,
+            "controlCount": 39,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "directory.read",
+          "status": "pass",
+          "durationMs": 764,
+          "details": {
+            "preview": "{\"cards\":0,\"loginWall\":true}"
+          }
+        },
+        {
+          "name": "game-cards-or-login-wall",
+          "status": "pass",
+          "durationMs": 764
+        }
+      ],
+      "finalUrl": "https://www.twitch.tv/directory",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "17-yelp-search",
+        "category": "local",
+        "title": "Yelp: NYC pizza search returns business cards",
+        "description": "Yelp can serve a slimmed page server-side; the test is biz cards or links.",
+        "startUrl": "https://www.yelp.com/search?find_desc=pizza&find_loc=New+York%2C+NY"
+      },
+      "startedAt": "2026-05-10T17:41:11.302Z",
+      "durationMs": 300,
+      "status": "fail",
+      "steps": [
+        {
+          "name": "navigate(https://www.yelp.com/search?find_desc=pizza&find_loc=New+York%2C+NY)",
+          "status": "fail",
+          "durationMs": 298,
+          "errorMessage": "Anti-bot block detected: challenge:datadome",
+          "rootCause": "anti-bot-block",
+          "details": {
+            "finalUrl": "https://www.yelp.com/search?find_desc=pizza&find_loc=New+York%2C+NY",
+            "challengeType": "datadome",
+            "recommendedAction": "human-handoff",
+            "retryable": false,
+            "textLength": 43,
+            "linkCount": 0,
+            "controlCount": 0
+          }
+        },
+        {
+          "name": "biz-card.count",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "0"
+          }
+        },
+        {
+          "name": "biz-cards-or-detail-links-present",
+          "status": "fail",
+          "durationMs": 1,
+          "errorMessage": "expectation false",
+          "rootCause": "value-mismatch"
+        }
+      ],
+      "finalUrl": "https://www.yelp.com/search?find_desc=pizza&find_loc=New+York%2C+NY",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "18-google-search",
+        "category": "search-engine",
+        "title": "Google: search and read result titles",
+        "description": "Google often degrades to noscript; we just expect query-shaped result links.",
+        "startUrl": "https://www.google.com/search?q=anthropic+claude&hl=en"
+      },
+      "startedAt": "2026-05-10T17:41:11.601Z",
+      "durationMs": 836,
+      "status": "fail",
+      "steps": [
+        {
+          "name": "navigate(https://www.google.com/search?q=anthropic+claude&hl=en)",
+          "status": "fail",
+          "durationMs": 834,
+          "errorMessage": "Anti-bot block detected: challenge:recaptcha",
+          "rootCause": "anti-bot-block",
+          "details": {
+            "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Danthropic%2Bclaude%26hl%3Den%26sei%3DN8MAaseVLPaL8L0PwuyI6Ac&hl=en&q=EhAmAIgCJxWaABlefqsuvOKkGLiGg9AGIjBLOz5brD4bTX6fMcK0hEXgK5BwUZJwkYxGrhvi2EC-nSfeQPScS3E0JIcQCaTa6ukyAVJaAUM",
+            "challengeType": "recaptcha",
+            "recommendedAction": "human-handoff",
+            "retryable": false,
+            "textLength": 1162,
+            "linkCount": 3,
+            "controlCount": 5
+          }
+        },
+        {
+          "name": "result-anchors.count",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "0"
+          }
+        },
+        {
+          "name": "search-result-anchors-present",
+          "status": "fail",
+          "durationMs": 1,
+          "errorMessage": "expectation false",
+          "rootCause": "value-mismatch"
+        }
+      ],
+      "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Danthropic%2Bclaude%26hl%3Den%26sei%3DN8MAaseVLPaL8L0PwuyI6Ac&hl=en&q=EhAmAIgCJxWaABlefqsuvOKkGLiGg9AGIjBLOz5brD4bTX6fMcK0hEXgK5BwUZJwkYxGrhvi2EC-nSfeQPScS3E0JIcQCaTa6ukyAVJaAUM",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "19-nytimes-home",
+        "category": "news",
+        "title": "NYT: home page shows headlines and section nav",
+        "description": "The NYT home renders server-side; we count headlines and section anchors.",
+        "startUrl": "https://www.nytimes.com/"
+      },
+      "startedAt": "2026-05-10T17:41:12.437Z",
+      "durationMs": 3966,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://www.nytimes.com/)",
+          "status": "pass",
+          "durationMs": 3958,
+          "details": {
+            "finalUrl": "https://www.nytimes.com/",
+            "title": "The New York Times - Breaking News, US News, World News and Videos",
+            "textLength": 11784,
+            "linkCount": 131,
+            "controlCount": 172,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "nyt.read",
+          "status": "pass",
+          "durationMs": 3,
+          "details": {
+            "preview": "{\"headlines\":11,\"sections\":10}"
+          }
+        },
+        {
+          "name": "headlines-and-section-nav",
+          "status": "pass",
+          "durationMs": 3
+        }
+      ],
+      "finalUrl": "https://www.nytimes.com/",
+      "notes": []
+    },
+    {
+      "scenario": {
+        "id": "20-tailwind-docs-search",
+        "category": "docs",
+        "title": "Tailwind docs: install page and side nav",
+        "description": "Tailwind v4 docs — confirm sidebar and an installation code block.",
+        "startUrl": "https://tailwindcss.com/docs/installation"
+      },
+      "startedAt": "2026-05-10T17:41:16.403Z",
+      "durationMs": 300,
+      "status": "pass",
+      "steps": [
+        {
+          "name": "navigate(https://tailwindcss.com/docs/installation)",
+          "status": "pass",
+          "durationMs": 296,
+          "details": {
+            "finalUrl": "https://tailwindcss.com/docs/installation/using-vite",
+            "title": "Installing Tailwind CSS with Vite - Tailwind CSS",
+            "textLength": 5125,
+            "linkCount": 247,
+            "controlCount": 258,
+            "agentNextAction": "continue"
+          }
+        },
+        {
+          "name": "sidebar.read",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "true"
+          }
+        },
+        {
+          "name": "sidebar-present",
+          "status": "pass",
+          "durationMs": 1
+        },
+        {
+          "name": "code-block.count",
+          "status": "pass",
+          "durationMs": 1,
+          "details": {
+            "preview": "19"
+          }
+        },
+        {
+          "name": "code-block-present",
+          "status": "pass",
+          "durationMs": 1
+        }
+      ],
+      "finalUrl": "https://tailwindcss.com/docs/installation/using-vite",
+      "notes": []
+    }
+  ]
+}

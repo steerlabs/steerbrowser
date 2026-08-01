@@ -1,0 +1,128 @@
+{
+  "task": {
+    "id": "22-imdb-title",
+    "title": "IMDB: open a known title page, capture title via warmup-then-extract pattern",
+    "description": "Server-rendered + heavy hydration. IMDB's React tree hydration keeps V8 busy with bursty timers/observers, requiring a generous warmup eval before extraction."
+  },
+  "startedAt": "2026-05-14T05:39:21.485Z",
+  "durationMs": 36821,
+  "status": "pass",
+  "finalUrl": "https://www.imdb.com/title/tt0111161/",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.imdb.com/title/tt0111161/",
+      "status": "pass",
+      "durationMs": 8451,
+      "details": {
+        "finalUrl": "https://www.imdb.com/title/tt0111161/",
+        "title": "The Shawshank Redemption (1994) - IMDb",
+        "textLength": 12484,
+        "interactables": 436,
+        "links": 321,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "wait",
+      "status": "pass",
+      "durationMs": 2501,
+      "details": {
+        "ms": 2500
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Warmup eval - waits out IMDB's bursty hydration so subsequent extractions land on an idle isolate",
+      "status": "pass",
+      "durationMs": 24977,
+      "details": {
+        "preview": 1778737197413
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Combined extraction (single eval to minimize V8 wedge exposure)",
+      "status": "pass",
+      "durationMs": 885,
+      "details": {
+        "preview": {
+          "h1": "The Shawshank Redemption",
+          "rating": "9.3/10",
+          "bodyLength": 839878,
+          "titleMatchesShawshank": true
+        },
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "movie_data": {
+      "h1": "The Shawshank Redemption",
+      "rating": "9.3/10",
+      "bodyLength": 839878,
+      "titleMatchesShawshank": true
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 39,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 39,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

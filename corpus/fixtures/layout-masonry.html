@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Masonry Layout</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .masonry{column-count:3;column-gap:16px}.brick{display:inline-block;width:100%;margin:0 0 16px;padding:14px;background:#fff;border:1px solid #d8deea;border-radius:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Masonry Layout</h1>
+      <div id="masonry-grid" class="masonry">
+        <div class="brick" style="height:80px">1</div><div class="brick" style="height:120px">2</div><div class="brick" style="height:60px">3</div><div class="brick" style="height:140px">4</div><div class="brick" style="height:90px">5</div><div class="brick" style="height:110px">6</div>
+      </div>
+    </section>
+  </main>
+  <script>
+(() => {})();
+  </script>
+</body>
+</html>

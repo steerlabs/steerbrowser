@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Modal Overlay</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .overlay{position:fixed;inset:0;background:rgba(6,12,23,.45);display:none;align-items:center;justify-content:center}.overlay.open{display:flex}.dialog{width:360px;padding:20px;background:#fff;border-radius:18px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Modal Overlay</h1>
+      <button id="modal-open" type="button">Open modal</button>
+      <div id="modal-overlay" class="overlay" aria-hidden="true">
+        <div class="dialog"><h2>Confirm action</h2><button id="modal-close" type="button">Close</button></div>
+      </div>
+      <p id="modal-status" class="status" data-open="false">closed</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const overlay = document.querySelector('#modal-overlay');
+    const status = document.querySelector('#modal-status');
+    function setOpen(open) {
+      overlay.classList.toggle('open', open);
+      overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+      status.dataset.open = String(open);
+      status.textContent = open ? 'open' : 'closed';
+    }
+    document.querySelector('#modal-open').addEventListener('click', () => setOpen(true));
+    document.querySelector('#modal-close').addEventListener('click', () => setOpen(false));
+  })();
+  </script>
+</body>
+</html>

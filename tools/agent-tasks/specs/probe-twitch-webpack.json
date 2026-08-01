@@ -1,0 +1,18 @@
+{
+  "id": "probe-twitch-webpack",
+  "title": "Did Twitch's webpack runtime initialize?",
+  "steps": [
+    { "op": "navigate", "url": "https://www.twitch.tv/directory" },
+    { "op": "wait", "ms": 4000 },
+    {
+      "op": "evaluate",
+      "capture": "info",
+      "expression": "(()=>{ const found = []; const wanted = ['__webpack_require__','webpackChunk_app','webpackChunk_app_video','webpackChunk_consumer_v2','webpackJsonp','__steerBootstrap','__TwitchEnvironment','__APOLLO_CLIENT__','__APOLLO_DATA__','__INITIAL_DATA__','app','core','React','ReactDOM','sentry','__SENTRY__','self.webpackJsonp']; for (const k of Object.keys(window)) { if (k.startsWith('webpack') || k.startsWith('__APOLLO') || k.startsWith('__INITIAL') || k.startsWith('__TWITCH') || k.startsWith('__SENTRY')) found.push(k); } for (const k of wanted) { if (window[k] !== undefined) found.push(k+':present'); } return { found, hasSelf: typeof self !== 'undefined' && self === window, headChildren: document.head ? document.head.children.length : 0, scriptsTotal: document.scripts.length }; })()"
+    },
+    {
+      "op": "evaluate",
+      "capture": "selfKeys",
+      "expression": "Object.keys(self).filter(k=>k.startsWith('webpack')||k.startsWith('__webpack'))"
+    }
+  ]
+}

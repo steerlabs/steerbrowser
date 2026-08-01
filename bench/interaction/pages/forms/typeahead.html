@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeahead Filter</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  input { width: 100%; max-width: 24rem; font: inherit; padding: 0.35rem; }
+  ul { list-style: none; padding: 0; margin: 0.75rem 0; }
+  li { padding: 0.35rem 0.5rem; border-bottom: 1px solid #eee; }
+  li.hidden { display: none; }
+  #count { color: #555; }
+</style>
+</head>
+<body>
+<h1>Filter as you type</h1>
+<label for="filter">Filter fruits</label>
+<input id="filter" type="search" placeholder="Type to filter…">
+<div id="count">8 shown</div>
+<ul id="list">
+  <li data-name="apple">Apple</li>
+  <li data-name="apricot">Apricot</li>
+  <li data-name="banana">Banana</li>
+  <li data-name="blueberry">Blueberry</li>
+  <li data-name="cherry">Cherry</li>
+  <li data-name="grape">Grape</li>
+  <li data-name="mango">Mango</li>
+  <li data-name="orange">Orange</li>
+</ul>
+<div id="visible-names"></div>
+
+<script>
+  const filter = document.getElementById("filter");
+  const items = [...document.querySelectorAll("#list li")];
+
+  function apply() {
+    const q = filter.value.trim().toLowerCase();
+    const visible = [];
+    for (const li of items) {
+      const match = !q || li.dataset.name.includes(q);
+      li.classList.toggle("hidden", !match);
+      if (match) visible.push(li.dataset.name);
+    }
+    document.getElementById("count").textContent = `${visible.length} shown`;
+    document.getElementById("visible-names").textContent = visible.join(",");
+  }
+  filter.addEventListener("input", apply);
+  apply();
+</script>
+</body>
+</html>

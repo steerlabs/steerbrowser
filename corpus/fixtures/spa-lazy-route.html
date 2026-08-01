@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture SPA Lazy Route</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>SPA Lazy Route</h1>
+      <button id="lazy-open" type="button">Load analytics route</button>
+      <article id="lazy-view" class="card" data-route="shell">Shell route.</article>
+      <p id="lazy-status" class="status" data-route="shell">shell</p>
+    </section>
+  </main>
+  <script>
+  (() => {
+    const loadModule = () => new Promise((resolve) => {
+      setTimeout(() => resolve({
+        render() {
+          return { route: "analytics", text: "Lazy analytics route loaded." };
+        }
+      }), 10);
+    });
+    document.querySelector('#lazy-open').addEventListener('click', async () => {
+      const mod = await loadModule();
+      const result = mod.render();
+      document.querySelector('#lazy-view').textContent = result.text;
+      document.querySelector('#lazy-view').dataset.route = result.route;
+      document.querySelector('#lazy-status').textContent = result.route;
+      document.querySelector('#lazy-status').dataset.route = result.route;
+    });
+  })();
+  </script>
+</body>
+</html>

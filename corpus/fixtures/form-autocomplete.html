@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Autocomplete</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .suggestions{display:grid;gap:8px;margin-top:12px}.suggestion{padding:10px 12px;border-radius:10px;border:1px solid #cbd6ef;background:#fff}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Autocomplete</h1>
+      <label>Fruit <input id="fruit-input" autocomplete="off"></label>
+      <div id="suggestions" class="suggestions"></div>
+      <p id="autocomplete-status" class="status" data-value="">none</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const values = ['Apple', 'Apricot', 'Banana', 'Blueberry'];
+    const input = document.querySelector('#fruit-input');
+    const suggestions = document.querySelector('#suggestions');
+    function render() {
+      suggestions.innerHTML = '';
+      for (const value of values.filter((item) => item.toLowerCase().startsWith(input.value.toLowerCase()))) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'suggestion';
+        button.textContent = value;
+        button.dataset.value = value;
+        button.addEventListener('click', () => {
+          input.value = value;
+          document.querySelector('#autocomplete-status').dataset.value = value;
+          document.querySelector('#autocomplete-status').textContent = value;
+          render();
+        });
+        suggestions.appendChild(button);
+      }
+    }
+    input.addEventListener('input', render);
+  })();
+  </script>
+</body>
+</html>

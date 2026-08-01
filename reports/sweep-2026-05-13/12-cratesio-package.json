@@ -1,0 +1,142 @@
+{
+  "task": {
+    "id": "12-cratesio-package",
+    "title": "crates.io: open serde package page, extract metadata",
+    "description": "Tests an SPA-style package registry. crates.io is React/Ember based."
+  },
+  "startedAt": "2026-05-14T05:38:38.065Z",
+  "durationMs": 2317,
+  "status": "pass",
+  "finalUrl": "https://crates.io/crates/serde",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://crates.io/crates/serde",
+      "status": "pass",
+      "durationMs": 2304,
+      "details": {
+        "finalUrl": "https://crates.io/crates/serde",
+        "title": "crates.io: Rust Package Registry",
+        "textLength": 220,
+        "interactables": 1,
+        "links": 1,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title indicates crates.io",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Whether the SPA hydrated (body length, ember bootstrap)",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "textlen": 220,
+          "hasEmber": false,
+          "anchors": 1
+        }
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Document the bootstrap result: serde rendered vs SPA placeholder visible",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": {
+          "rendered": false,
+          "placeholder": true
+        }
+      }
+    }
+  ],
+  "captures": {
+    "spa_state": {
+      "textlen": 220,
+      "hasEmber": false,
+      "anchors": 1
+    },
+    "bootstrap_result": {
+      "rendered": false,
+      "placeholder": true
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: null"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "error",
+          "message": "Unhandled promise rejection: null"
+        }
+      ],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

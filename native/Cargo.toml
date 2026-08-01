@@ -1,0 +1,86 @@
+[workspace]
+resolver = "2"
+members = [
+  "steer-canvas2d",
+  "steer-core",
+  "steer-dom",
+  "steer-css",
+  "steer-audio",
+  "steer-font",
+  "steer-layout",
+  "steer-paint",
+  "steer-render",
+  "steer-budget",
+  "steer-js",
+  "steer-net",
+  "steer-tls",
+  "steer-h2",
+  "steer-http1",
+  "steer-http",
+  "steer-fingerprint",
+  "steer-engine",
+  "steer-server",
+  "steer-cli",
+]
+default-members = [
+  "steer-core",
+  "steer-engine",
+  "steer-server",
+  "steer-cli",
+]
+
+# Release profile tuned for runtime speed of the shipped binary.
+#
+# Measured (bench/micro.mjs, 3 runs/config, mid-of-3): fat LTO beat thin LTO by
+# ~13% median / ~18% total client latency with lower run-to-run variance, while
+# keeping facts 6/6. PGO (thin) improved median/observe but not mid-total; PGO+fat
+# did not beat fat alone. See docs/native-release-build.md and
+# native/scripts/pgo-release.sh for optional PGO rebuilds.
+#
+# NOTE: panic stays "unwind" (default) — steer-engine relies on
+# std::panic::catch_unwind to recover from V8 terminate_execution;
+# panic = "abort" would break navigation recovery.
+# Do NOT add -C target-cpu=native to the shipped profile (non-portable for Linux
+# sandbox deploys); local informational delta was ~5% on top of fat LTO.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/steerlabs/steerbrowser"
+
+[workspace.dependencies]
+anyhow = "1"
+axum = { version = "0.7", features = ["json", "macros", "ws"] }
+clap = { version = "4", features = ["derive", "env"] }
+rayon = "1.10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots", "rustls-tls-native-roots", "http2", "gzip", "brotli", "zstd"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[workspace.metadata.steer_native]
+research_references = [
+  "servo/servo",
+  "denoland/deno",
+  "denoland/deno_core",
+  "denoland/rusty_v8",
+  "rustls/rustls",
+  "hyperium/hyper",
+  "hyperium/h2",
+  "seanmonstar/reqwest",
+  "refraction-networking/utls",
+  "servo/stylo",
+  "servo/rust-cssparser",
+  "parcel-bundler/lightningcss",
+  "mattsse/chromiumoxide",
+  "rust-headless-chrome/rust-headless-chrome",
+]

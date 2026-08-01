@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infinite scroll (IntersectionObserver sentinel)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  header { position: fixed; top: 0; right: 0; background: #fff; padding: 4px 10px; border: 1px solid #ccc; z-index: 2; font-size: 14px; }
+  .card { height: 80px; box-sizing: border-box; border-bottom: 1px solid #ddd; padding: 10px 16px; }
+  #sentinel { height: 4px; }
+</style>
+</head>
+<body>
+<header>cards: <span id="count">0</span> &middot; batches: <span id="batches">0</span> &middot; <span id="status">idle</span></header>
+<div id="feed"></div>
+<div id="sentinel"></div>
+<script>
+  const feed = document.getElementById("feed");
+  let batches = 0;
+  let loading = false;
+  function addCards(n) {
+    const start = feed.children.length;
+    for (let i = 0; i < n; i++) {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.textContent = "Card " + (start + i + 1);
+      feed.appendChild(div);
+    }
+    document.getElementById("count").textContent = String(feed.children.length);
+  }
+  addCards(30); // 2400px initial, sentinel sits below the fold
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || loading) continue;
+      loading = true;
+      document.getElementById("status").textContent = "loading";
+      // Simulated network fetch.
+      setTimeout(() => {
+        addCards(10);
+        batches += 1;
+        document.getElementById("batches").textContent = String(batches);
+        document.getElementById("status").textContent = "idle";
+        loading = false;
+      }, 250);
+    }
+  });
+  io.observe(document.getElementById("sentinel"));
+</script>
+</body>
+</html>

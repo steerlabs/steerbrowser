@@ -1,0 +1,446 @@
+{
+  "label": "detector/chrome-146-baseline.json",
+  "value": {
+    "navigator": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+      "platform": "MacIntel",
+      "vendor": "Google Inc.",
+      "vendorSub": "",
+      "productSub": "20030107",
+      "appCodeName": "Mozilla",
+      "appName": "Netscape",
+      "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+      "language": "en-US",
+      "languages": [
+        "en-US"
+      ],
+      "onLine": true,
+      "cookieEnabled": true,
+      "webdriver": false,
+      "hardwareConcurrency": 18,
+      "deviceMemory": 8,
+      "maxTouchPoints": 0,
+      "pdfViewerEnabled": true,
+      "doNotTrack": null,
+      "javaEnabled": "false",
+      "vibrate": "function",
+      "sendBeacon": "function",
+      "getBattery": "function",
+      "connection": {
+        "effectiveType": "4g",
+        "rtt": 50,
+        "downlink": 1.5,
+        "saveData": false
+      },
+      "userAgentData": {
+        "mobile": false,
+        "platform": "macOS",
+        "brands": [
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Chromium",
+            "version": "146"
+          }
+        ]
+      },
+      "plugins": [
+        {
+          "name": "PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format"
+        },
+        {
+          "name": "Chrome PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format"
+        },
+        {
+          "name": "Chromium PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format"
+        },
+        {
+          "name": "Microsoft Edge PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format"
+        },
+        {
+          "name": "WebKit built-in PDF",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format"
+        }
+      ],
+      "mimeTypes": [
+        {
+          "type": "application/pdf",
+          "suffixes": "pdf",
+          "description": "Portable Document Format"
+        },
+        {
+          "type": "text/pdf",
+          "suffixes": "pdf",
+          "description": "Portable Document Format"
+        }
+      ]
+    },
+    "screen": {
+      "width": 1440,
+      "height": 900,
+      "availWidth": 1440,
+      "availHeight": 900,
+      "availLeft": 0,
+      "availTop": 0,
+      "colorDepth": 24,
+      "pixelDepth": 24,
+      "orientation": "landscape-primary"
+    },
+    "window": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "outerWidth": 1440,
+      "outerHeight": 900,
+      "devicePixelRatio": 1,
+      "scrollX": 0,
+      "scrollY": 0,
+      "screenX": 22,
+      "screenY": 22,
+      "hasChrome": true,
+      "hasOpera": false,
+      "locationOrigin": "https://example.com",
+      "hasIndexedDB": true,
+      "hasWebGL2": true,
+      "hasOffscreenCanvas": true,
+      "hasBroadcastChannel": true,
+      "hasSharedWorker": true,
+      "hasServiceWorker": true
+    },
+    "chrome": {
+      "hasApp": true,
+      "hasRuntime": false,
+      "hasCsi": true,
+      "hasLoadTimes": true,
+      "runtimeKeys": []
+    },
+    "permissions": {
+      "geolocation": "prompt",
+      "notifications": "prompt",
+      "camera": "prompt",
+      "microphone": "prompt",
+      "midi": "prompt",
+      "clipboard-read": "prompt"
+    },
+    "intl": {
+      "timeZone": "America/Los_Angeles",
+      "locale": "en-US",
+      "calendar": "gregory",
+      "numberingSystem": "latn",
+      "tzOffset": 420
+    },
+    "canvas2d": {
+      "toDataURLHash": 12474,
+      "urlPrefix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwA",
+      "imageDataSampleHash": -747862910,
+      "pixelsAt": {
+        "50,10": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "130,10": [
+          255,
+          102,
+          0,
+          255
+        ],
+        "10,40": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "webgl": {
+      "VENDOR": "WebKit",
+      "RENDERER": "WebKit WebGL",
+      "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "UNMASKED_VENDOR": "Google Inc. (Apple)",
+      "UNMASKED_RENDERER": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "MAX_TEXTURE_SIZE": 16384,
+      "MAX_VIEWPORT_DIMS": [
+        16384,
+        16384
+      ],
+      "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+      "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+      "extensions": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_clip_control",
+        "EXT_color_buffer_half_float",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query",
+        "EXT_float_blend",
+        "EXT_frag_depth",
+        "EXT_polygon_offset_clamp",
+        "EXT_sRGB",
+        "EXT_shader_texture_lod",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "KHR_parallel_shader_compile",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_blend_func_extended",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_astc",
+        "WEBGL_compressed_texture_etc",
+        "WEBGL_compressed_texture_etc1",
+        "WEBGL_compressed_texture_pvrtc",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_draw_buffers",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode"
+      ]
+    },
+    "audio": {
+      "sampleRate": 44100,
+      "numberOfChannels": 1,
+      "sum": 124.04347624466754
+    },
+    "fonts": {
+      "Arial": true,
+      "Helvetica": true,
+      "Times New Roman": true,
+      "Georgia": true,
+      "Verdana": true,
+      "Courier New": true,
+      "Tahoma": true,
+      "Comic Sans MS": true,
+      "Impact": true,
+      "Apple Color Emoji": true,
+      "Menlo": true,
+      "Monaco": true,
+      "San Francisco": true,
+      "Helvetica Neue": true,
+      "Geneva": true
+    },
+    "timingSamples": {
+      "crypto_getRandomValues_64b": {
+        "p50": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0.09999996423721313
+      },
+      "array_sort_1k": {
+        "p50": 0.19999998807907104,
+        "p95": 0.40000003576278687,
+        "min": 0.10000002384185791,
+        "max": 0.40000003576278687
+      },
+      "json_parse_1k": {
+        "p50": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "regex_match": {
+        "p50": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0.19999998807907104
+      }
+    },
+    "nativeFunctions": {
+      "fetch": {
+        "name": "",
+        "length": 0,
+        "toString": "(...args) => {\n        const tracked = tracker.collecting === true;\n        tracker.pendingFetches += 1;\n        if (tracked) {\n          tracker.trackedPendingFetches += 1;\n          markTrackedNetwork();\n        } else {\n          markNetwork();\n        }\n        return nativeFetch(...args)\n          .finally(() => {\n            tracker.pendingFetches = Math.max(0, tracker.pendingFetches - 1);\n            if (tracked) {\n              tracker.trackedPendingFetches = Math.max(0, tracker.trackedPendingFetches - 1);\n              markTrackedNetwork();\n            } else {\n              markNetwork();\n            }\n          });\n      }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "setTimeout": {
+        "name": "setTimeout",
+        "length": 1,
+        "toString": "function setTimeout() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "atob": {
+        "name": "atob",
+        "length": 1,
+        "toString": "function atob() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "navigator.sendBeacon": {
+        "name": "sendBeacon",
+        "length": 1,
+        "toString": "function sendBeacon() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "document.createElement": {
+        "name": "bound createElement",
+        "length": 1,
+        "toString": "function () { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "HTMLCanvasElement.prototype.toDataURL": {
+        "name": "toDataURL",
+        "length": 0,
+        "toString": "function toDataURL() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "HTMLCanvasElement.prototype.getContext": {
+        "name": "getContext",
+        "length": 1,
+        "toString": "function getContext() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "Element.prototype.addEventListener": {
+        "name": "addEventListener",
+        "length": 2,
+        "toString": "function addEventListener() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "EventTarget.prototype.dispatchEvent": {
+        "name": "dispatchEvent",
+        "length": 1,
+        "toString": "function dispatchEvent() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      },
+      "Array.prototype.push": {
+        "name": "push",
+        "length": 1,
+        "toString": "function push() { [native code] }",
+        "hasPrototype": false,
+        "ownKeys": [
+          "length",
+          "name"
+        ]
+      }
+    },
+    "classToString": {
+      "HTMLElement": "function HTMLElement() { [native code] }",
+      "HTMLCanvasElement": "function HTMLCanvasElement() { [native code] }",
+      "Element": "function Element() { [native code] }",
+      "Node": "function Node() { [native code] }",
+      "EventTarget": "function EventTarget() { [native code] }",
+      "Event": "function Event() { [native code] }",
+      "Navigator": "function Navigator() { [native code] }",
+      "Window": "function Window() { [native code] }"
+    },
+    "prototypeChain": {
+      "canvas_instanceof_HTMLCanvasElement": true,
+      "canvas_instanceof_HTMLElement": true,
+      "canvas_instanceof_Element": true,
+      "canvas_instanceof_Node": true,
+      "canvas_instanceof_EventTarget": true,
+      "canvas_constructor_name": "HTMLCanvasElement",
+      "canvas_constructor_eq_class": true,
+      "canvas_proto_eq_HTMLCanvasElement_prototype": true,
+      "canvas_proto_proto_eq_HTMLElement_prototype": true,
+      "toString_tag": "[object HTMLCanvasElement]"
+    },
+    "errorStack": {
+      "stackFirstLines": [
+        "Error: probe-error",
+        "    at eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:331:17)",
+        "    at t (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:8:21)",
+        "    at eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:330:20)",
+        "    at async eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:1:38)"
+      ],
+      "matchesChromeFormat": true
+    },
+    "worker": {
+      "ok": true,
+      "nav": {
+        "hasUserAgentData": true,
+        "hasLocks": true,
+        "hasStorage": true,
+        "hasDeviceMemory": true,
+        "hasCookieEnabled": false,
+        "hasWebDriver": false,
+        "hasServiceWorker": false,
+        "hasMaxTouchPoints": false,
+        "platform": "MacIntel",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 18
+      }
+    },
+    "totalMs": 102.5,
+    "timings": {
+      "navigator": 0.5,
+      "screen": 0,
+      "window": 1.199999988079071,
+      "chrome": 0,
+      "permissions": 64.19999998807907,
+      "intl": 4.900000035762787,
+      "canvas2d": 9.5,
+      "webgl": 4.299999952316284,
+      "audio": 2.5,
+      "fonts": 6.800000011920929,
+      "timing-samples": 4.800000011920929,
+      "native-fns": 0.10000002384185791,
+      "class-toString": 0,
+      "proto-chain": 0,
+      "error-stack": 0.3999999761581421,
+      "worker": 3.199999988079071
+    }
+  },
+  "meta": {
+    "capturedAt": "2026-04-16T21:01:07.909Z",
+    "platform": "darwin",
+    "notes": "Detector baseline: Chrome 146 via opensteer (cleaner than puppeteer — no DevTools automation flag pollution)."
+  }
+}

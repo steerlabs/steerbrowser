@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rich text editor</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 42rem; }
+  #editor { border: 1px solid #999; min-height: 6rem; padding: 0.75rem; }
+  #plain { border: 1px solid #999; min-height: 3rem; padding: 0.75rem; margin-top: 1rem; }
+  .toolbar button { margin-right: 0.25rem; padding: 0.35rem 0.7rem; }
+</style>
+</head>
+<body>
+<h1>Editor with keyboard shortcuts + toolbar</h1>
+
+<div class="toolbar">
+  <button id="btn-bold" type="button"><b>B</b></button>
+  <button id="btn-h2" type="button">H2</button>
+  <button id="btn-link" type="button">Link</button>
+</div>
+
+<div id="editor" contenteditable="true"></div>
+<p>Echo: <span id="echo"></span></p>
+<p>Input events: <span id="ev-count">0</span></p>
+<p>Status: <span id="status">empty</span></p>
+
+<h2>Plaintext-only editor</h2>
+<div id="plain" contenteditable="plaintext-only"></div>
+<p>Plain echo: <span id="plain-echo"></span></p>
+
+<script>
+  const editor = document.getElementById("editor");
+  let evCount = 0;
+  editor.addEventListener("input", () => {
+    evCount += 1;
+    document.getElementById("ev-count").textContent = String(evCount);
+    document.getElementById("echo").textContent = editor.textContent;
+    document.getElementById("status").textContent = editor.textContent ? "has-content" : "empty";
+  });
+
+  // Engine-neutral shortcuts: accept Ctrl OR Cmd so the same key chord works
+  // on any platform; execCommand does the actual editing.
+  editor.addEventListener("keydown", (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === "b") { e.preventDefault(); document.execCommand("bold"); }
+    else if (k === "i") { e.preventDefault(); document.execCommand("italic"); }
+    else if (k === "a") { e.preventDefault(); document.execCommand("selectAll"); }
+  });
+
+  // Toolbar keeps the editor selection alive by cancelling mousedown focus steal.
+  for (const id of ["btn-bold", "btn-h2", "btn-link"]) {
+    document.getElementById(id).addEventListener("mousedown", (e) => e.preventDefault());
+  }
+  document.getElementById("btn-bold").addEventListener("click", () => document.execCommand("bold"));
+  document.getElementById("btn-h2").addEventListener("click", () => document.execCommand("formatBlock", false, "<h2>"));
+  document.getElementById("btn-link").addEventListener("click", () =>
+    document.execCommand("createLink", false, "https://steer.example/doc"));
+
+  const plain = document.getElementById("plain");
+  plain.addEventListener("input", () => {
+    document.getElementById("plain-echo").textContent = plain.textContent;
+  });
+</script>
+</body>
+</html>

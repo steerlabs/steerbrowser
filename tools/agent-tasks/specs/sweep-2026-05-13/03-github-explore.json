@@ -1,0 +1,46 @@
+{
+  "id": "03-github-explore",
+  "title": "GitHub: open vercel/next.js, extract repo metadata, navigate to Issues, count rows",
+  "description": "Heavy React/Next SSR + hydration. Tests cross-page session reuse via PJAX-style navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://github.com/vercel/next.js" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we landed on the repo home (header has user/repo)",
+      "expression": "const a = document.querySelector('a[itemprop=\"name\"], a[data-pjax=\"#repo-content-pjax-container\"][data-view-component=\"true\"]'); return Boolean(a) || /vercel\\/next\\.js/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Star count text present somewhere on the page",
+      "expression": "const t = document.body ? (document.body.textContent || '') : ''; const m = t.match(/(\\d+(?:\\.\\d+)?k)\\s*stars?/i) || t.match(/Star\\s+(\\d+(?:\\.\\d+)?k)/i); return m ? m[1] || m[0] : (/\\b\\d+k\\b/.test(t) ? 'k-found' : null);",
+      "capture": "stars_signal"
+    },
+    {
+      "op": "evaluate",
+      "description": "README content / repo description rendered",
+      "expression": "const r = document.querySelector('article.markdown-body, [data-target=\"readme-toc.content\"], .Box.md, #readme'); return r ? (r.textContent || '').trim().slice(0, 400) : null;",
+      "capture": "readme_excerpt"
+    },
+    {
+      "op": "act",
+      "description": "Navigate to Issues via direct URL",
+      "action": { "type": "click", "selector": "a[href=\"/vercel/next.js/issues\"], #issues-tab" },
+      "postWaitMs": 3000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm landed on issues page",
+      "expression": "return /\\/issues(\\?|$|\\/)/.test(window.location.pathname || '') || /Issues/.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate issue anchors (#92xxx style)",
+      "expression": "const anchors = Array.from(document.querySelectorAll('a[href*=\"/vercel/next.js/issues/\"]')).map(a => a.getAttribute('href')).filter(h => h && /\\/issues\\/\\d+$/.test(h)); return Array.from(new Set(anchors)).slice(0, 10);",
+      "capture": "issue_links"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "task": {
+    "id": "05-stackoverflow-question-flow",
+    "title": "StackOverflow: open JS tag, click first question, extract accepted answer snippet",
+    "description": "Tag listing → question detail navigation. Verifies multi-page flow and dynamic vote-count rendering."
+  },
+  "startedAt": "2026-05-10T03:27:48.524Z",
+  "durationMs": 29351,
+  "status": "fail",
+  "finalUrl": "https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://stackoverflow.com/questions/tagged/javascript",
+      "status": "pass",
+      "durationMs": 14484,
+      "details": {
+        "finalUrl": "https://stackoverflow.com/questions/tagged/javascript",
+        "title": "Newest 'javascript' Questions - Stack Overflow",
+        "textLength": 9742,
+        "interactables": 270,
+        "links": 229,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture first question title",
+      "status": "pass",
+      "durationMs": 40,
+      "details": {
+        "preview": "Brute force vs neuronal network in pattern recognition",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve href of first question",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click first question",
+      "status": "pass",
+      "durationMs": 14790,
+      "details": {
+        "finalUrl": "https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition",
+        "interactables": 209,
+        "textLength": 7621,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Capture question body snippet",
+      "status": "pass",
+      "durationMs": 25,
+      "details": {
+        "preview": "Let's say you have a x*y plane of black and white boxes. Instead of a brute force approach, how many patterns can neurons notice. How will they mix the pixels?",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Confirm answers section exists",
+      "status": "fail",
+      "durationMs": 3,
+      "errorMessage": "expectation 'truthy' failed",
+      "details": {
+        "preview": false,
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "first_question_title": "Brute force vs neuronal network in pattern recognition",
+    "first_question_href": "/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition",
+    "question_body": "Let's say you have a x*y plane of black and white boxes. Instead of a brute force approach, how many patterns can neurons notice. How will they mix the pixels?"
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://stackoverflow.com/questions/tagged/javascript#inline-script-8",
+          "message": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at readModuleArgs (https://stackoverflow.com/questions/tagged/javascript#inline-script-8:5:25)\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-8:10:47\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-8:16:7"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/tagged/javascript#inline-script-15",
+          "message": "TypeError: Cannot read properties of undefined (reading 'site')\n    at Object.StackExchange.init (https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:2362)\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-15:1:15"
+        },
+        {
+          "url": "https://stackoverflow.com/Content/Js/webpack-chunks/svelte.en.js?v=f773033c4e0b",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 4,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 3,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://stackoverflow.com/questions/tagged/javascript#inline-script-8",
+          "message": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at readModuleArgs (https://stackoverflow.com/questions/tagged/javascript#inline-script-8:5:25)\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-8:10:47\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-8:16:7"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/tagged/javascript#inline-script-15",
+          "message": "TypeError: Cannot read properties of undefined (reading 'site')\n    at Object.StackExchange.init (https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:2362)\n    at https://stackoverflow.com/questions/tagged/javascript#inline-script-15:1:15"
+        },
+        {
+          "url": "https://stackoverflow.com/Content/Js/webpack-chunks/svelte.en.js?v=f773033c4e0b",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 4,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 3,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-8",
+          "message": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at readModuleArgs (https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-8:5:25)\n    at https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-8:10:47\n    at https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-8:16:7"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-16",
+          "message": "TypeError: Cannot read properties of undefined (reading 'site')\n    at Object.StackExchange.init (https://stackoverflow.com/Content/Js/stub.en.js?v=b6c076cce061:1:2362)\n    at https://stackoverflow.com/questions/79938761/brute-force-vs-neuronal-network-in-pattern-recognition#inline-script-16:1:15"
+        },
+        {
+          "url": "https://stackoverflow.com/Content/Js/webpack-chunks/svelte.en.js?v=f773033c4e0b",
+          "message": "runtime command timed out or failed: timed out waiting on channel"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "pending-scripts",
+          "pending": 18,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 3,
+          "recommendedAction": "process-pending-scripts"
+        },
+        "recommendedProbe": "page.processPendingScripts"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Drag Sort</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .sortable{display:grid;gap:8px}.sortable li{padding:10px 12px;background:#fff;border:1px solid #d8deea;border-radius:12px;list-style:none}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Drag Sort</h1>
+      <ul id="sortable-list" class="sortable">
+        <li id="drag-item-a" draggable="true" data-id="alpha">Alpha</li>
+        <li id="drag-item-b" draggable="true" data-id="bravo">Bravo</li>
+        <li id="drag-item-c" draggable="true" data-id="charlie">Charlie</li>
+      </ul>
+      <p id="drag-status" class="status">alpha,bravo,charlie</p>
+    </section>
+  </main>
+  <script>
+  (() => {
+    const list = document.querySelector('#sortable-list');
+    let dragging = null;
+    function sync() { document.querySelector('#drag-status').textContent = [...list.children].map((item) => item.dataset.id).join(','); }
+    for (const item of list.children) {
+      const arm = () => { dragging = item; };
+      const release = (event) => {
+        event.preventDefault?.();
+        if (!dragging || dragging === item) return;
+        list.insertBefore(dragging, item.nextSibling);
+        sync();
+      };
+      item.addEventListener('dragstart', arm);
+      item.addEventListener('mousedown', arm);
+      item.addEventListener('pointerdown', arm);
+      item.addEventListener('dragover', (event) => event.preventDefault());
+      item.addEventListener('drop', release);
+      item.addEventListener('mouseup', release);
+      item.addEventListener('pointerup', release);
+    }
+    sync();
+  })();
+  </script>
+</body>
+</html>

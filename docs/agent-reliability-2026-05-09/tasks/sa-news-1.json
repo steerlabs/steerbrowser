@@ -1,0 +1,223 @@
+{
+  "task": {
+    "id": "sa-news-1",
+    "title": "BBC News deep-read: land on /news, click first article, extract title/lede/date/paragraph count",
+    "description": "News-site agent workflow. Validates landing on bbc.com/news, capturing the top promoted headline, navigating into the first article, then extracting the article title, first substantive paragraph (>=80 chars), publication date, and total paragraph count."
+  },
+  "startedAt": "2026-05-10T02:36:27.541Z",
+  "durationMs": 28026,
+  "status": "pass",
+  "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.bbc.com/news",
+      "status": "pass",
+      "durationMs": 16823,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news",
+        "title": "BBC News - Breaking news, video and the latest top stories from the U.S. and around the world",
+        "textLength": 22273,
+        "interactables": 191,
+        "links": 165,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Capture top promoted headline text from BBC News landing page",
+      "status": "pass",
+      "durationMs": 36,
+      "details": {
+        "preview": "Lebanon says Israeli strikes killed 39",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Resolve first article link href",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "/news/articles/cn4pjegk358o",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 4,
+      "op": "act",
+      "description": "Click into the first article link",
+      "status": "pass",
+      "durationMs": 10517,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+        "interactables": 142,
+        "textLength": 19860,
+        "action": "click"
+      }
+    },
+    {
+      "index": 5,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 6,
+      "op": "evaluate",
+      "description": "Capture URL after navigating into article",
+      "status": "pass",
+      "durationMs": 27,
+      "details": {
+        "preview": "/news/articles/cn4pjegk358o",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Capture article title (h1)",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "Lebanon says Israeli strikes killed 39",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 8,
+      "op": "evaluate",
+      "description": "Capture first paragraph >= 80 chars from article body",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "preview": "Thirty-nine people have been killed in another day of intense Israeli strikes in Lebanon, the country's health ministry said.",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 9,
+      "op": "evaluate",
+      "description": "Capture publication date if present (time element or data-testid)",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "preview": "2026-05-09T21:23:14.463Z",
+        "expect": "non-empty-string"
+      }
+    },
+    {
+      "index": 10,
+      "op": "act",
+      "description": "Scroll the article body to engage any lazy content",
+      "status": "pass",
+      "durationMs": 606,
+      "details": {
+        "finalUrl": "https://www.bbc.com/news/articles/cn4pjegk358o",
+        "interactables": 142,
+        "textLength": 19860,
+        "action": "scroll"
+      }
+    },
+    {
+      "index": 11,
+      "op": "evaluate",
+      "description": "Count paragraph elements in article body",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "preview": 25,
+        "expect": "truthy"
+      }
+    }
+  ],
+  "captures": {
+    "top_headline": "Lebanon says Israeli strikes killed 39",
+    "first_article_href": "/news/articles/cn4pjegk358o",
+    "article_url": "/news/articles/cn4pjegk358o",
+    "article_title": "Lebanon says Israeli strikes killed 39",
+    "first_paragraph": "Thirty-nine people have been killed in another day of intense Israeli strikes in Lebanon, the country's health ministry said.",
+    "publication_date": "2026-05-09T21:23:14.463Z",
+    "paragraph_count": 25
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "settled",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 0,
+          "recommendedAction": "none"
+        }
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

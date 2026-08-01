@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML5 sortable list (pointer-position based)</title>
+<style>
+  /* zero margins + fixed integer row heights so the midpoint of every row is
+     an exact integer and the drop position is deterministic */
+  body { margin: 0; font-family: sans-serif; }
+  #pos-list { list-style: none; margin: 0; padding: 0; width: 240px; }
+  #pos-list li { height: 40px; line-height: 40px; box-sizing: border-box; margin: 0; padding: 0 12px; background: #fef3c7; border-bottom: 1px solid #d97706; cursor: grab; user-select: none; }
+</style>
+</head>
+<body>
+<!-- Reorder rule is POINTER-POSITION based, like most production sortable
+     widgets: dropping in the upper half of a row inserts before it, in the
+     lower half (or exactly at the midpoint) inserts after it. -->
+<ul id="pos-list">
+  <li id="pos-1" data-k="1" draggable="true">One</li>
+  <li id="pos-2" data-k="2" draggable="true">Two</li>
+  <li id="pos-3" data-k="3" draggable="true">Three</li>
+  <li id="pos-4" data-k="4" draggable="true">Four</li>
+</ul>
+<div style="padding: 8px 12px">order: <output id="pos-order">1,2,3,4</output></div>
+
+<script>
+  const list = document.getElementById("pos-list");
+  let dragged = null;
+  list.addEventListener("dragstart", (e) => {
+    dragged = e.target.closest("li");
+    e.dataTransfer.setData("text/plain", dragged.id);
+  });
+  list.addEventListener("dragover", (e) => e.preventDefault());
+  list.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const target = e.target.closest("li");
+    if (!dragged || !target || target === dragged) return;
+    const rect = target.getBoundingClientRect();
+    const before = e.clientY < rect.top + rect.height / 2;
+    list.insertBefore(dragged, before ? target : target.nextSibling);
+    dragged = null;
+    document.getElementById("pos-order").textContent =
+      [...list.querySelectorAll("li")].map((li) => li.dataset.k).join(",");
+  });
+</script>
+</body>
+</html>

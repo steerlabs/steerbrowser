@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Drawing Pad</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    canvas{border:1px solid #d8deea;border-radius:12px;background:#fff;touch-action:none}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Drawing Pad</h1>
+      <canvas id="drawing-pad" width="360" height="220"></canvas>
+      <p id="drawing-status" class="status" data-strokes="0">0</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    const canvas = document.querySelector('#drawing-pad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let strokes = 0;
+    function point(event) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    canvas.addEventListener('pointerdown', (event) => { drawing = true; const p = point(event); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', (event) => { if (!drawing) return; const p = point(event); ctx.lineTo(p.x, p.y); ctx.strokeStyle = '#0b5fff'; ctx.lineWidth = 4; ctx.stroke(); });
+    canvas.addEventListener('pointerup', () => { if (!drawing) return; drawing = false; strokes += 1; document.querySelector('#drawing-status').dataset.strokes = String(strokes); document.querySelector('#drawing-status').textContent = String(strokes); });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clear & Placeholder</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  input { width: 100%; max-width: 24rem; font: inherit; padding: 0.35rem; }
+  #status { margin-top: 0.75rem; }
+</style>
+</head>
+<body>
+<h1>Clear and placeholder fill</h1>
+
+<label for="query">Query</label>
+<input id="query" type="text" placeholder="Search query" value="initial value">
+<div id="query-echo">initial value</div>
+
+<label>Nickname</label>
+<input id="nick" type="text" placeholder="Enter nickname">
+<div id="nick-echo"></div>
+
+<div id="status">ready</div>
+
+<script>
+  const query = document.getElementById("query");
+  query.addEventListener("input", () => {
+    document.getElementById("query-echo").textContent = query.value;
+    document.getElementById("status").textContent =
+      query.value === "" ? "cleared" : "filled:" + query.value;
+  });
+
+  const nick = document.getElementById("nick");
+  nick.addEventListener("input", () => {
+    document.getElementById("nick-echo").textContent = "nick=" + nick.value;
+  });
+</script>
+</body>
+</html>

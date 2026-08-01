@@ -1,0 +1,41 @@
+{
+  "id": "29-cnn-news",
+  "title": "CNN: open homepage, enumerate headlines, click into first article",
+  "description": "Heavy ad-laden news site with React hydration.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.cnn.com/", "expectChallengeOk": true },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title contains CNN",
+      "expression": "return /cnn/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate headlines (CNN uses /20XX/MM/DD/ pattern URLs)",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => ({ href: x.getAttribute('href') || x.href || '', text: (x.textContent || '').trim() })).filter(r => /\\/20\\d{2}\\/\\d{2}\\/\\d{2}\\//.test(r.href || '') && r.text.length > 8); const seen = new Set(); const out = []; for (const r of a) { if (seen.has(r.href)) continue; seen.add(r.href); out.push({ href: r.href, text: r.text.slice(0, 160) }); if (out.length >= 8) break; } return out;",
+      "expect": "non-empty-array",
+      "capture": "headlines"
+    },
+    {
+      "op": "act",
+      "description": "Click first article anchor",
+      "action": { "type": "click", "selector": "a[href*='/20'][href*='/'][data-link-type*='article'], a[href*='/2026/'][href*='/index.html'], a[href*='/2026/']" },
+      "postWaitMs": 4000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL is article-style",
+      "expression": "return /\\/20\\d{2}\\/\\d{2}\\/\\d{2}\\//.test(window.location.pathname || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract article headline + first paragraph",
+      "expression": "const h = document.querySelector('h1.headline, h1[data-editable=\"headlineText\"], h1'); const p = document.querySelector('.article__content p, p.paragraph, article p'); return { h1: h ? (h.textContent || '').trim().slice(0, 240) : null, lead: p ? (p.textContent || '').trim().slice(0, 320) : null };",
+      "capture": "article"
+    }
+  ]
+}

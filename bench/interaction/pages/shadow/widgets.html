@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadow widgets</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  x-picker, x-agree, x-cart, x-toggle { display: block; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<h1>Form controls inside open shadow roots</h1>
+
+<x-picker id="picker"></x-picker>
+<x-agree id="agree"></x-agree>
+<x-cart id="cart"></x-cart>
+<x-toggle id="toggle"></x-toggle>
+
+<script>
+  customElements.define("x-picker", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <select id="sh-select">
+          <option value="">choose…</option>
+          <option value="red">Red</option>
+          <option value="green">Green</option>
+          <option value="blue">Blue</option>
+        </select>
+        <span id="sel-echo">none</span>`;
+      const sel = r.getElementById("sh-select");
+      sel.addEventListener("change", () => {
+        r.getElementById("sel-echo").textContent = sel.value;
+      });
+    }
+  });
+
+  customElements.define("x-agree", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <label><input type="checkbox" id="sh-check"> I agree (in shadow)</label>
+        <span id="chk-state">unchecked</span>`;
+      const cb = r.getElementById("sh-check");
+      cb.addEventListener("change", () => {
+        r.getElementById("chk-state").textContent = cb.checked ? "checked" : "unchecked";
+      });
+    }
+  });
+
+  customElements.define("x-cart", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `
+        <button id="cart-btn" style="padding:0.5rem 1rem">Add to cart</button>
+        <span>items: <b id="cart-n">0</b></span>`;
+      r.getElementById("cart-btn").addEventListener("click", () => {
+        const n = r.getElementById("cart-n");
+        n.textContent = String(Number(n.textContent) + 1);
+      });
+    }
+  });
+
+  customElements.define("x-toggle", class extends HTMLElement {
+    constructor() {
+      super();
+      const r = this.attachShadow({ mode: "open" });
+      r.innerHTML = `<button id="tg-btn" style="padding:0.5rem 1rem">Toggle host [active]</button>`;
+      r.getElementById("tg-btn").addEventListener("click", () => {
+        this.toggleAttribute("active");
+      });
+    }
+  });
+</script>
+</body>
+</html>

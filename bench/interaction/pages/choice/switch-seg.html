@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choice: switch + segmented control</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  [role="switch"] { padding: 6px 16px; }
+  [role="switch"][aria-checked="true"] { background: #4a4; color: #fff; }
+  #period-seg button { padding: 6px 14px; border: 1px solid #999; background: #eee; }
+  #period-seg button[aria-pressed="true"] { background: #36c; color: #fff; }
+  h2 { margin-top: 28px; }
+</style>
+</head>
+<body>
+<h1>Switch and segmented control</h1>
+
+<!-- toggle switch (role=switch on a real button) -->
+<h2>Switch</h2>
+<button id="wifi" type="button" role="switch" aria-checked="false">Wi-Fi</button>
+<span>wifi: <output id="wifi-echo">off</output>, flips: <output id="wifi-flips">0</output></span>
+<script>
+  (() => {
+    const sw = document.getElementById("wifi");
+    let flips = 0;
+    sw.addEventListener("click", () => {
+      const on = sw.getAttribute("aria-checked") === "true";
+      sw.setAttribute("aria-checked", on ? "false" : "true");
+      flips += 1;
+      document.getElementById("wifi-echo").textContent = on ? "off" : "on";
+      document.getElementById("wifi-flips").textContent = String(flips);
+    });
+  })();
+</script>
+
+<!-- segmented control / button group with aria-pressed -->
+<h2>Segmented control</h2>
+<div id="period-seg" role="group" aria-label="Period">
+  <button type="button" id="seg-week"  data-value="week"  aria-pressed="true">Week</button>
+  <button type="button" id="seg-month" data-value="month" aria-pressed="false">Month</button>
+  <button type="button" id="seg-year"  data-value="year"  aria-pressed="false">Year</button>
+</div>
+<span>period: <output id="period-echo">week</output></span>
+<div id="period-panel">Showing week view</div>
+<script>
+  (() => {
+    const seg = document.getElementById("period-seg");
+    Array.from(seg.children).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Array.from(seg.children).forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("period-echo").textContent = btn.dataset.value;
+        document.getElementById("period-panel").textContent = "Showing " + btn.dataset.value + " view";
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

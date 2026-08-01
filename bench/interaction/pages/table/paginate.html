@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paginated table</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  table { border-collapse: collapse; margin: 0.75rem 0; }
+  th, td { border: 1px solid #999; padding: 0.35rem 0.8rem; }
+  button:disabled { opacity: 0.4; }
+</style>
+</head>
+<body>
+<h1>Paginated items (23 rows)</h1>
+
+<label>Per page
+  <select id="per-page">
+    <option value="5" selected>5</option>
+    <option value="10">10</option>
+  </select>
+</label>
+<table>
+  <thead><tr><th>Item</th><th>Value</th></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+<button id="first">«</button>
+<button id="prev">‹</button>
+<span id="page-label"></span>
+<button id="next">›</button>
+<button id="last">»</button>
+
+<script>
+  const DATA = Array.from({ length: 23 }, (_, i) => ({ item: `Item ${i + 1}`, value: (i + 1) * 11 }));
+  let page = 1;
+  let perPage = 5;
+  const pages = () => Math.ceil(DATA.length / perPage);
+  function render() {
+    const slice = DATA.slice((page - 1) * perPage, page * perPage);
+    document.getElementById("tbody").innerHTML = slice
+      .map((r) => `<tr><td class="c-item">${r.item}</td><td>${r.value}</td></tr>`)
+      .join("");
+    document.getElementById("page-label").textContent = `Page ${page} of ${pages()}`;
+    document.getElementById("first").disabled = page === 1;
+    document.getElementById("prev").disabled = page === 1;
+    document.getElementById("next").disabled = page === pages();
+    document.getElementById("last").disabled = page === pages();
+  }
+  document.getElementById("first").addEventListener("click", () => { page = 1; render(); });
+  document.getElementById("prev").addEventListener("click", () => { page = Math.max(1, page - 1); render(); });
+  document.getElementById("next").addEventListener("click", () => { page = Math.min(pages(), page + 1); render(); });
+  document.getElementById("last").addEventListener("click", () => { page = pages(); render(); });
+  document.getElementById("per-page").addEventListener("change", (e) => {
+    perPage = Number(e.target.value);
+    page = 1;
+    render();
+  });
+  render();
+</script>
+</body>
+</html>

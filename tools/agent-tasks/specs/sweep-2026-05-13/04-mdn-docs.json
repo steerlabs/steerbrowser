@@ -1,0 +1,54 @@
+{
+  "id": "04-mdn-docs",
+  "title": "MDN: read Array.reduce, follow See Also to Array.map",
+  "description": "Docs reading workflow with mid-document anchor navigation.",
+  "steps": [
+    { "op": "navigate", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page H1 mentions reduce",
+      "expression": "const h = document.querySelector('h1'); return h ? /reduce/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find code-example block with sample usage",
+      "expression": "const c = document.querySelector('div.code-example pre, pre[class*=\"language-\"], pre code'); return c ? (c.textContent || '').trim().slice(0, 400) : null;",
+      "expect": "non-empty-string",
+      "capture": "reduce_code"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find See Also list and pull Array.map link",
+      "expression": "const links = Array.from(document.querySelectorAll('a[href*=\"/Array/\"]')).map(a => a.getAttribute('href')).filter(h => /\\/Array\\/map$/.test(h || '')); return links[0] || null;",
+      "expect": "non-empty-string",
+      "capture": "map_href"
+    },
+    {
+      "op": "act",
+      "description": "Click into Array.map page",
+      "action": { "type": "click", "selector": "a[href$=\"/Array/map\"]" },
+      "postWaitMs": 2000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Landed on Array.map page",
+      "expression": "const h = document.querySelector('h1'); return h ? /\\bmap\\b/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Scroll down past Description section",
+      "action": { "type": "scroll", "y": 1200 },
+      "postWaitMs": 300
+    },
+    {
+      "op": "evaluate",
+      "description": "Count code examples on Array.map",
+      "expression": "return document.querySelectorAll('div.code-example, pre[class*=\"language-\"]').length;",
+      "capture": "map_example_count"
+    }
+  ]
+}

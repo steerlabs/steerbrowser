@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel</title>
+<style>
+  body { font-family: system-ui, sans-serif; }
+  .carousel { width: 360px; border: 1px solid #ccc; overflow: hidden; position: relative; }
+  .track { display: flex; transition: transform 0.2s ease; }
+  .slide {
+    min-width: 360px; height: 160px; display: flex; align-items: center;
+    justify-content: center; font-size: 28px; font-weight: 700;
+  }
+  .slide:nth-child(1) { background: #dbeafe; }
+  .slide:nth-child(2) { background: #dcfce7; }
+  .slide:nth-child(3) { background: #fce7f3; }
+  .controls { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #666; background: #fff; cursor: pointer; padding: 0; }
+  .dot.active { background: #333; }
+  #slide-index { margin-left: 12px; }
+</style>
+</head>
+<body>
+<h1>Image Carousel</h1>
+<div class="carousel" aria-roledescription="carousel">
+  <div class="track" id="track">
+    <div class="slide" data-index="0" aria-hidden="false">Slide A</div>
+    <div class="slide" data-index="1" aria-hidden="true">Slide B</div>
+    <div class="slide" data-index="2" aria-hidden="true">Slide C</div>
+  </div>
+</div>
+<div class="controls">
+  <button type="button" id="prev">Prev</button>
+  <button type="button" id="next">Next</button>
+  <div class="dots" role="tablist" aria-label="Slides">
+    <button type="button" class="dot active" id="dot-0" aria-label="Go to slide 1" data-i="0"></button>
+    <button type="button" class="dot" id="dot-1" aria-label="Go to slide 2" data-i="1"></button>
+    <button type="button" class="dot" id="dot-2" aria-label="Go to slide 3" data-i="2"></button>
+  </div>
+  <span id="slide-index">0</span>
+</div>
+<script>
+  let index = 0;
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = [...document.querySelectorAll(".dot")];
+  const track = document.getElementById("track");
+  const out = document.getElementById("slide-index");
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 360}px)`;
+    out.textContent = String(index);
+    slides.forEach((s, n) => s.setAttribute("aria-hidden", n === index ? "false" : "true"));
+    dots.forEach((d, n) => d.classList.toggle("active", n === index));
+  }
+  document.getElementById("next").addEventListener("click", () => go(index + 1));
+  document.getElementById("prev").addEventListener("click", () => go(index - 1));
+  dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.i))));
+</script>
+</body>
+</html>

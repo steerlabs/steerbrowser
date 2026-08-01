@@ -1,0 +1,40 @@
+{
+  "id": "34-substack-publication",
+  "title": "Substack: open Astral Codex Ten, enumerate posts",
+  "description": "React SSR + heavy hydration. Tests reading a public publication.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.astralcodexten.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Title mentions Astral Codex Ten or Substack",
+      "expression": "return /astral codex|substack/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Enumerate post links",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).map(x => x.getAttribute('href') || x.href || '').filter(h => /\\/p\\//.test(h) || /\\/posts\\//.test(h)); return Array.from(new Set(a)).slice(0, 10);",
+      "expect": "non-empty-array",
+      "capture": "post_links"
+    },
+    {
+      "op": "evaluate",
+      "description": "Find headlines",
+      "expression": "const heads = Array.from(document.querySelectorAll('h1, h2, h3')).map(h => (h.textContent || '').trim()).filter(t => t.length > 8).slice(0, 10); return heads;",
+      "capture": "headlines"
+    },
+    {
+      "op": "act",
+      "description": "Scroll halfway down homepage",
+      "action": { "type": "scroll", "y": 1500 },
+      "postWaitMs": 500
+    },
+    {
+      "op": "evaluate",
+      "description": "Anchor count after scroll",
+      "expression": "return document.querySelectorAll('a[href]').length;",
+      "capture": "anchor_count_after_scroll"
+    }
+  ]
+}

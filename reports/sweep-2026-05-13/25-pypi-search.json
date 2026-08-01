@@ -1,0 +1,213 @@
+{
+  "task": {
+    "id": "25-pypi-search",
+    "title": "PyPI: search 'requests', open the package detail page",
+    "description": "Server-rendered Python package registry. Tests deep-link landing + search bar."
+  },
+  "startedAt": "2026-05-14T05:40:02.531Z",
+  "durationMs": 3004,
+  "status": "pass",
+  "finalUrl": "https://pypi.org/project/requests/",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://pypi.org/project/requests/",
+      "status": "pass",
+      "durationMs": 2692,
+      "details": {
+        "finalUrl": "https://pypi.org/project/requests/",
+        "title": "requests · PyPI",
+        "textLength": 12298,
+        "interactables": 353,
+        "links": 314,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 2,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title mentions requests",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Look for package name heading",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": "requests 2.34.1"
+      }
+    },
+    {
+      "index": 4,
+      "op": "evaluate",
+      "description": "Look for current version (header has h1 followed by some version label)",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "2.34.1"
+      }
+    },
+    {
+      "index": 5,
+      "op": "evaluate",
+      "description": "Look for sidebar / project links (Homepage, Repository, Documentation)",
+      "status": "pass",
+      "durationMs": 4,
+      "details": {
+        "preview": {
+          "length": 5,
+          "sample": [
+            "https://github.com/psf/requests",
+            "https://requests.readthedocs.io",
+            "https://github.com/psf/requests/graphs/contributors"
+          ]
+        },
+        "expect": "non-empty-array"
+      }
+    },
+    {
+      "index": 6,
+      "op": "act",
+      "description": "Fill the search box with httpx",
+      "status": "pass",
+      "durationMs": 163,
+      "details": {
+        "finalUrl": "https://pypi.org/project/requests/",
+        "interactables": 353,
+        "textLength": 12298,
+        "action": "fill"
+      }
+    },
+    {
+      "index": 7,
+      "op": "evaluate",
+      "description": "Verify input value",
+      "status": "pass",
+      "durationMs": 129,
+      "details": {
+        "preview": "httpx",
+        "expect": "non-empty-string"
+      }
+    }
+  ],
+  "captures": {
+    "package_name": "requests 2.34.1",
+    "version": "2.34.1",
+    "project_links": [
+      "https://github.com/psf/requests",
+      "https://requests.readthedocs.io",
+      "https://github.com/psf/requests/graphs/contributors",
+      "https://github.com/psf/requests/network/dependents?package_id=UGFja2FnZS01NzA4OTExNg%3D%3D",
+      "https://github.com/psf/requests/issues/2690"
+    ]
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://pypi.org/project/requests/#inline-script-2",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        }
+      ],
+      "pendingResources": [
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://api.github.com/repos/psf/requests",
+          "startedAt": 1778737204770,
+          "startedPerf": 1981.4,
+          "elapsedMs": 454
+        },
+        {
+          "id": 6,
+          "type": "Fetch",
+          "url": "https://api.github.com/search/issues?q=repo:psf/requests+type:issue+state:open&per_page=1",
+          "startedAt": 1778737204770,
+          "startedPerf": 1981.5,
+          "elapsedMs": 454
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "blocked-scripts",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 1,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [
+        {
+          "url": "https://pypi.org/project/requests/#inline-script-2",
+          "message": "Refused to execute script because it violates the document's Content Security Policy"
+        }
+      ],
+      "pendingResources": [
+        {
+          "id": 5,
+          "type": "Fetch",
+          "url": "https://api.github.com/repos/psf/requests",
+          "startedAt": 1778737204770,
+          "startedPerf": 1981.4,
+          "elapsedMs": 456
+        },
+        {
+          "id": 6,
+          "type": "Fetch",
+          "url": "https://api.github.com/search/issues?q=repo:psf/requests+type:issue+state:open&per_page=1",
+          "startedAt": 1778737204770,
+          "startedPerf": 1981.5,
+          "elapsedMs": 456
+        }
+      ],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "blocked-scripts",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 1,
+          "failed": 0,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

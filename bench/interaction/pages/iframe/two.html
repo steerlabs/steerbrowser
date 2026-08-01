@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two sibling iframes</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+  iframe { border: 1px solid #999; margin-right: 1rem; }
+</style>
+</head>
+<body>
+<h1>Two frames report in click order</h1>
+<p>Log: <span id="plog">none</span></p>
+<iframe id="fa" src="frame-a.html" width="220" height="140"></iframe>
+<iframe id="fb" src="frame-b.html" width="220" height="140"></iframe>
+<script>
+  const seen = [];
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.frame) {
+      seen.push(e.data.frame);
+      document.getElementById("plog").textContent = seen.join(",");
+    }
+  });
+</script>
+</body>
+</html>

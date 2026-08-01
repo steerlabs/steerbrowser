@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture Multi-step Form</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #172033; }
+    a { color: #0b5fff; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .panel { background: #fff; border: 1px solid #d8deea; border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(17, 34, 68, 0.08); }
+    .status { margin-top: 12px; padding: 10px 12px; background: #eef3ff; border-radius: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #d8deea; padding: 16px; }
+    .step{display:none}.step.active{display:block}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Multi-step Wizard</h1>
+      <div id="step-1" class="step active"><label>Name <input id="wizard-name"></label><button id="wizard-next-1" type="button">Next</button></div>
+      <div id="step-2" class="step"><label>Email <input id="wizard-email" type="email"></label><button id="wizard-next-2" type="button">Next</button></div>
+      <div id="step-3" class="step"><label>Role <select id="wizard-role"><option value="agent">Agent</option><option value="analyst">Analyst</option></select></label><button id="wizard-finish" type="button">Finish</button></div>
+      <p id="wizard-status" class="status" data-step="1">step-1</p>
+    </section>
+  </main>
+  <script>
+(() => {
+    let step = 1;
+    function render() {
+      for (const panel of document.querySelectorAll('.step')) panel.classList.remove('active');
+      document.querySelector('#step-' + step).classList.add('active');
+      const status = document.querySelector('#wizard-status');
+      status.dataset.step = String(step);
+      status.textContent = step === 4 ? 'complete' : 'step-' + step;
+    }
+    document.querySelector('#wizard-next-1').addEventListener('click', () => { step = 2; render(); });
+    document.querySelector('#wizard-next-2').addEventListener('click', () => { step = 3; render(); });
+    document.querySelector('#wizard-finish').addEventListener('click', () => { step = 4; document.querySelector('#wizard-status').dataset.summary = JSON.stringify({ name: document.querySelector('#wizard-name').value, email: document.querySelector('#wizard-email').value, role: document.querySelector('#wizard-role').value }); render(); });
+  })();
+  </script>
+</body>
+</html>

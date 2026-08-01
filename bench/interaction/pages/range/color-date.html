@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color and temporal inputs</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; }
+  label { display: block; margin: 12px 0 4px; }
+  output { display: block; margin-bottom: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Color / date / time / month / week</h1>
+
+<label for="swatch">Color</label>
+<input id="swatch" type="color" value="#000000">
+<output id="color-echo">#000000</output>
+
+<label for="day">Date</label>
+<input id="day" type="date" value="">
+<output id="date-echo"></output>
+
+<label for="clock">Time</label>
+<input id="clock" type="time" value="">
+<output id="time-echo"></output>
+
+<label for="ym">Month</label>
+<input id="ym" type="month" value="">
+<output id="month-echo"></output>
+
+<label for="wk">Week</label>
+<input id="wk" type="week" value="">
+<output id="week-echo"></output>
+
+<script>
+  function bind(id, echoId, normalize) {
+    const el = document.getElementById(id);
+    const echo = document.getElementById(echoId);
+    const sync = () => {
+      echo.textContent = normalize ? normalize(el.value) : el.value;
+    };
+    el.addEventListener("input", sync);
+    el.addEventListener("change", sync);
+    sync();
+  }
+  bind("swatch", "color-echo", (v) => (v || "").toLowerCase());
+  bind("day", "date-echo");
+  bind("clock", "time-echo");
+  bind("ym", "month-echo");
+  bind("wk", "week-echo");
+</script>
+</body>
+</html>

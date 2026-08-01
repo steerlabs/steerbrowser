@@ -1,0 +1,14 @@
+{
+  "tls.ja4.prefix": 150,
+  "tls.ja4.extensions": 120,
+  "tls.akamai_fingerprint": 80,
+  "http2.regular_header_order": 60,
+  "$.canvas2d.imageDataSampleHash": 80,
+  "$.canvas2d.toDataURLHash": 40,
+  "$.navigator.userAgent": 30,
+  "$.webgl.UNMASKED_RENDERER": 30,
+  "$.navigator.hardwareConcurrency": 15,
+  "$.navigator.platform": 20,
+  "$.audio.sum": 40,
+  "$.nativeFunctions.fetch.toString": 20
+}

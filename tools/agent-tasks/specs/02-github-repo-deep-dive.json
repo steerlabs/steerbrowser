@@ -1,0 +1,36 @@
+{
+  "id": "02-github-repo-deep-dive",
+  "title": "GitHub: open vercel/next.js, drill into Issues, capture latest issue title",
+  "description": "Multi-step navigation across an SPA-heavy site that proxies many sub-resources. Tests cross-page DOM stability.",
+  "steps": [
+    { "op": "navigate", "url": "https://github.com/vercel/next.js" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we're on the next.js repo page",
+      "expression": "return /vercel\\/next\\.js/.test(document.title) || Boolean(document.querySelector('strong[itemprop=\"name\"]'));",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Capture star count text",
+      "expression": "const s = document.querySelector('#repo-stars-counter-star, a[href$=\"/stargazers\"] span, span.Counter[id*=\"star\"]'); return s ? (s.textContent || s.title || '').trim() : null;",
+      "expect": "non-empty-string",
+      "capture": "stars"
+    },
+    {
+      "op": "act",
+      "description": "Click Issues tab",
+      "action": { "type": "click", "selector": "a[href$=\"/issues\"][data-tab-item], a[href*=\"/issues\"][data-pjax]" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Extract first 3 open issue titles (live React-rendered IssueRow tree)",
+      "expression": "return Array.from(document.querySelectorAll('a[href*=\"/vercel/next.js/issues/\"][href*=\"/issues/\"]')).map(a => (a.textContent || '').trim()).filter(t => t.length > 6).slice(0,3);",
+      "expect": "non-empty-array",
+      "capture": "issue_titles"
+    }
+  ]
+}

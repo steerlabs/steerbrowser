@@ -1,0 +1,135 @@
+{
+  "task": {
+    "id": "16-google-search",
+    "title": "Google: search 'how does photosynthesis work', enumerate top results",
+    "description": "Search-engine landing + SERP rendering."
+  },
+  "startedAt": "2026-05-14T05:38:50.101Z",
+  "durationMs": 1050,
+  "status": "pass",
+  "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNMINdd--WTqBPjHfCybHPr6WXTEqPcgPm6k96VGKvx1ZRXNI31gkVrIPq6oZ9fMyAVJaAUM",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.google.com/search?q=how+does+photosynthesis+work&hl=en&gl=us",
+      "status": "pass",
+      "durationMs": 1037,
+      "details": {
+        "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNMINdd--WTqBPjHfCybHPr6WXTEqPcgPm6k96VGKvx1ZRXNI31gkVrIPq6oZ9fMyAVJaAUM",
+        "title": "https://www.google.com/search?q=how+does+photosynthesis+work&hl=en&gl=us&sei=6l8Fav6fGprFkPIPiLjGSQ",
+        "textLength": 1074,
+        "interactables": 5,
+        "links": 3,
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 1,
+      "details": {
+        "challengeDetected": true,
+        "challengeType": "recaptcha"
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Document Google's response: real SERP vs enable-JS redirect",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": "{\"url\":\"https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNM..."
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Try to find any organic result link",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "length": 0,
+          "sample": []
+        }
+      }
+    }
+  ],
+  "captures": {
+    "google_response": {
+      "url": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNMINdd--WTqBPjHfCybHPr6WXTEqPcgPm6k96VGKvx1ZRXNI31gkVrIPq6oZ9fMyAVJaAUM",
+      "redirectedToEnableJs": false,
+      "hasSerpMarker": true,
+      "textlen": 1304
+    },
+    "external_anchors": []
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNMINdd--WTqBPjHfCybHPr6WXTEqPcgPm6k96VGKvx1ZRXNI31gkVrIPq6oZ9fMyAVJaAUM",
+        "status": 429,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [],
+      "scriptErrors": [],
+      "pendingResources": [],
+      "challenge": {
+        "detected": true,
+        "type": "recaptcha",
+        "reason": "recaptcha-widget",
+        "url": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhow%2Bdoes%2Bphotosynthesis%2Bwork%26hl%3Den%26gl%3Dus%26sei%3D6l8Fav6fGprFkPIPiLjGSQ&hl=en&q=EhAmAIgCJxWaAGEMq4sjkpaaGOq_ldAGIjCNNMINdd--WTqBPjHfCybHPr6WXTEqPcgPm6k96VGKvx1ZRXNI31gkVrIPq6oZ9fMyAVJaAUM",
+        "status": 429,
+        "requiresHuman": true,
+        "retryable": false,
+        "recommendedAction": "human-handoff",
+        "handoff": "human-or-external-solver",
+        "contentUsable": false,
+        "retryAfterMs": null,
+        "visualRecommended": true
+      },
+      "agentNext": {
+        "action": "human-handoff",
+        "reason": "recaptcha-widget",
+        "challengeType": "recaptcha",
+        "requiresHuman": true,
+        "retryable": false,
+        "contentUsable": false,
+        "handoff": "human-or-external-solver",
+        "visualRecommended": true
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frame B</title>
+<style>
+  body { margin: 0; }
+  button { width: 100vw; height: 100vh; cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="btn-b">I am frame B</button>
+<script>
+  document.getElementById("btn-b").addEventListener("click", () => {
+    parent.postMessage({ frame: "B" }, "*");
+  });
+</script>
+</body>
+</html>

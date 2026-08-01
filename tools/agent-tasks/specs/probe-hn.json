@@ -1,0 +1,19 @@
+{
+  "id": "probe-hn",
+  "title": "Probe HN comments DOM",
+  "steps": [
+    { "op": "navigate", "url": "https://news.ycombinator.com/item?id=48080587" },
+    {
+      "op": "evaluate",
+      "description": "Look at how comments are structured",
+      "expression": "const counts = { tr_comtr: document.querySelectorAll('tr.comtr').length, div_commtext: document.querySelectorAll('div.commtext').length, span_commtext: document.querySelectorAll('span.commtext').length, div_with_commtext: document.querySelectorAll('div[class*=\"commtext\"]').length, span_with_commtext: document.querySelectorAll('span[class*=\"commtext\"]').length, all_commtext: document.querySelectorAll('.commtext').length }; return counts;",
+      "capture": "counts"
+    },
+    {
+      "op": "evaluate",
+      "description": "Sample first comtr row's HTML to see how it's structured",
+      "expression": "const row = document.querySelector('tr.comtr'); return row ? (row.outerHTML || '').slice(0, 800) : null;",
+      "capture": "row_html"
+    }
+  ]
+}

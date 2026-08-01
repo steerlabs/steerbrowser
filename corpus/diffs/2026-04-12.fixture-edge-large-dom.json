@@ -1,0 +1,46 @@
+{
+  "date": "2026-04-12",
+  "label": "fixture-edge-large-dom",
+  "oracleAvailable": true,
+  "entries": [
+    {
+      "url": "http://127.0.0.1:50050/edge-large-dom.html",
+      "id": "fixture-edge-large-dom",
+      "steer": null,
+      "chrome": {
+        "title": "Fixture Large DOM",
+        "textLength": 50899,
+        "interactables": 0,
+        "links": 0,
+        "linkHrefs": [],
+        "forms": [],
+        "loadMs": 2626,
+        "screenshotSize": 123921,
+        "textPreview": "Large DOM Node 0 Node 1 Node 2 Node 3 Node 4 Node 5 Node 6 Node 7 Node 8 Node 9 Node 10 Node 11 Node 12 Node 13 Node 14 Node 15 Node 16 Node 17 Node 18 Node 19 Node 20 Node 21 Node 22 Node 23 Node 24 Node 25 Node 26 Node 27 Node 28 Node 29 ",
+        "finalUrl": "http://127.0.0.1:50050/edge-large-dom.html"
+      },
+      "diff": {
+        "titleMatch": null,
+        "textSimilarity": null,
+        "interactableDelta": null,
+        "linkCoverage": null,
+        "visualDiffRatio": null,
+        "visualDiffRegions": 0
+      },
+      "verdict": "chrome-only",
+      "errors": {
+        "steer": "Timed out after 15000ms"
+      }
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "match": 0,
+    "mismatch": 0,
+    "steerOnly": 0,
+    "chromeOnly": 1,
+    "bothFailed": 0,
+    "avgTextSimilarity": 0,
+    "avgVisualDiffRatio": 0
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Show More</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 480px; }
+  #blurb.collapsed { max-height: 3.2em; overflow: hidden; }
+  #extra { display: none; margin-top: 8px; }
+  #extra.open { display: block; }
+  #toggle { margin-top: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Article</h1>
+<p id="blurb" class="collapsed" data-expanded="false">
+  Steer ships a native browser engine built for agents that need to click, type,
+  and assert against real DOM. The short blurb hides the rest until you expand.
+</p>
+<div id="extra">
+  <p id="extra-text">Full article body: interaction benchmarks cover forms, disclosure widgets, drag-and-drop, and more.</p>
+</div>
+<button type="button" id="toggle" aria-expanded="false" aria-controls="extra">Read more</button>
+<button type="button" id="show-more" aria-expanded="false">Show more comments</button>
+<ul id="comments">
+  <li>Comment one</li>
+  <li>Comment two</li>
+</ul>
+<script>
+  const toggle = document.getElementById("toggle");
+  const extra = document.getElementById("extra");
+  const blurb = document.getElementById("blurb");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    const next = !open;
+    toggle.setAttribute("aria-expanded", next ? "true" : "false");
+    toggle.textContent = next ? "Read less" : "Read more";
+    extra.classList.toggle("open", next);
+    blurb.classList.toggle("collapsed", !next);
+    blurb.dataset.expanded = next ? "true" : "false";
+  });
+
+  const more = document.getElementById("show-more");
+  const comments = document.getElementById("comments");
+  more.addEventListener("click", () => {
+    const open = more.getAttribute("aria-expanded") === "true";
+    if (!open) {
+      comments.insertAdjacentHTML("beforeend", "<li id='c3'>Comment three</li><li id='c4'>Comment four</li>");
+      more.setAttribute("aria-expanded", "true");
+      more.textContent = "Show less comments";
+    } else {
+      document.getElementById("c3")?.remove();
+      document.getElementById("c4")?.remove();
+      more.setAttribute("aria-expanded", "false");
+      more.textContent = "Show more comments";
+    }
+  });
+</script>
+</body>
+</html>

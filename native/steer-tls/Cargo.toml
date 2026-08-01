@@ -1,0 +1,33 @@
+[package]
+name = "steer-tls"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Hand-built browser-shaped TLS layer for SteerBrowser. Owns every byte of the ClientHello, extension order, GREASE injection, key_share composition, ALPS, and record-layer framing. Crypto primitives only come from aws-lc-rs (Chrome itself uses BoringSSL primitives, so this gives us cryptographic byte parity by construction). Everything that contributes to the network fingerprint is implemented in this crate."
+
+[dependencies]
+# Crypto primitives only. The TLS state machine, protocol layer,
+# every byte of the ClientHello, the record layer, the key schedule,
+# the handshake message parsers, and the connection state machine
+# are implemented in this crate.
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+# PKIX certificate path validation + leaf SubjectName matching +
+# CertificateVerify signature verification. webpki is a focused
+# cert-validation crate; nothing here affects our network
+# fingerprint.
+rustls-webpki = { version = "0.103", default-features = false, features = ["std", "aws-lc-rs"] }
+rustls-pki-types = "1"
+webpki-roots = "1"
+rand = "0.8"
+sha2 = "0.10"
+zeroize = "1"
+thiserror = "1"
+# Brotli decoder for RFC 8879 compressed_certificate handshake
+# messages. Pure-Rust, well-maintained; the decompression itself
+# does not affect the network fingerprint.
+brotli = { version = "8", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+hex = "0.4"

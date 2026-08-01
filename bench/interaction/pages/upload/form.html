@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload form</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Attachment form</h1>
+
+<form id="form">
+  <input id="attachment" type="file">
+  <button id="submit" type="submit">Submit</button>
+</form>
+<p>Status: <span id="form-status">idle</span></p>
+
+<script>
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fs = document.getElementById("attachment").files;
+    document.getElementById("form-status").textContent =
+      fs.length ? "submitted:" + fs[0].name : "no file attached";
+  });
+</script>
+</body>
+</html>

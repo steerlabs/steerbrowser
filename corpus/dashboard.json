@@ -1,0 +1,112 @@
+{
+  "generated": "2026-04-14T20:18:02.455Z",
+  "latest": {
+    "date": "2026-04-14",
+    "total": 5,
+    "pass": 2,
+    "fail": 0,
+    "error": 0,
+    "blocked": 0,
+    "timeout": 3,
+    "skip": 0,
+    "passRate": 40,
+    "categories": {
+      "developer-tools": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "timeout": 0,
+        "blocked": 0,
+        "skip": 0,
+        "passRate": 100
+      },
+      "food-restaurant": {
+        "total": 1,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "timeout": 1,
+        "blocked": 0,
+        "skip": 0,
+        "passRate": 0
+      },
+      "health": {
+        "total": 1,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "timeout": 1,
+        "blocked": 0,
+        "skip": 0,
+        "passRate": 0
+      },
+      "maps-geo": {
+        "total": 1,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "timeout": 1,
+        "blocked": 0,
+        "skip": 0,
+        "passRate": 0
+      }
+    }
+  },
+  "diff": {
+    "comparedTo": "2026-04-14",
+    "regressions": [],
+    "improvements": [],
+    "unchanged_failures": []
+  },
+  "failureClusters": [
+    {
+      "rootCause": "timeout",
+      "count": 3,
+      "sites": [
+        "cesium-hello-20world-html",
+        "medlineplus-medlineplus-gov",
+        "opentable-term-san-20francisco"
+      ],
+      "subsystem": "renderer/engine.ts:SCRIPT_VM_TIMEOUT_MS"
+    }
+  ],
+  "actionItems": [
+    {
+      "priority": 1,
+      "action": "Raise SCRIPT_VM_TIMEOUT_MS for slow pages in renderer/engine.ts",
+      "wouldFix": 3,
+      "sites": [
+        "cesium-hello-20world-html",
+        "medlineplus-medlineplus-gov",
+        "opentable-term-san-20francisco"
+      ]
+    }
+  ],
+  "trend": [
+    {
+      "date": "2026-04-11",
+      "pass": 32,
+      "total": 50,
+      "rate": 64
+    },
+    {
+      "date": "2026-04-12",
+      "pass": 44,
+      "total": 50,
+      "rate": 88
+    },
+    {
+      "date": "2026-04-13",
+      "pass": 0,
+      "total": 1,
+      "rate": 0
+    },
+    {
+      "date": "2026-04-14",
+      "pass": 10,
+      "total": 10,
+      "rate": 100
+    }
+  ]
+}

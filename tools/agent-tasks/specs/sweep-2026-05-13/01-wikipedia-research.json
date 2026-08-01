@@ -1,0 +1,66 @@
+{
+  "id": "01-wikipedia-research",
+  "title": "Wikipedia: research the JavaScript article, scroll, follow a related-article link, fill the search box",
+  "description": "Server-rendered MediaWiki content. Tests: navigation, reading the lead, scrolling, internal-link click, then filling the global search input and submitting it.",
+  "steps": [
+    { "op": "navigate", "url": "https://en.wikipedia.org/wiki/JavaScript" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Confirm we're on the JavaScript article",
+      "expression": "const h = document.querySelector('h1, #firstHeading'); return h ? /javascript/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Lead paragraph length should be substantial",
+      "expression": "const paras = Array.from(document.querySelectorAll('#mw-content-text p, .mw-parser-output > p')).filter(p => !p.classList.contains('mw-empty-elt') && (p.textContent || '').trim().length > 50); return paras.length > 0 ? (paras[0].textContent || '').trim().length : 0;",
+      "expect": "truthy",
+      "capture": "lead_length"
+    },
+    {
+      "op": "evaluate",
+      "description": "Count section H2 headings in TOC",
+      "expression": "return document.querySelectorAll('h2 .mw-headline, h2[id], h2 > span.mw-headline').length;",
+      "capture": "h2_count"
+    },
+    {
+      "op": "act",
+      "description": "Scroll halfway down the article",
+      "action": { "type": "scroll", "y": 1500 },
+      "postWaitMs": 200
+    },
+    {
+      "op": "evaluate",
+      "description": "Find an internal anchor that leads to ECMAScript article",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href*=\"/wiki/ECMAScript\"]')).find(x => x.getAttribute('href') === '/wiki/ECMAScript'); return a ? a.getAttribute('href') : null;",
+      "expect": "non-empty-string",
+      "capture": "ecmascript_href"
+    },
+    {
+      "op": "act",
+      "description": "Click the ECMAScript link",
+      "action": { "type": "click", "selector": "a[href='/wiki/ECMAScript']" },
+      "postWaitMs": 2500
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Landed on ECMAScript article",
+      "expression": "const h = document.querySelector('h1, #firstHeading'); return h ? /ecmascript/i.test(h.textContent || '') : false;",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Fill the Wikipedia search input with 'TypeScript'",
+      "action": { "type": "fill", "selector": "input[name='search'], #searchInput, input[type='search']", "value": "TypeScript", "force": true }
+    },
+    {
+      "op": "evaluate",
+      "description": "Verify search input value was set",
+      "expression": "const i = document.querySelector(\"input[name='search'], #searchInput, input[type='search']\"); return i ? i.value : null;",
+      "expect": "non-empty-string",
+      "capture": "search_value"
+    }
+  ]
+}

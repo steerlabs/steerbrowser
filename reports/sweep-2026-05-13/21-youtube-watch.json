@@ -1,0 +1,193 @@
+{
+  "task": {
+    "id": "21-youtube-watch",
+    "title": "YouTube: open a known public video page, capture metadata",
+    "description": "Heavy SPA (Polymer/lit) + media-detection. We don't expect playback, just metadata."
+  },
+  "startedAt": "2026-05-14T05:39:15.760Z",
+  "durationMs": 5422,
+  "status": "pass",
+  "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+  "steps": [
+    {
+      "index": 0,
+      "op": "navigate",
+      "description": "navigate to https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "status": "pass",
+      "durationMs": 5407,
+      "details": {
+        "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        "title": "Me at the zoo - YouTube",
+        "textLength": 652,
+        "interactables": 71,
+        "links": 17,
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 1,
+      "op": "diagnostics",
+      "status": "pass",
+      "durationMs": 3,
+      "details": {
+        "challengeDetected": false
+      }
+    },
+    {
+      "index": 2,
+      "op": "evaluate",
+      "description": "Title or body mentions YouTube",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": true,
+        "expect": "truthy"
+      }
+    },
+    {
+      "index": 3,
+      "op": "evaluate",
+      "description": "Document SPA state - the page bootstraps via Polymer",
+      "status": "pass",
+      "durationMs": 5,
+      "details": {
+        "preview": {
+          "textlen": 635367,
+          "anchors": 17,
+          "videoTitleVisible": true
+        }
+      }
+    }
+  ],
+  "captures": {
+    "spa_state": {
+      "textlen": 635367,
+      "anchors": 17,
+      "videoTitleVisible": true
+    }
+  },
+  "diagnosticsHistory": [
+    {
+      "console": [
+        {
+          "level": "info",
+          "message": "LegacyDataMixin will be applied to all legacy elements.\nSet `_legacyUndefinedCheck: true` on element class to enable."
+        },
+        {
+          "level": "error",
+          "message": "TrustedTypePolicy already exists: goog#html"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at U.initialize (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:83:91)\n    at Object.chrome.cast.initialize (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:95:132)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.ea (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:297)\n    at eval (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:349)\n    at eval (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:471)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at U.initialize (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:83:91)\n    at Object.chrome.cast.initialize (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:95:132)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.ea (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:297)\n    at eval (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:349)\n    at eval (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:471)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for chrome-extension://pkedcjkdefgpdelpbcmbmeomcjbeemfm/cast_sender.js: builder error for url (chrome-extension://pkedcjkdefgpdelpbcmbmeomcjbeemfm/cast_sender.js): URL scheme is not allowed\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async loadExternalScript (<steer-bootstrap>:15768:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for chrome-extension://enhhojjnijigcajfphajepfemndkmdlo/cast_sender.js: builder error for url (chrome-extension://enhhojjnijigcajfphajepfemndkmdlo/cast_sender.js): URL scheme is not allowed\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async loadExternalScript (<steer-bootstrap>:15768:24)"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at ob.e.Na (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:75:78)\n    at Object.chrome.cast.Na (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:88:326)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.cb (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:257)\n    at eval (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:309)\n    at eval (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:431)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:101:200\n    at Array.forEach (<anonymous>)\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:101:146\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:196:214"
+        },
+        {
+          "url": "https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk",
+          "message": "TypeError: this._attributeToProperty is not a function\n    at g.d.attributeChangedCallback (https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:7534:68)\n    at g.Z.attributeChangedCallback (https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:7982:270)\n    at upgradeCustomElement (<steer-bootstrap>:1519:19)\n    at wrapNode (<steer-bootstrap>:1372:12)\n    at <steer-bootstrap>:1661:45\n    at Array.map (<anonymous>)\n    at nodesFromIdJson (<steer-bootstrap>:1661:29)\n    at <steer-bootstrap>:6345:39\n    at Proxy.[Symbol.iterator] (<steer-bootstrap>:1734:16)\n    at HTMLHeadElement.insertBefore (<steer-bootstrap>:6519:33)\n    at HTMLHeadElement.appendChild (<steer-bootstrap>:6557:19)\n    at https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:10722:461\n    at https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:38219:4"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    },
+    {
+      "console": [
+        {
+          "level": "info",
+          "message": "LegacyDataMixin will be applied to all legacy elements.\nSet `_legacyUndefinedCheck: true` on element class to enable."
+        },
+        {
+          "level": "error",
+          "message": "TrustedTypePolicy already exists: goog#html"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at U.initialize (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:83:91)\n    at Object.chrome.cast.initialize (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:95:132)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.ea (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:297)\n    at eval (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:349)\n    at eval (https://www.gstatic.com/eureka/clank/147/cast_sender.js, <anonymous>:97:471)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at U.initialize (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:83:91)\n    at Object.chrome.cast.initialize (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:95:132)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.ea (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:297)\n    at eval (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:349)\n    at eval (https://www.gstatic.com/eureka/clank/146/cast_sender.js, <anonymous>:97:471)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for chrome-extension://pkedcjkdefgpdelpbcmbmeomcjbeemfm/cast_sender.js: builder error for url (chrome-extension://pkedcjkdefgpdelpbcmbmeomcjbeemfm/cast_sender.js): URL scheme is not allowed\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async loadExternalScript (<steer-bootstrap>:15768:24)"
+        },
+        {
+          "level": "error",
+          "message": "Error: request failed for chrome-extension://enhhojjnijigcajfphajepfemndkmdlo/cast_sender.js: builder error for url (chrome-extension://enhhojjnijigcajfphajepfemndkmdlo/cast_sender.js): URL scheme is not allowed\n    at fetchWithResourceType (<steer-bootstrap>:31468:13)\n    at async loadExternalScript (<steer-bootstrap>:15768:24)"
+        },
+        {
+          "level": "error",
+          "message": "ReferenceError: PresentationRequest is not defined\n    at ob.e.Na (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:75:78)\n    at Object.chrome.cast.Na (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:88:326)\n    at Mp.init (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:499:311)\n    at Tls (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:220:40)\n    at s2r (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:226:8)\n    at CUh.X.disableCastApi.window.chrome.chrome.cast.chrome.cast.isAvailable.window.__onGCastApiAvailable (https://www.youtube.com/s/player/25f11721/player_es6.vflset/en_US/remote.js, <anonymous>:214:492)\n    at Object.chrome.cast.cb (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:257)\n    at eval (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:309)\n    at eval (https://www.gstatic.com/eureka/clank/cast_sender.js, <anonymous>:90:431)\n    at eval (<anonymous>)\n    at loadExternalScript (<steer-bootstrap>:15776:16)"
+        }
+      ],
+      "scriptErrors": [
+        {
+          "url": "https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js",
+          "message": "TypeError: Cannot read properties of undefined (reading 'prototype')\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:101:200\n    at Array.forEach (<anonymous>)\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:101:146\n    at https://www.youtube.com/s/desktop/47009d78/jsbin/webcomponents-sd.vflset/webcomponents-sd.js:196:214"
+        },
+        {
+          "url": "https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk",
+          "message": "TypeError: this._attributeToProperty is not a function\n    at g.d.attributeChangedCallback (https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:7534:68)\n    at g.Z.attributeChangedCallback (https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:7982:270)\n    at upgradeCustomElement (<steer-bootstrap>:1519:19)\n    at wrapNode (<steer-bootstrap>:1372:12)\n    at <steer-bootstrap>:1661:45\n    at Array.map (<anonymous>)\n    at nodesFromIdJson (<steer-bootstrap>:1661:29)\n    at <steer-bootstrap>:6345:39\n    at Proxy.[Symbol.iterator] (<steer-bootstrap>:1734:16)\n    at HTMLHeadElement.insertBefore (<steer-bootstrap>:6519:33)\n    at HTMLHeadElement.appendChild (<steer-bootstrap>:6557:19)\n    at https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:10722:461\n    at https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.81_ruFHWKHQ.es5.O/am=AAAAIAAABAAJ/d=1/br=1/rs=AGKMywGQVwYW8zbS-3eaCe2_3aWpziYXEA/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk:38219:4"
+        }
+      ],
+      "pendingResources": [],
+      "challenge": null,
+      "agentNext": {
+        "action": "continue",
+        "reason": "page-content-available",
+        "contentUsable": true,
+        "hydration": {
+          "status": "script-errors",
+          "pending": 0,
+          "skipped": 0,
+          "blocked": 0,
+          "failed": 2,
+          "moduleLoadsFailed": 0,
+          "recommendedAction": "inspect-script-load"
+        },
+        "recommendedProbe": "runtime.diagnostics"
+      },
+      "dialogs": [],
+      "windowOpens": []
+    }
+  ]
+}

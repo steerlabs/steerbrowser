@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Native Details</title>
+<style>
+  details { margin: 12px 0; border: 1px solid #ccc; padding: 8px 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Native Disclosure</h1>
+<details id="license-details">
+  <summary id="license-summary">License terms</summary>
+  <p id="license-body">You may use this software under the MIT license.</p>
+</details>
+<details id="privacy-details">
+  <summary id="privacy-summary">Privacy policy</summary>
+  <p id="privacy-body">We do not sell personal data.</p>
+</details>
+<script>
+  // Mirror open state into a data attribute for easy assertion across engines.
+  function sync(d) {
+    d.dataset.open = d.open ? "true" : "false";
+  }
+  document.querySelectorAll("details").forEach((d) => {
+    sync(d);
+    d.addEventListener("toggle", () => sync(d));
+  });
+</script>
+</body>
+</html>

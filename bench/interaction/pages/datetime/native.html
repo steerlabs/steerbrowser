@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Native date/time inputs</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  .row { margin-bottom: 1rem; }
+  label { display: block; margin-bottom: 0.25rem; }
+</style>
+</head>
+<body>
+<h1>Native temporal inputs</h1>
+
+<div class="row">
+  <label for="date">Date</label>
+  <input id="date" type="date">
+  <span id="date-echo">empty</span> | ISO: <span id="date-iso">-</span>
+</div>
+
+<div class="row">
+  <label for="appt">Appointment (2031 only)</label>
+  <input id="appt" type="date" min="2031-01-01" max="2031-12-31">
+  <span id="appt-state">empty</span>
+</div>
+
+<div class="row">
+  <label for="time">Time</label>
+  <input id="time" type="time">
+  <span id="time-echo">empty</span> | minutes: <span id="time-mins">-</span>
+</div>
+
+<div class="row">
+  <label for="time-s">Time with seconds</label>
+  <input id="time-s" type="time" step="1">
+  <span id="time-s-echo">empty</span>
+</div>
+
+<div class="row">
+  <label for="month">Month</label>
+  <input id="month" type="month">
+  <span id="month-echo">empty</span>
+</div>
+
+<div class="row">
+  <label for="week">Week</label>
+  <input id="week" type="week">
+  <span id="week-echo">empty</span>
+</div>
+
+<div class="row">
+  <label for="dtl">Datetime-local</label>
+  <input id="dtl" type="datetime-local">
+  <span id="dtl-echo">empty</span>
+</div>
+
+<script>
+  function wire(id, echoId, extra) {
+    const el = document.getElementById(id);
+    const echo = document.getElementById(echoId);
+    const update = () => {
+      echo.textContent = el.value === "" ? "empty" : el.value;
+      if (extra) extra(el);
+    };
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  }
+  wire("date", "date-echo", (el) => {
+    document.getElementById("date-iso").textContent =
+      el.valueAsDate ? el.valueAsDate.toISOString().slice(0, 10) : "-";
+  });
+  wire("appt", "appt-state", (el) => {
+    const s = document.getElementById("appt-state");
+    if (el.value === "") s.textContent = "empty";
+    else if (el.validity.rangeOverflow || el.validity.rangeUnderflow) s.textContent = "out-of-range";
+    else s.textContent = "ok:" + el.value;
+  });
+  wire("time", "time-echo", (el) => {
+    document.getElementById("time-mins").textContent =
+      Number.isFinite(el.valueAsNumber) ? String(el.valueAsNumber / 60000) : "-";
+  });
+  wire("time-s", "time-s-echo");
+  wire("month", "month-echo");
+  wire("week", "week-echo");
+  wire("dtl", "dtl-echo");
+</script>
+</body>
+</html>

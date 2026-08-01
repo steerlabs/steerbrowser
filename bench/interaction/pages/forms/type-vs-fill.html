@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type vs Fill</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 40rem; }
+  label { display: block; margin: 0.75rem 0 0.25rem; }
+  input { width: 100%; max-width: 24rem; font: inherit; padding: 0.35rem; }
+</style>
+</head>
+<body>
+<h1>Type sequentially</h1>
+<label for="typed">Typed field</label>
+<input id="typed" type="text" placeholder="type here">
+<div id="typed-echo"></div>
+<div id="key-count">0</div>
+<div id="last-key"></div>
+
+<script>
+  const el = document.getElementById("typed");
+  let keys = 0;
+  el.addEventListener("keydown", (e) => {
+    if (e.key.length === 1 || e.key === "Backspace") {
+      keys += 1;
+      document.getElementById("key-count").textContent = String(keys);
+      document.getElementById("last-key").textContent = e.key;
+    }
+  });
+  el.addEventListener("input", () => {
+    document.getElementById("typed-echo").textContent = el.value;
+  });
+</script>
+</body>
+</html>

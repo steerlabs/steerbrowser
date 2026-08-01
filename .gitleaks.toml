@@ -1,0 +1,14 @@
+title = "SteerBrowser secret scanning policy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public upstream and local TLS test fixtures; never use these keys outside tests"
+paths = [
+  '''native/rustls/Cargo\.lock$''',
+  '''native/rustls/rustls-provider-test/tests/rfc-9180-test-vectors\.json$''',
+  '''native/rustls/test-ca/.*\.key$''',
+  '''native/rustls/bogo/keys/.*\.pem$''',
+  '''native/steer-server/tests/fixtures/cdp-tls-key\.pem$''',
+]

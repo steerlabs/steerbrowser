@@ -1,0 +1,47 @@
+{
+  "id": "09-nytimes-headlines",
+  "title": "NYTimes home: enumerate headlines, click into top article, read first paragraph",
+  "description": "News content site with PJAX-style routing.",
+  "steps": [
+    { "op": "navigate", "url": "https://www.nytimes.com/" },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "Page title contains NYTimes",
+      "expression": "return /new york times/i.test(document.title || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "evaluate",
+      "description": "Collect first 8 headline anchors with hrefs",
+      "expression": "const a = Array.from(document.querySelectorAll('a[href]')).filter(x => /\\/20\\d{2}\\/\\d{2}\\//.test(x.getAttribute('href') || x.href || '') && (x.textContent || '').trim().length > 8); const seen = new Set(); const out = []; for (const x of a) { const h = (x.getAttribute('href') || x.href || ''); if (seen.has(h)) continue; seen.add(h); out.push({ href: h, text: (x.textContent || '').trim().slice(0, 140) }); if (out.length >= 8) break; } return out;",
+      "expect": "non-empty-array",
+      "capture": "headlines"
+    },
+    {
+      "op": "act",
+      "description": "Click the first dated-article anchor",
+      "action": { "type": "click", "selector": "a[href*='/20'][href*='/'][href*='.html'], a[href*='/2026/'][href*='/']" },
+      "postWaitMs": 4000
+    },
+    { "op": "diagnostics" },
+    {
+      "op": "evaluate",
+      "description": "URL now contains dated article path",
+      "expression": "return /\\/20\\d{2}\\/\\d{2}\\//.test(window.location.pathname || window.location.href || '');",
+      "expect": "truthy"
+    },
+    {
+      "op": "act",
+      "description": "Scroll into the article body",
+      "action": { "type": "scroll", "y": 600 },
+      "postWaitMs": 300
+    },
+    {
+      "op": "evaluate",
+      "description": "Extract article H1 + first paragraph",
+      "expression": "const h = document.querySelector('h1, [data-testid=\"headline\"]'); const p = document.querySelector('article p, section[name=\"articleBody\"] p, [data-testid=\"article-body\"] p'); return { headline: h ? (h.textContent || '').trim().slice(0, 200) : null, first_paragraph: p ? (p.textContent || '').trim().slice(0, 320) : null };",
+      "capture": "article_lead"
+    }
+  ]
+}

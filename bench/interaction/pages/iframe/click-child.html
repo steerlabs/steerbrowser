@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Click child</title>
+<style>
+  body { margin: 0; }
+  button { width: 100vw; height: 100vh; font-size: 1.2rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="inner-btn">Click me (inside frame)</button>
+<script>
+  // Same-origin child: reports clicks straight into the parent document.
+  document.getElementById("inner-btn").addEventListener("click", () => {
+    const pd = parent.document;
+    pd.getElementById("pout").textContent = "clicked-inside";
+    const c = pd.getElementById("pcount");
+    c.textContent = String(Number(c.textContent) + 1);
+  });
+</script>
+</body>
+</html>

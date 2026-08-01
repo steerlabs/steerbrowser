@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edge Case Probe</title>
+<style>
+  body { font: 14px/1.4 system-ui; padding: 16px; max-width: 960px; }
+  section { border: 1px solid #ccc; padding: 12px; margin: 8px 0; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .grid > * { background: #eef; padding: 4px; }
+  .flex { display: flex; gap: 8px; }
+  .scroller { height: 120px; overflow: auto; border: 1px solid #aaa; }
+  .scroller > div { height: 600px; background: linear-gradient(#fff,#aaf); }
+  .sticky { position: sticky; top: 0; background: yellow; }
+  .hidden { display: none; }
+  .invisible { visibility: hidden; }
+  .clipped { clip-path: inset(0 50% 0 0); }
+  [data-pressed="true"] { background: #cfc; }
+  .anim { transition: transform 200ms; }
+  .anim.active { transform: translateX(40px); }
+  .stack { position: relative; }
+  .stack > div { position: absolute; width: 60px; height: 60px; }
+  .behind { background: red; z-index: 1; }
+  .front { background: green; left: 30px; top: 30px; z-index: 2; }
+  ::part(custom-part) { color: blue; }
+</style>
+</head>
+<body>
+
+<h1 id="page-title">Edge Case Probe</h1>
+
+<!-- 1. Basic clicks -->
+<section id="clicks">
+  <h2>Clicks</h2>
+  <button id="btn-plain" type="button">Plain</button>
+  <button id="btn-disabled" type="button" disabled>Disabled</button>
+  <a id="link-href" href="#hash-target">Anchor href</a>
+  <a id="link-blank" href="https://example.com" target="_blank" rel="noopener">target=_blank</a>
+  <a id="link-mail" href="mailto:test@example.com">mailto</a>
+  <a id="link-tel" href="tel:+15551234567">tel</a>
+  <a id="link-js" href="javascript:document.getElementById('js-href-target').textContent='js href fired'">javascript: href</a>
+  <span id="js-href-target"></span>
+  <p id="click-target">unclicked</p>
+  <p id="click-counter">0</p>
+  <script>
+    document.getElementById('btn-plain').addEventListener('click', () => {
+      document.getElementById('click-target').textContent = 'clicked-plain';
+      const c = document.getElementById('click-counter');
+      c.textContent = String(Number(c.textContent) + 1);
+    });
+    document.getElementById('btn-disabled').addEventListener('click', () => {
+      document.getElementById('click-target').textContent = 'clicked-disabled';
+    });
+  </script>
+</section>
+
+<!-- 2. Forms -->
+<section id="forms">
+  <h2>Forms</h2>
+  <form id="form-validate">
+    <input id="in-text" name="text" type="text" required placeholder="text">
+    <input id="in-email" name="email" type="email" required>
+    <input id="in-password" name="password" type="password" minlength="4">
+    <input id="in-number" name="number" type="number" min="1" max="100">
+    <input id="in-range" name="range" type="range" min="0" max="100" value="50">
+    <input id="in-date" name="date" type="date">
+    <input id="in-time" name="time" type="time">
+    <input id="in-color" name="color" type="color" value="#ff0000">
+    <input id="in-checkbox" name="checkbox" type="checkbox">
+    <input id="in-radio-a" name="radio" type="radio" value="a">
+    <input id="in-radio-b" name="radio" type="radio" value="b">
+    <input id="in-file" name="file" type="file">
+    <input id="in-multifile" name="multifile" type="file" multiple>
+    <textarea id="in-textarea" name="textarea" required></textarea>
+    <select id="in-select" name="select" required>
+      <option value="">choose</option>
+      <option value="a">A</option>
+      <optgroup label="g1">
+        <option value="b">B</option>
+        <option value="c">C</option>
+      </optgroup>
+    </select>
+    <select id="in-multiselect" name="multiselect" multiple>
+      <option value="x">X</option>
+      <option value="y">Y</option>
+      <option value="z">Z</option>
+    </select>
+    <button id="form-submit" type="submit">Submit</button>
+  </form>
+  <pre id="form-result"></pre>
+  <script>
+    document.getElementById('form-validate').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const out = [];
+      for (const [k, v] of fd.entries()) {
+        out.push(k + '=' + (v instanceof File ? `<file:${v.name}:${v.size}>` : String(v)));
+      }
+      document.getElementById('form-result').textContent = out.join('\n');
+    });
+  </script>
+</section>
+
+<!-- 3. Scrolling -->
+<section id="scroll">
+  <h2>Scrolling</h2>
+  <div class="scroller" id="scroller-overflow">
+    <div id="scroller-content">tall content</div>
+  </div>
+  <div class="sticky">sticky header</div>
+  <p id="scroll-pos">scrollY=0</p>
+  <script>
+    addEventListener('scroll', () => {
+      document.getElementById('scroll-pos').textContent = 'scrollY=' + window.scrollY;
+    });
+    document.getElementById('scroller-overflow').addEventListener('scroll', (e) => {
+      e.target.dataset.scrollTop = e.target.scrollTop;
+    });
+  </script>
+</section>
+
+<!-- 4. Layout -->
+<section id="layout">
+  <h2>Layout</h2>
+  <div class="grid"><div>g1</div><div>g2</div><div>g3</div><div>g4</div><div>g5</div><div>g6</div></div>
+  <div class="flex"><div>f1</div><div>f2</div><div>f3</div></div>
+  <div class="stack"><div class="behind"></div><div class="front" id="front-box"></div></div>
+  <span class="hidden" id="hidden-el">hidden</span>
+  <span class="invisible" id="invisible-el">invisible</span>
+  <span class="clipped" id="clipped-el">clipped half</span>
+  <button class="anim" id="anim-btn" onclick="this.classList.toggle('active')">animate</button>
+</section>
+
+<!-- 5. Dynamic content -->
+<section id="dynamic">
+  <h2>Dynamic</h2>
+  <button id="add-row" type="button">Add row</button>
+  <ul id="rows"></ul>
+  <p id="mut-count">mutations=0</p>
+  <p id="int-count">intersections=0</p>
+  <div id="lazy-host" style="position:relative;height:200px;overflow:auto;border:1px solid #aaa">
+    <div style="height:600px"></div>
+    <div id="lazy-target" style="height:60px;background:#fdd">lazy target</div>
+  </div>
+  <script>
+    let muts = 0, ints = 0;
+    const rows = document.getElementById('rows');
+    new MutationObserver(() => {
+      muts++;
+      document.getElementById('mut-count').textContent = 'mutations=' + muts;
+    }).observe(rows, { childList: true, subtree: true });
+    document.getElementById('add-row').addEventListener('click', () => {
+      const li = document.createElement('li');
+      li.textContent = 'row-' + Date.now();
+      rows.appendChild(li);
+    });
+    new IntersectionObserver((entries) => {
+      ints += entries.filter(e => e.isIntersecting).length;
+      document.getElementById('int-count').textContent = 'intersections=' + ints;
+    }, { root: document.getElementById('lazy-host') }).observe(document.getElementById('lazy-target'));
+  </script>
+</section>
+
+<!-- 6. Iframes -->
+<section id="iframes">
+  <h2>Iframes</h2>
+  <!--
+    The inline onclick uses single quotes inside its body so the outer
+    HTML attribute parser doesn't have to decode &quot; (which would
+    otherwise terminate the attribute value early once the entity is
+    expanded). dataset.clickedByCoord is set the same way for the
+    coordinate-click probe.
+  -->
+  <iframe id="srcdoc-frame" srcdoc="<!doctype html><html><body><button id='inside' onclick=&quot;document.body.dataset.clicked='yes'; document.body.dataset.clickedByCoord='yes';&quot;>in-frame</button><p id='inside-status'>unclicked</p></body></html>"></iframe>
+  <iframe id="data-frame" src='data:text/html,<!doctype html><html><body><span id="data-marker">data-iframe</span></body></html>'></iframe>
+</section>
+
+<!-- 7. Shadow DOM + Custom Elements -->
+<section id="shadow">
+  <h2>Shadow + Custom Elements</h2>
+  <my-greet id="greet" name="World"></my-greet>
+  <my-counter id="counter"></my-counter>
+  <closed-shadow id="closed"></closed-shadow>
+  <slot-host id="slot-host"><span slot="title">slotted title</span><span>default slot</span></slot-host>
+  <p id="lifecycle-trace"></p>
+  <script>
+    const trace = document.getElementById('lifecycle-trace');
+    const append = (s) => { trace.textContent = (trace.textContent + ' ' + s).trim(); };
+
+    class MyGreet extends HTMLElement {
+      static observedAttributes = ['name'];
+      connectedCallback() { this.update(); append('connected:greet'); }
+      attributeChangedCallback(n, o, v) { this.update(); append('attr:' + n); }
+      update() { this.textContent = 'Hello ' + (this.getAttribute('name') ?? 'anon'); }
+    }
+    customElements.define('my-greet', MyGreet);
+
+    class MyCounter extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'open' });
+        const btn = document.createElement('button');
+        btn.id = 'shadow-btn';
+        btn.textContent = '0';
+        btn.addEventListener('click', () => { btn.textContent = String(Number(btn.textContent) + 1); });
+        root.appendChild(btn);
+      }
+    }
+    customElements.define('my-counter', MyCounter);
+
+    class ClosedShadow extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'closed' });
+        const span = document.createElement('span');
+        span.id = 'closed-marker';
+        span.textContent = 'closed-shadow-content';
+        root.appendChild(span);
+      }
+    }
+    customElements.define('closed-shadow', ClosedShadow);
+
+    class SlotHost extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = `<header><slot name="title"></slot></header><main><slot></slot></main>`;
+      }
+    }
+    customElements.define('slot-host', SlotHost);
+  </script>
+</section>
+
+<!-- 8. Canvas / WebGL -->
+<section id="canvas">
+  <h2>Canvas + WebGL</h2>
+  <canvas id="canvas-2d" width="100" height="60"></canvas>
+  <canvas id="canvas-gl" width="80" height="80"></canvas>
+  <p id="canvas-2d-pixel"></p>
+  <p id="canvas-gl-status"></p>
+  <script>
+    const c2 = document.getElementById('canvas-2d').getContext('2d');
+    c2.fillStyle = 'rgb(255, 100, 50)';
+    c2.fillRect(10, 10, 40, 30);
+    const px = c2.getImageData(15, 15, 1, 1).data;
+    document.getElementById('canvas-2d-pixel').textContent = 'rgba(' + Array.from(px).join(',') + ')';
+
+    const gl = document.getElementById('canvas-gl').getContext('webgl');
+    if (gl) {
+      gl.clearColor(0, 0.5, 1, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const pixels = new Uint8Array(4);
+      gl.readPixels(40, 40, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      document.getElementById('canvas-gl-status').textContent = 'gl-pixel=' + Array.from(pixels).join(',');
+    } else {
+      document.getElementById('canvas-gl-status').textContent = 'webgl-unavailable';
+    }
+  </script>
+</section>
+
+<!-- 9. Media -->
+<section id="media">
+  <h2>Media</h2>
+  <audio id="audio-el" src="data:audio/wav;base64,UklGRn4AAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVoAAACA" preload="metadata"></audio>
+  <video id="video-el" src="data:video/mp4;base64," preload="metadata" width="80" height="60"></video>
+  <p id="media-status"></p>
+  <script>
+    const a = document.getElementById('audio-el');
+    const v = document.getElementById('video-el');
+    document.getElementById('media-status').textContent =
+      'audio-readyState=' + a.readyState +
+      ' video-readyState=' + v.readyState +
+      ' audio-paused=' + a.paused +
+      ' video-paused=' + v.paused;
+  </script>
+</section>
+
+<!-- 10. Navigation -->
+<section id="nav">
+  <h2>Navigation</h2>
+  <button id="push-state" type="button" onclick="history.pushState({n:1},'','#one')">pushState</button>
+  <button id="replace-state" type="button" onclick="history.replaceState({n:2},'','#two')">replaceState</button>
+  <button id="hashchange-trigger" type="button" onclick="location.hash='#three'">change hash</button>
+  <p id="nav-state">href=<span id="nav-href"></span> | hash=<span id="nav-hash"></span></p>
+  <script>
+    const update = () => {
+      document.getElementById('nav-href').textContent = location.href;
+      document.getElementById('nav-hash').textContent = location.hash;
+    };
+    update();
+    addEventListener('popstate', update);
+    addEventListener('hashchange', update);
+  </script>
+</section>
+
+<!-- 11. Storage -->
+<section id="storage">
+  <h2>Storage</h2>
+  <button id="ls-set" type="button" onclick="localStorage.setItem('k','v-' + Date.now()); document.getElementById('ls-out').textContent = localStorage.getItem('k')">set local</button>
+  <button id="ss-set" type="button" onclick="sessionStorage.setItem('s','sv-' + Date.now()); document.getElementById('ss-out').textContent = sessionStorage.getItem('s')">set session</button>
+  <button id="ck-set" type="button" onclick="document.cookie='ck=cv; path=/'; document.getElementById('ck-out').textContent = document.cookie">set cookie</button>
+  <button id="idb-set" type="button" id="idb-set">set IDB</button>
+  <p id="ls-out"></p>
+  <p id="ss-out"></p>
+  <p id="ck-out"></p>
+  <p id="idb-out"></p>
+  <script>
+    document.getElementById('idb-set').addEventListener('click', () => {
+      const req = indexedDB.open('probe', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('s', { keyPath: 'id' });
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction('s', 'readwrite');
+        tx.objectStore('s').put({ id: 1, v: 'idb-' + Date.now() });
+        tx.oncomplete = () => {
+          const tx2 = db.transaction('s', 'readonly');
+          const get = tx2.objectStore('s').get(1);
+          get.onsuccess = () => {
+            document.getElementById('idb-out').textContent = JSON.stringify(get.result);
+          };
+        };
+      };
+      req.onerror = () => {
+        document.getElementById('idb-out').textContent = 'idb-error';
+      };
+    });
+  </script>
+</section>
+
+<!-- 12. Network -->
+<section id="net">
+  <h2>Network</h2>
+  <button id="fetch-btn" type="button" onclick="fetch('/api/echo?q=hi').then(r=>r.text()).then(t=>document.getElementById('fetch-out').textContent='fetch:'+t)">fetch</button>
+  <button id="xhr-btn" type="button">XHR</button>
+  <button id="ws-btn" type="button">WebSocket</button>
+  <button id="sse-btn" type="button">EventSource (SSE)</button>
+  <p id="fetch-out"></p>
+  <p id="xhr-out"></p>
+  <p id="ws-out"></p>
+  <p id="sse-out"></p>
+  <script>
+    document.getElementById('xhr-btn').addEventListener('click', () => {
+      const x = new XMLHttpRequest();
+      x.onload = () => document.getElementById('xhr-out').textContent = 'xhr:' + x.responseText;
+      x.open('GET', '/api/echo?from=xhr');
+      x.send();
+    });
+    document.getElementById('ws-btn').addEventListener('click', () => {
+      try {
+        const w = new WebSocket('ws://' + location.host + '/ws');
+        w.onopen = () => { w.send('hello'); document.getElementById('ws-out').textContent = 'ws:open'; };
+        w.onmessage = (e) => { document.getElementById('ws-out').textContent = 'ws:msg=' + e.data; };
+        w.onerror = () => { document.getElementById('ws-out').textContent = 'ws:error'; };
+      } catch (err) {
+        document.getElementById('ws-out').textContent = 'ws-throw:' + err.message;
+      }
+    });
+    document.getElementById('sse-btn').addEventListener('click', () => {
+      try {
+        const e = new EventSource('/api/sse');
+        e.onmessage = (m) => { document.getElementById('sse-out').textContent = 'sse:' + m.data; e.close(); };
+        e.onerror = () => { document.getElementById('sse-out').textContent = 'sse:error'; };
+      } catch (err) {
+        document.getElementById('sse-out').textContent = 'sse-throw:' + err.message;
+      }
+    });
+  </script>
+</section>
+
+<!-- 13. Browser-only feature checks -->
+<section id="features">
+  <h2>Feature detection</h2>
+  <pre id="feat-out"></pre>
+  <button id="feat-run" type="button">Probe features</button>
+  <script>
+    document.getElementById('feat-run').addEventListener('click', () => {
+      const probes = {
+        'window.alert': typeof alert,
+        'window.confirm': typeof confirm,
+        'window.prompt': typeof prompt,
+        'window.open': typeof window.open,
+        'window.print': typeof window.print,
+        'navigator.clipboard': !!navigator.clipboard,
+        'navigator.geolocation': !!navigator.geolocation,
+        'navigator.serviceWorker': !!navigator.serviceWorker,
+        'navigator.permissions': !!navigator.permissions,
+        'navigator.share': typeof navigator.share,
+        'navigator.credentials': !!navigator.credentials,
+        'navigator.mediaDevices': !!navigator.mediaDevices,
+        'navigator.bluetooth': !!navigator.bluetooth,
+        'navigator.usb': !!navigator.usb,
+        'navigator.gpu': !!navigator.gpu,
+        'navigator.locks': !!navigator.locks,
+        'navigator.storage': !!navigator.storage,
+        'Notification': typeof Notification,
+        'PushManager': typeof PushManager,
+        'PaymentRequest': typeof PaymentRequest,
+        'PerformanceObserver': typeof PerformanceObserver,
+        'BroadcastChannel': typeof BroadcastChannel,
+        'RTCPeerConnection': typeof RTCPeerConnection,
+        'SpeechRecognition': typeof SpeechRecognition !== 'undefined' || typeof webkitSpeechRecognition !== 'undefined',
+        'speechSynthesis': typeof speechSynthesis,
+        'showOpenFilePicker': typeof window.showOpenFilePicker,
+        'Animation': typeof Animation,
+        'webgl2': !!document.createElement('canvas').getContext('webgl2'),
+        'OffscreenCanvas': typeof OffscreenCanvas,
+        'BackgroundFetch': 'BackgroundFetchManager' in self,
+        'DeviceOrientationEvent': typeof DeviceOrientationEvent,
+        'GamepadEvent': typeof GamepadEvent,
+      };
+      const lines = [];
+      for (const [k, v] of Object.entries(probes)) lines.push(k + ': ' + v);
+      document.getElementById('feat-out').textContent = lines.join('\n');
+    });
+  </script>
+</section>
+
+<!-- 14. Drag and Drop -->
+<section id="dnd">
+  <h2>Drag & Drop</h2>
+  <div id="drag-src" draggable="true" style="background:#fce;padding:6px;width:80px">drag me</div>
+  <div id="drop-zone" style="background:#cef;padding:6px;width:200px;height:40px">drop here</div>
+  <p id="dnd-state">idle</p>
+  <script>
+    const src = document.getElementById('drag-src');
+    const zone = document.getElementById('drop-zone');
+    const state = document.getElementById('dnd-state');
+    src.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', 'payload'); state.textContent = 'dragstart'; });
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); state.textContent = 'dragover'; });
+    zone.addEventListener('drop', (e) => { e.preventDefault(); state.textContent = 'drop:' + e.dataTransfer.getData('text/plain'); });
+  </script>
+</section>
+
+<!-- 15. Keyboard -->
+<section id="keyboard">
+  <h2>Keyboard</h2>
+  <input id="kbd-input" placeholder="press keys" autofocus>
+  <p id="kbd-trace">trace=</p>
+  <script>
+    // Script-level `const trace` is shared with the custom-element script
+    // earlier in the page; using the same name there triggered a real
+    // "Identifier already declared" SyntaxError in Chrome too. Renaming
+    // here keeps each script's bindings local.
+    const kbdTrace = document.getElementById('kbd-trace');
+    const kbdEvents = [];
+    ['keydown','keyup','keypress'].forEach(t => {
+      document.getElementById('kbd-input').addEventListener(t, (e) => {
+        kbdEvents.push(t + ':' + e.key + (e.shiftKey?'/Shift':'') + (e.ctrlKey?'/Ctrl':'') + (e.altKey?'/Alt':''));
+        kbdTrace.textContent = 'trace=' + kbdEvents.slice(-6).join(' ');
+      });
+    });
+  </script>
+</section>
+
+<!-- 16. Focus -->
+<section id="focus">
+  <h2>Focus</h2>
+  <input id="focus-a" placeholder="a" tabindex="2">
+  <input id="focus-b" placeholder="b" tabindex="1">
+  <input id="focus-c" placeholder="c" tabindex="3">
+  <p id="focus-state">active=</p>
+  <script>
+    addEventListener('focusin', (e) => {
+      document.getElementById('focus-state').textContent = 'active=' + (e.target.id || e.target.tagName);
+    });
+  </script>
+</section>
+
+<!-- 17. Workers -->
+<section id="workers">
+  <h2>Workers</h2>
+  <button id="worker-btn" type="button">Spawn worker</button>
+  <p id="worker-out"></p>
+  <script>
+    document.getElementById('worker-btn').addEventListener('click', () => {
+      try {
+        const code = `onmessage = (e) => { postMessage(e.data * 2); };`;
+        const blob = new Blob([code], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        const w = new Worker(url);
+        w.onmessage = (e) => { document.getElementById('worker-out').textContent = 'worker:' + e.data; w.terminate(); };
+        w.onerror = (e) => { document.getElementById('worker-out').textContent = 'worker-error:' + (e.message || ''); };
+        w.postMessage(21);
+      } catch (err) {
+        document.getElementById('worker-out').textContent = 'worker-throw:' + err.message;
+      }
+    });
+  </script>
+</section>
+
+<!-- 18. CSS modern features -->
+<section id="css-modern">
+  <h2>CSS modern</h2>
+  <div style="container-type: inline-size" id="cq-host">
+    <style>
+      @container (min-width: 100px) { .cq-target { color: green; font-weight: bold } }
+    </style>
+    <p class="cq-target">container query</p>
+  </div>
+  <details id="details-el"><summary>summary</summary>details body</details>
+  <dialog id="dialog-el"><p>dialog content</p><button onclick="this.closest('dialog').close()">close</button></dialog>
+  <button id="open-dialog" type="button" onclick="document.getElementById('dialog-el').showModal()">open dialog</button>
+</section>
+
+<p id="probe-ready">__PROBE_READY__</p>
+
+</body>
+</html>

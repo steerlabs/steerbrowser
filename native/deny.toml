@@ -1,0 +1,53 @@
+[graph]
+targets = [
+  "aarch64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+  "x86_64-unknown-linux-gnu",
+  "wasm32-wasip1",
+]
+all-features = true
+
+[advisories]
+unmaintained = "all"
+unused-ignored-advisory = "deny"
+ignore = [
+  { id = "RUSTSEC-2023-0071", reason = "No patched RustCrypto RSA release exists; WebCrypto RSA private-key operations are a compatibility requirement. Risk and migration criteria are documented in docs/SECURITY_DEPENDENCY_EXCEPTIONS.md." },
+  { id = "RUSTSEC-2024-0436", reason = "paste is a build-time proc macro pulled in by rusty_v8; no maintained compatible release path is available to this workspace." },
+  { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile is an unmaintained but non-vulnerable parser used transitively and in TLS test fixtures; migration follows the upstream websocket dependency." },
+  { id = "RUSTSEC-2025-0141", reason = "bincode 1.3.3 is an unmaintained but non-vulnerable transitive dependency of deno_core; no compatible replacement can be selected here." },
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser is transitive through rustybuzz; changing the shaping stack requires font-metric, screenshot, CPU, and RSS parity evidence." },
+  { id = "RUSTSEC-2026-0206", reason = "rustybuzz is a direct shaping dependency; replacing it with harfrust requires compatibility and resource parity validation before shipping." },
+]
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow-workspace = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

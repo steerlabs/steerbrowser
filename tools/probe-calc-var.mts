@@ -1,0 +1,27 @@
+import { PageRuntime } from "../src/renderer/engine.js";
+import { getDefaultProfile } from "../src/fingerprint/profiles.js";
+const rt = new PageRuntime();
+await rt.load({ html: "<html><body></body></html>", url: "https://example.com/", profile: getDefaultProfile(), timeout: 10000 });
+const r = await rt.render({ scriptTimeout: 3000, skipExtraction: true, evaluation: { expression: `
+  const safe = (fn) => { try { return String(fn()); } catch(e) { return 'THREW:' + e.message; } };
+  const el = document.createElement('div');
+  el.style.cssText = 'all:unset;display:block;width:15px;height:15px;overflow:scroll;visibility:hidden; color: rgb(calc(var(--x2) + var(--x5) * var(--x1) / var(--x0) * var(--x4) - var(--x5)), calc(var(--x2) + var(--x3) * var(--x3) / var(--x4) * var(--x0) - var(--x0)), calc(var(--x4) + var(--x0) * var(--x1) / var(--x2) * var(--x3) - var(--x5)));';
+  el.style.setProperty('--x0', '3.5');
+  el.style.setProperty('--x1', '7');
+  el.style.setProperty('--x2', '12');
+  el.style.setProperty('--x3', '4');
+  el.style.setProperty('--x4', '8');
+  el.style.setProperty('--x5', '2');
+  document.body.appendChild(el);
+  const results = {};
+  results['inline cssText'] = safe(() => el.style.cssText);
+  results['inline color'] = safe(() => el.style.color);
+  results['inline getPropertyValue color'] = safe(() => el.style.getPropertyValue('color'));
+  results['computed color'] = safe(() => getComputedStyle(el).color);
+  results['computed getPropertyValue color'] = safe(() => getComputedStyle(el).getPropertyValue('color'));
+  results['inline --x0'] = safe(() => el.style.getPropertyValue('--x0'));
+  return JSON.stringify(results, null, 2);
+` } });
+console.log((r as any).evaluationResult);
+await rt.close();
+process.exit(0);
