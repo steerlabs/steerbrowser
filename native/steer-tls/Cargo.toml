@@ -23,7 +23,7 @@ webpki-roots = "1"
 rand = "0.8"
 sha2 = "0.10"
 zeroize = "1"
-thiserror = "1"
+thiserror = "2"
 # Brotli decoder for RFC 8879 compressed_certificate handshake
 # messages. Pure-Rust, well-maintained; the decompression itself
 # does not affect the network fingerprint.

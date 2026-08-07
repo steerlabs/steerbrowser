@@ -8,7 +8,7 @@ publish = false
 description = "Hand-built browser-shaped HTTP/2 layer for SteerBrowser. Owns every byte of the connection preface, the SETTINGS frame, the WINDOW_UPDATE timing, the HEADERS pseudo-header ordering, and the HPACK encoding. Sits on top of steer-tls."
 
 [dependencies]
-thiserror = "1"
+thiserror = "2"
 
 [dev-dependencies]
 steer-tls = { path = "../steer-tls" }

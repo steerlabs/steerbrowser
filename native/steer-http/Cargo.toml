@@ -14,7 +14,7 @@ steer-http1 = { path = "../steer-http1" }
 flate2 = "1"
 brotli = { version = "8", default-features = false, features = ["std"] }
 zstd = { version = "0.13", default-features = false }
-thiserror = "1"
+thiserror = "2"
 url = "2"
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "io-util", "macros", "sync", "time"] }
 rand = "0.8"
