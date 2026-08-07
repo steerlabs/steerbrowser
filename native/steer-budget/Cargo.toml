@@ -15,7 +15,7 @@ node-addon = ["dep:napi", "dep:napi-derive"]
 
 [dependencies]
 napi = { version = "2.16", default-features = false, features = ["napi8"], optional = true }
-napi-derive = { version = "2.16", optional = true }
+napi-derive = { version = "3.6", optional = true }
 once_cell = "1.21"
 
 [build-dependencies]

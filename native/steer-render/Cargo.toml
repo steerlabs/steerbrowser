@@ -19,7 +19,7 @@ base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
 naga = { version = "24", features = ["glsl-in"] }
 napi = { version = "2.16", default-features = false, features = ["napi8"], optional = true }
-napi-derive = { version = "2.16", optional = true }
+napi-derive = { version = "3.6", optional = true }
 once_cell = "1.21"
 png = "0.17"
 serde = { workspace = true, features = ["derive"] }
