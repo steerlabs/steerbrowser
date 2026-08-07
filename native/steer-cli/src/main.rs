@@ -21,6 +21,7 @@ mod client;
 #[derive(Debug, Parser)]
 #[command(
     name = "steer",
+    version,
     about = "Native browser for AI agents: fetch and interact with the live web",
     long_about = "Native browser for AI agents.\n\n\
         Common commands:\n  \

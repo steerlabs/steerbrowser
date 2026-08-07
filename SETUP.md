@@ -36,6 +36,18 @@ curl -fsSL https://raw.githubusercontent.com/steerlabs/steerbrowser/main/install
 Set `STEER_INSTALL_DIR` to choose another destination, or
 `STEER_VERSION=v1.2.3` to pin an exact release.
 
+By default, the installer prints an optional command that adds the
+`steerbrowser` skill to detected coding agents through the open `skills` CLI.
+Set `STEER_INSTALL_SKILL=1` to run that step as part of installation:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/steerlabs/steerbrowser/main/install.sh | \
+  STEER_INSTALL_SKILL=1 sh
+```
+
+This opt-in step requires `npx`. The SteerBrowser binary remains standalone and
+does not require Node.js at runtime.
+
 Published release binaries also carry GitHub build-provenance attestations.
 After downloading an artifact, GitHub CLI users can verify both its identity
 and repository of origin:

@@ -1,8 +1,28 @@
 #!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(SCRIPT_DIR, "..");
+const packageMetadata = JSON.parse(
+  readFileSync(resolve(REPO_ROOT, "package.json"), "utf8"),
+);
+const cargoWorkspace = readFileSync(resolve(REPO_ROOT, "native/Cargo.toml"), "utf8");
+const cargoVersion = cargoWorkspace.match(
+  /^\[workspace\.package\][\s\S]*?^version\s*=\s*"([^"]+)"/m,
+)?.[1];
+
+if (!cargoVersion) {
+  throw new Error("Could not read [workspace.package].version from native/Cargo.toml");
+}
+if (packageMetadata.version !== cargoVersion) {
+  throw new Error(
+    `Version mismatch: package.json=${packageMetadata.version}, native/Cargo.toml=${cargoVersion}`,
+  );
+}
 
 const binaryArgument = process.argv.indexOf("--binary");
 const binary = resolve(
@@ -71,6 +91,13 @@ expect(/\bfetch\b/.test(help.stdout), "help exposes fetch", help);
 expect(/\bserve\b/.test(help.stdout), "help exposes explicit serve", help);
 expect(/--cloud/.test(help.stdout) && /--local/.test(help.stdout), "help exposes target overrides", help);
 expect(!/\bsearch\b/i.test(help.stdout), "help has no search command", help);
+
+const version = expectSuccess(run(["--version"]), "version");
+expect(
+  version.stdout.trim() === `steer ${cargoVersion}`,
+  `version reports Cargo workspace version ${cargoVersion}`,
+  version,
+);
 
 const noArguments = expectSuccess(run([]), "no-argument invocation");
 expect(/\bUsage:\s+steer\b/.test(noArguments.stdout), "no arguments print help", noArguments);

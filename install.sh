@@ -4,6 +4,20 @@ set -eu
 repository="${STEER_REPOSITORY:-steerlabs/steerbrowser}"
 install_dir="${STEER_INSTALL_DIR:-${HOME:?HOME must be set}/.local/bin}"
 version="${STEER_VERSION:-latest}"
+install_skill="${STEER_INSTALL_SKILL:-0}"
+
+case "${install_skill}" in
+  1 | true | yes | on)
+    install_skill=1
+    ;;
+  0 | false | no | off | "")
+    install_skill=0
+    ;;
+  *)
+    echo "steer: STEER_INSTALL_SKILL must be 1 or 0" >&2
+    exit 1
+    ;;
+esac
 
 case "$(uname -s):$(uname -m)" in
   Linux:x86_64 | Linux:amd64)
@@ -18,6 +32,12 @@ case "$(uname -s):$(uname -m)" in
     exit 1
     ;;
 esac
+
+if [ "${install_skill}" -eq 1 ] && ! command -v npx >/dev/null 2>&1; then
+  echo "steer: STEER_INSTALL_SKILL=1 requires npx" >&2
+  echo "Install Node.js/npm, or omit STEER_INSTALL_SKILL to install only the binary." >&2
+  exit 1
+fi
 
 if [ "${version}" = "latest" ]; then
   release_base="https://github.com/${repository}/releases/latest/download"
@@ -90,3 +110,12 @@ case ":${PATH}:" in
     echo "Add ${install_dir} to PATH, then run: steer --help"
     ;;
 esac
+
+if [ "${install_skill}" -eq 1 ]; then
+  echo "Installing the SteerBrowser skill for detected coding agents..."
+  npx --yes skills@latest add "${repository}" \
+    --skill steerbrowser --global --yes
+else
+  echo "Optional agent skill:"
+  echo "  npx skills add ${repository} --skill steerbrowser --global"
+fi

@@ -82,6 +82,21 @@ check(
   "published files use the user-facing `steer` name",
 );
 
+const installer = readFileSync(resolve(REPO_ROOT, "install.sh"), "utf8");
+check(
+  "Installer release artifacts",
+  /artifact="steer-linux-x86_64"/.test(installer) &&
+    /artifact="steer-macos-aarch64"/.test(installer),
+  "downloads the Linux and macOS artifact names produced by the release workflow",
+);
+check(
+  "Optional agent skill installation",
+  /STEER_INSTALL_SKILL/.test(installer) &&
+    /skills@latest add/.test(installer) &&
+    /--skill steerbrowser --global/.test(installer),
+  "keeps cross-agent skill installation behind an explicit opt-in",
+);
+
 const binary = explicitBinary ?? defaultBinary;
 if (existsSync(binary)) {
   try {

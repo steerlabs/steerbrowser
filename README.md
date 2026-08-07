@@ -52,6 +52,18 @@ curl --proto '=https' --tlsv1.2 -fsSL \
 Review scripts before piping them to a shell. Release assets include a SHA-256
 manifest and build-provenance attestations.
 
+The installer prints a separate command for adding the SteerBrowser skill to
+detected coding agents. To opt into that step during binary installation, run:
+
+```bash
+curl --proto '=https' --tlsv1.2 -fsSL \
+  https://raw.githubusercontent.com/steerlabs/steerbrowser/main/install.sh | \
+  STEER_INSTALL_SKILL=1 sh
+```
+
+Skill installation requires `npx`; installing and running the `steer` binary
+does not require Node.js.
+
 ## Build and test
 
 ```bash
